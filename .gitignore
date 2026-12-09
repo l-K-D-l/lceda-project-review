@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+review-*/
+review-work/
+cli-tmp/
+.tmp/
+selection.json
