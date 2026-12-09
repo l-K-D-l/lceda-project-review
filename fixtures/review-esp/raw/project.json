@@ -1,0 +1,8 @@
+{
+  "title": "ESP遥控器",
+  "cbb_project": false,
+  "editorVersion": "4.1.126",
+  "introduction": "基于esp32S3的遥控器，2.25寸屏幕，双摇杆，16按键，max17048g电量计",
+  "description": "<p>待补充</p>",
+  "custom_tags": ""
+}

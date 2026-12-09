@@ -1,0 +1,1823 @@
+{
+  "generated_at": null,
+  "project": {
+    "title": "ESP遥控器",
+    "uuid": "",
+    "boards": [
+      "遥控器",
+      "双H桥驱动一体接收器"
+    ]
+  },
+  "counts": {
+    "high": 1,
+    "medium": 19,
+    "low": 11
+  },
+  "candidates": [
+    {
+      "severity_hint": "high",
+      "category": "充电",
+      "title": "U8 的 TEMP 直接接地",
+      "detail": "U8（AP5056）TEMP 接 GND。部分充电 IC 在 TEMP 低于阈值时会暂停充电，也有型号把 TEMP 接地定义为关闭温度检测；必须以数据手册为准。",
+      "evidence": {
+        "board": "遥控器",
+        "charger": "U8",
+        "part": "AP5056",
+        "temp_net": "GND",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170918/C81910_1505700200349975039.pdf"
+      },
+      "refs": [
+        "U8"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "datasheet",
+      "suggested_fix": "核对数据手册：若 GND 表示禁用检测则可保留；若表示过温/暂停，改为 NTC 分压或合适偏置。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-001",
+      "severity": "high",
+      "severity_label": "严重",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "U8",
+            "left": 53.84,
+            "top": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "BOM/制造",
+      "title": "14 个元件缺少立创编号",
+      "detail": "缺少 Supplier Part 的元件无法直接 SMT 下单：C1, C2, C3, R1, R11, R13, R16, R17, R2, R4, R5, R6, R7, USB1",
+      "evidence": {
+        "board": "遥控器",
+        "designators": [
+          "C1",
+          "C2",
+          "C3",
+          "R1",
+          "R11",
+          "R13",
+          "R16",
+          "R17",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "USB1"
+        ]
+      },
+      "refs": [
+        "C1",
+        "C2",
+        "C3",
+        "R1",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R2",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "bom",
+      "suggested_fix": "在原理图/器件属性中补齐 LCSC 编号，或用同参数有货器件替换。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-002",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "C1",
+            "left": 18.85,
+            "top": 52.84
+          },
+          {
+            "ref": "C2",
+            "left": 15.01,
+            "top": 55.1
+          },
+          {
+            "ref": "R11",
+            "left": 35.49,
+            "top": 60.78
+          },
+          {
+            "ref": "R13",
+            "left": 38.9,
+            "top": 82.33
+          },
+          {
+            "ref": "R5",
+            "left": 14.15,
+            "top": 91.4
+          },
+          {
+            "ref": "R6",
+            "left": 30.8,
+            "top": 86.3
+          },
+          {
+            "ref": "R7",
+            "left": 32.93,
+            "top": 60.78
+          },
+          {
+            "ref": "USB1",
+            "left": 22.86,
+            "top": 87.89
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "BOM/制造",
+      "title": "55 个元件缺少立创编号",
+      "detail": "缺少 Supplier Part 的元件无法直接 SMT 下单：C15, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C3, C30, C31, C32, C33, C35, C36, C5, C8, C9, LED1, LED2, R1, R10, R11, R12 ...",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "designators": [
+          "C15",
+          "C17",
+          "C18",
+          "C19",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C24",
+          "C25",
+          "C26",
+          "C27",
+          "C28",
+          "C29",
+          "C3",
+          "C30",
+          "C31",
+          "C32",
+          "C33",
+          "C35",
+          "C36",
+          "C5",
+          "C8",
+          "C9",
+          "LED1",
+          "LED2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R2",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
+          "R3",
+          "R30",
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R35",
+          "R4",
+          "R42",
+          "R43",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "USB1"
+        ]
+      },
+      "refs": [
+        "C15",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C3",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C35",
+        "C36",
+        "C5",
+        "C8",
+        "C9",
+        "LED1",
+        "LED2",
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R2",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R3",
+        "R30",
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35",
+        "R4",
+        "R42",
+        "R43",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "bom",
+      "suggested_fix": "在原理图/器件属性中补齐 LCSC 编号，或用同参数有货器件替换。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-003",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P3",
+        "image": "images/sch-双h桥驱动一体接收器-p3.webp",
+        "markers": [
+          {
+            "ref": "C21",
+            "left": 11.37,
+            "top": 79.47
+          },
+          {
+            "ref": "C22",
+            "left": 12.96,
+            "top": 30.15
+          },
+          {
+            "ref": "C23",
+            "left": 14.56,
+            "top": 79.47
+          },
+          {
+            "ref": "C24",
+            "left": 16.16,
+            "top": 30.15
+          },
+          {
+            "ref": "C25",
+            "left": 17.75,
+            "top": 72.25
+          },
+          {
+            "ref": "C26",
+            "left": 28.29,
+            "top": 14.92
+          },
+          {
+            "ref": "C27",
+            "left": 19.35,
+            "top": 30.15
+          },
+          {
+            "ref": "C28",
+            "left": 19.35,
+            "top": 22.94
+          },
+          {
+            "ref": "C29",
+            "left": 22.86,
+            "top": 70.25
+          },
+          {
+            "ref": "C30",
+            "left": 22.54,
+            "top": 67.04
+          },
+          {
+            "ref": "C31",
+            "left": 24.46,
+            "top": 20.93
+          },
+          {
+            "ref": "C32",
+            "left": 24.14,
+            "top": 17.72
+          },
+          {
+            "ref": "C33",
+            "left": 26.69,
+            "top": 64.23
+          },
+          {
+            "ref": "C35",
+            "left": 74.27,
+            "top": 72.25
+          },
+          {
+            "ref": "C36",
+            "left": 17.75,
+            "top": 79.47
+          },
+          {
+            "ref": "LED2",
+            "left": 93.1,
+            "top": 33.36
+          },
+          {
+            "ref": "R26",
+            "left": 23.5,
+            "top": 71.85
+          },
+          {
+            "ref": "R27",
+            "left": 24.78,
+            "top": 68.64
+          },
+          {
+            "ref": "R28",
+            "left": 25.1,
+            "top": 22.53
+          },
+          {
+            "ref": "R29",
+            "left": 26.37,
+            "top": 19.33
+          },
+          {
+            "ref": "R30",
+            "left": 31.16,
+            "top": 64.23
+          },
+          {
+            "ref": "R31",
+            "left": 29.25,
+            "top": 64.23
+          },
+          {
+            "ref": "R32",
+            "left": 30.84,
+            "top": 14.92
+          },
+          {
+            "ref": "R33",
+            "left": 32.44,
+            "top": 68.64
+          },
+          {
+            "ref": "R34",
+            "left": 32.76,
+            "top": 14.92
+          },
+          {
+            "ref": "R35",
+            "left": 34.04,
+            "top": 19.33
+          },
+          {
+            "ref": "R42",
+            "left": 93.1,
+            "top": 37.37
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "USB/ESD",
+      "title": "USB D+（D+）缺少 ESD 保护",
+      "detail": "D+ 从连接器直接到主控/串联电阻，没有 TVS/ESD 器件；插拔和人体静电可能损伤 IO。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "D+",
+        "pins": [
+          "USB1.DP1",
+          "USB1.DP2",
+          "R115.2"
+        ]
+      },
+      "refs": [
+        "R115",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "usb-esd",
+      "suggested_fix": "在连接器侧增加低电容 USB ESD（如 USBLC6-2SC6 / ESD9B5.0ST5G），靠近连接器放置。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-004",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "USB1",
+            "left": 22.86,
+            "top": 87.89
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "USB/ESD",
+      "title": "USB D+（D+）缺少 ESD 保护",
+      "detail": "D+ 从连接器直接到主控/串联电阻，没有 TVS/ESD 器件；插拔和人体静电可能损伤 IO。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "D+",
+        "pins": [
+          "USB1.DP1",
+          "USB1.DP2",
+          "R18.2"
+        ]
+      },
+      "refs": [
+        "R18",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "usb-esd",
+      "suggested_fix": "在连接器侧增加低电容 USB ESD（如 USBLC6-2SC6 / ESD9B5.0ST5G），靠近连接器放置。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-005",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P1",
+        "image": "images/sch-双h桥驱动一体接收器-p1.webp",
+        "markers": [
+          {
+            "ref": "USB1",
+            "left": 46.2,
+            "top": 58.06
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "USB/ESD",
+      "title": "USB D-（D-）缺少 ESD 保护",
+      "detail": "D- 从连接器直接到主控/串联电阻，没有 TVS/ESD 器件；插拔和人体静电可能损伤 IO。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "D-",
+        "pins": [
+          "USB1.DN1",
+          "USB1.DN2",
+          "R23.2"
+        ]
+      },
+      "refs": [
+        "R23",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "usb-esd",
+      "suggested_fix": "在连接器侧增加低电容 USB ESD（如 USBLC6-2SC6 / ESD9B5.0ST5G），靠近连接器放置。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-006",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "USB1",
+            "left": 22.86,
+            "top": 87.89
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "USB/ESD",
+      "title": "USB D-（D-）缺少 ESD 保护",
+      "detail": "D- 从连接器直接到主控/串联电阻，没有 TVS/ESD 器件；插拔和人体静电可能损伤 IO。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "D-",
+        "pins": [
+          "USB1.DN1",
+          "USB1.DN2",
+          "R17.2"
+        ]
+      },
+      "refs": [
+        "R17",
+        "USB1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "usb-esd",
+      "suggested_fix": "在连接器侧增加低电容 USB ESD（如 USBLC6-2SC6 / ESD9B5.0ST5G），靠近连接器放置。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-007",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P1",
+        "image": "images/sch-双h桥驱动一体接收器-p1.webp",
+        "markers": [
+          {
+            "ref": "USB1",
+            "left": 46.2,
+            "top": 58.06
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "启动/ strap",
+      "title": "U38 的 strapping 引脚被外设占用",
+      "detail": "IO3 -> IO3（SW7.3, SW7.4, R12.1）；IO46 -> IO46（SW2.3, SW2.4）；IO45 -> IO45（SW5.3, SW5.4）；IO0 -> IO0（R88.1, U2.1）。这些引脚在上电/复位瞬间决定启动模式、VDD_SPI 电压或 ROM 打印，外设按键/下拉可能改变电平。",
+      "evidence": {
+        "board": "遥控器",
+        "mcu": "U38",
+        "pins": [
+          {
+            "pin": "IO3",
+            "net": "IO3",
+            "others": [
+              "SW7.3",
+              "SW7.4",
+              "R12.1"
+            ]
+          },
+          {
+            "pin": "IO46",
+            "net": "IO46",
+            "others": [
+              "SW2.3",
+              "SW2.4"
+            ]
+          },
+          {
+            "pin": "IO45",
+            "net": "IO45",
+            "others": [
+              "SW5.3",
+              "SW5.4"
+            ]
+          },
+          {
+            "pin": "IO0",
+            "net": "IO0",
+            "others": [
+              "R88.1",
+              "U2.1"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "datasheet-esp32",
+      "suggested_fix": "核对上电默认电平；必要时换到非 strapping GPIO，或增加只在复位后生效的隔离/缓冲。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-008",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "启动/ strap",
+      "title": "U5 的 strapping 引脚被外设占用",
+      "detail": "IO3 -> IO3（R21.1）；IO0 -> IO0（R20.1, U4.1）。这些引脚在上电/复位瞬间决定启动模式、VDD_SPI 电压或 ROM 打印，外设按键/下拉可能改变电平。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "mcu": "U5",
+        "pins": [
+          {
+            "pin": "IO3",
+            "net": "IO3",
+            "others": [
+              "R21.1"
+            ]
+          },
+          {
+            "pin": "IO0",
+            "net": "IO0",
+            "others": [
+              "R20.1",
+              "U4.1"
+            ]
+          }
+        ]
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "datasheet-esp32",
+      "suggested_fix": "核对上电默认电平；必要时换到非 strapping GPIO，或增加只在复位后生效的隔离/缓冲。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-009",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "复位/启动",
+      "title": "U38 的 EN 缺少 RC 延时电容",
+      "detail": "EN 有上拉 R87，但没有对地电容；ESP32-S3 等芯片要求 CHIP_PU/EN 有 10k + 1µF 的 RC 延时，否则电源缓慢上升或按键抖动时可能复位不可靠。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "EN",
+        "designator": "U38",
+        "pin": "EN",
+        "pullups": [
+          "R87"
+        ]
+      },
+      "refs": [
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "datasheet-esp32",
+      "suggested_fix": "在 EN/CHIP_PU 与 GND 之间增加 1µF（0402/0603），与现有 10k 上拉构成 RC。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-010",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "复位/启动",
+      "title": "U5 的 EN 缺少 RC 延时电容",
+      "detail": "EN 有上拉 R19，但没有对地电容；ESP32-S3 等芯片要求 CHIP_PU/EN 有 10k + 1µF 的 RC 延时，否则电源缓慢上升或按键抖动时可能复位不可靠。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "EN",
+        "designator": "U5",
+        "pin": "EN",
+        "pullups": [
+          "R19"
+        ]
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "datasheet-esp32",
+      "suggested_fix": "在 EN/CHIP_PU 与 GND 之间增加 1µF（0402/0603），与现有 10k 上拉构成 RC。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-011",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO1 只连接了 U5.IO1",
+      "detail": "网络 IO1 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO1",
+        "designator": "U5",
+        "pin": "IO1"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO1 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-012",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO2 只连接了 U5.IO2",
+      "detail": "网络 IO2 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO2",
+        "designator": "U5",
+        "pin": "IO2"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO2 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-013",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO38 只连接了 U5.IO38",
+      "detail": "网络 IO38 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO38",
+        "designator": "U5",
+        "pin": "IO38"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO38 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-014",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO39 只连接了 U5.IO39",
+      "detail": "网络 IO39 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO39",
+        "designator": "U5",
+        "pin": "IO39"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO39 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-015",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO4 只连接了 U5.IO4",
+      "detail": "网络 IO4 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO4",
+        "designator": "U5",
+        "pin": "IO4"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO4 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-016",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO41 只连接了 U5.IO41",
+      "detail": "网络 IO41 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO41",
+        "designator": "U5",
+        "pin": "IO41"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO41 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-017",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO42 只连接了 U5.IO42",
+      "detail": "网络 IO42 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO42",
+        "designator": "U5",
+        "pin": "IO42"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO42 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-018",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 IO5 只连接了 U5.IO5",
+      "detail": "网络 IO5 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "IO5",
+        "designator": "U5",
+        "pin": "IO5"
+      },
+      "refs": [
+        "U5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 IO5 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-019",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P2",
+        "image": "images/sch-双h桥驱动一体接收器-p2.webp",
+        "markers": [
+          {
+            "ref": "U5",
+            "left": 34.54,
+            "top": 70.73
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "medium",
+      "category": "连接性",
+      "title": "单点网络 QSTRT 只连接了 U3.QSTRT",
+      "detail": "网络 QSTRT 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "QSTRT",
+        "designator": "U3",
+        "pin": "QSTRT"
+      },
+      "refs": [
+        "U3"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "netlist",
+      "suggested_fix": "确认 QSTRT 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-020",
+      "severity": "medium",
+      "severity_label": "中等",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "U3",
+            "left": 26.1,
+            "top": 55.1
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 CH0 没有滤波电容",
+      "detail": "CH0 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "CH0",
+        "pins": [
+          "U38.IO1",
+          "SW36.DTA"
+        ]
+      },
+      "refs": [
+        "SW36",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-021",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "SW36",
+            "left": 34.97,
+            "top": 21.35
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 CH1 没有滤波电容",
+      "detail": "CH1 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "CH1",
+        "pins": [
+          "U38.IO2",
+          "SW36.DTA"
+        ]
+      },
+      "refs": [
+        "SW36",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-022",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "SW36",
+            "left": 34.97,
+            "top": 21.35
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 CH3 没有滤波电容",
+      "detail": "CH3 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "CH3",
+        "pins": [
+          "U38.IO4",
+          "SW35.DTA"
+        ]
+      },
+      "refs": [
+        "SW35",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-023",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "SW35",
+            "left": 21.13,
+            "top": 20.82
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 CH4 没有滤波电容",
+      "detail": "CH4 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "CH4",
+        "pins": [
+          "U38.IO5",
+          "SW35.DTA"
+        ]
+      },
+      "refs": [
+        "SW35",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-024",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "SW35",
+            "left": 21.13,
+            "top": 20.82
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 IO18 没有滤波电容",
+      "detail": "IO18 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "IO18",
+        "pins": [
+          "U38.IO18",
+          "SW35.b",
+          "SW35.d"
+        ]
+      },
+      "refs": [
+        "SW35",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-025",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "SW35",
+            "left": 21.13,
+            "top": 20.82
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "模拟/ADC",
+      "title": "摇杆 ADC 网络 IO40 没有滤波电容",
+      "detail": "IO40 直接进 MCU ADC，没有对地电容；电位器滑动噪声会进入采样。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "IO40",
+        "pins": [
+          "U38.IO40",
+          "SW36.b",
+          "SW36.d",
+          "R16.1"
+        ]
+      },
+      "refs": [
+        "R16",
+        "SW36",
+        "U38"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "adc-layout",
+      "suggested_fix": "在 ADC 引脚附近加 10–100nF 到 GND，必要时加 RC（如 1k + 100nF）。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-026",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P2",
+        "image": "images/sch-遥控器-p2.webp",
+        "markers": [
+          {
+            "ref": "R16",
+            "left": 42.49,
+            "top": 73.83
+          },
+          {
+            "ref": "SW36",
+            "left": 34.97,
+            "top": 21.35
+          },
+          {
+            "ref": "U38",
+            "left": 27.06,
+            "top": 73.83
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "电池安全",
+      "title": "VBAT 未见电池保护/保险丝",
+      "detail": "VBAT 上未识别到 DW01/FS312 等保护或保险丝；若使用无保护板的电芯，存在过放/短路风险。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "VBAT",
+        "pins": [
+          "U3.CELL",
+          "U3.VDD",
+          "C1.2",
+          "C2.2",
+          "U8.BAT",
+          "Q3.D",
+          "H1.2"
+        ]
+      },
+      "refs": [
+        "C1",
+        "C2",
+        "H1",
+        "Q3",
+        "U3",
+        "U8"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "battery-safety",
+      "suggested_fix": "确认电池是否自带保护板；否则增加保护 IC + 双 MOSFET 或至少可复位保险丝。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-027",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "C1",
+            "left": 18.85,
+            "top": 52.84
+          },
+          {
+            "ref": "C2",
+            "left": 15.01,
+            "top": 55.1
+          },
+          {
+            "ref": "H1",
+            "left": 11.59,
+            "top": 55.67
+          },
+          {
+            "ref": "Q3",
+            "left": 42.32,
+            "top": 85.73
+          },
+          {
+            "ref": "U3",
+            "left": 26.1,
+            "top": 55.1
+          },
+          {
+            "ref": "U8",
+            "left": 53.84,
+            "top": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "电池安全",
+      "title": "VIN 未见电池保护/保险丝",
+      "detail": "VIN 上未识别到 DW01/FS312 等保护或保险丝；若使用无保护板的电芯，存在过放/短路风险。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "VIN",
+        "pins": [
+          "CN1.+",
+          "R7.1",
+          "C5.2",
+          "U1.IN",
+          "C1.1",
+          "C2.1",
+          "C4.2",
+          "R2.2",
+          "R43.1",
+          "D4.C",
+          "D2.A",
+          "Q2.D",
+          "Q2.D",
+          "Q2.D",
+          "Q2.D",
+          "Q6.D",
+          "Q6.D",
+          "Q6.D",
+          "Q6.D",
+          "Q4.D",
+          "Q4.D",
+          "Q4.D",
+          "Q4.D",
+          "Q8.D",
+          "Q8.D",
+          "Q8.D",
+          "Q8.D",
+          "D3.A"
+        ]
+      },
+      "refs": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "CN1",
+        "D2",
+        "D3",
+        "D4",
+        "Q2",
+        "Q4",
+        "Q6",
+        "Q8",
+        "R2",
+        "R43",
+        "R7",
+        "U1"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "battery-safety",
+      "suggested_fix": "确认电池是否自带保护板；否则增加保护 IC + 双 MOSFET 或至少可复位保险丝。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-028",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P1",
+        "image": "images/sch-双h桥驱动一体接收器-p1.webp",
+        "markers": [
+          {
+            "ref": "C1",
+            "left": 16.54,
+            "top": 87.05
+          },
+          {
+            "ref": "C2",
+            "left": 18.65,
+            "top": 87.05
+          },
+          {
+            "ref": "C4",
+            "left": 40.35,
+            "top": 89.84
+          },
+          {
+            "ref": "C5",
+            "left": 42.77,
+            "top": 89.84
+          },
+          {
+            "ref": "CN1",
+            "left": 14.13,
+            "top": 87.51
+          },
+          {
+            "ref": "D4",
+            "left": 20.76,
+            "top": 87.05
+          },
+          {
+            "ref": "R2",
+            "left": 29.8,
+            "top": 89.84
+          },
+          {
+            "ref": "R43",
+            "left": 55.12,
+            "top": 88.91
+          },
+          {
+            "ref": "R7",
+            "left": 45.48,
+            "top": 93.1
+          },
+          {
+            "ref": "U1",
+            "left": 49.7,
+            "top": 91.24
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "输入保护",
+      "title": "+5V 输入缺少保险丝/浪涌保护",
+      "detail": "+5V 直接来自连接器，未识别到保险丝或 TVS；外部电源异常时可能波及后级。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "+5V"
+      },
+      "refs": [
+        "C42",
+        "C43",
+        "R122",
+        "SW14",
+        "U47"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "input-protection",
+      "suggested_fix": "按输入电流选择自恢复保险丝，并在连接器侧加 TVS/瞬态抑制。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-029",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "C42",
+            "left": 67.5,
+            "top": 85.73
+          },
+          {
+            "ref": "C43",
+            "left": 64.94,
+            "top": 85.73
+          },
+          {
+            "ref": "R122",
+            "left": 79.87,
+            "top": 90.27
+          },
+          {
+            "ref": "SW14",
+            "left": 51.28,
+            "top": 85.73
+          },
+          {
+            "ref": "U47",
+            "left": 72.62,
+            "top": 89.13
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "输入保护",
+      "title": "+5V 输入缺少保险丝/浪涌保护",
+      "detail": "+5V 直接来自连接器，未识别到保险丝或 TVS；外部电源异常时可能波及后级。",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "net": "+5V"
+      },
+      "refs": [
+        "C10",
+        "C11",
+        "C18",
+        "D1",
+        "Q1",
+        "R14",
+        "R5",
+        "R6",
+        "R9",
+        "U2",
+        "U8"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "input-protection",
+      "suggested_fix": "按输入电流选择自恢复保险丝，并在连接器侧加 TVS/瞬态抑制。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-030",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "双H桥驱动一体接收器",
+        "page": "P1",
+        "image": "images/sch-双h桥驱动一体接收器-p1.webp",
+        "markers": [
+          {
+            "ref": "C10",
+            "left": 73.21,
+            "top": 89.38
+          },
+          {
+            "ref": "C11",
+            "left": 75.02,
+            "top": 89.38
+          },
+          {
+            "ref": "D1",
+            "left": 44.57,
+            "top": 43.71
+          },
+          {
+            "ref": "Q1",
+            "left": 75.32,
+            "top": 56.29
+          },
+          {
+            "ref": "R14",
+            "left": 83.76,
+            "top": 93.1
+          },
+          {
+            "ref": "R5",
+            "left": 71.7,
+            "top": 51.63
+          },
+          {
+            "ref": "R6",
+            "left": 72.91,
+            "top": 53.49
+          },
+          {
+            "ref": "R9",
+            "left": 81.05,
+            "top": 57.22
+          },
+          {
+            "ref": "U2",
+            "left": 78.64,
+            "top": 92.17
+          }
+        ]
+      }
+    },
+    {
+      "severity_hint": "low",
+      "category": "输入保护",
+      "title": "VBUS 输入缺少保险丝/浪涌保护",
+      "detail": "VBUS 直接来自连接器，未识别到保险丝或 TVS；外部电源异常时可能波及后级。",
+      "evidence": {
+        "board": "遥控器",
+        "net": "VBUS"
+      },
+      "refs": [
+        "C11",
+        "D1",
+        "R10",
+        "R13",
+        "R14",
+        "R15",
+        "R9",
+        "U8"
+      ],
+      "confidence": "medium",
+      "needs_review": true,
+      "source": "input-protection",
+      "suggested_fix": "按输入电流选择自恢复保险丝，并在连接器侧加 TVS/瞬态抑制。",
+      "verification": "对照器件数据手册/参考设计确认后，重新运行 analyze；若已修改，再复跑 DRC。",
+      "id": "cand-031",
+      "severity": "low",
+      "severity_label": "轻微",
+      "location": {
+        "board": "遥控器",
+        "page": "P1",
+        "image": "images/sch-遥控器-p1.webp",
+        "markers": [
+          {
+            "ref": "C11",
+            "left": 41.04,
+            "top": 45.46
+          },
+          {
+            "ref": "D1",
+            "left": 20.55,
+            "top": 70.42
+          },
+          {
+            "ref": "R10",
+            "left": 64.08,
+            "top": 55.67
+          },
+          {
+            "ref": "R13",
+            "left": 38.9,
+            "top": 82.33
+          },
+          {
+            "ref": "R14",
+            "left": 37.2,
+            "top": 80.06
+          },
+          {
+            "ref": "R15",
+            "left": 44.45,
+            "top": 89.13
+          },
+          {
+            "ref": "R9",
+            "left": 64.08,
+            "top": 58.51
+          },
+          {
+            "ref": "U8",
+            "left": 53.84,
+            "top": 50.0
+          }
+        ]
+      }
+    }
+  ],
+  "facts": {
+    "boards": 2,
+    "components": 178,
+    "nets": 151,
+    "candidates": 31,
+    "by_severity": {
+      "high": 1,
+      "medium": 19,
+      "low": 11
+    }
+  },
+  "boards": [
+    {
+      "name": "遥控器",
+      "schematics": [
+        {
+          "name": "P1",
+          "uuid": "4e4bf26b484bf713",
+          "image": "images/sch-遥控器-p1.webp"
+        },
+        {
+          "name": "P2",
+          "uuid": "3ff2d4bda722e583",
+          "image": "images/sch-遥控器-p2.webp"
+        }
+      ],
+      "pcb": {
+        "name": "PCB1",
+        "uuid": "5300f3f225efd58a",
+        "image": "images/pcb-遥控器.webp"
+      }
+    },
+    {
+      "name": "双H桥驱动一体接收器",
+      "schematics": [
+        {
+          "name": "P1",
+          "uuid": "434228bb487474c8",
+          "image": "images/sch-双h桥驱动一体接收器-p1.webp"
+        },
+        {
+          "name": "P2",
+          "uuid": "9c1048e899acc6e5",
+          "image": "images/sch-双h桥驱动一体接收器-p2.webp"
+        },
+        {
+          "name": "P3",
+          "uuid": "05291ce30c1489b5",
+          "image": "images/sch-双h桥驱动一体接收器-p3.webp"
+        }
+      ],
+      "pcb": {
+        "name": "PCB2",
+        "uuid": "316bf4cae8ec8367",
+        "image": "images/pcb-双h桥驱动一体接收器.webp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "遥控器": {
+  "path": "raw/netlists/遥控器.json",
+  "components": 66
+ },
+ "双H桥驱动一体接收器": {
+  "path": "raw/netlists/双H桥驱动一体接收器.json",
+  "components": 112
+ }
+}

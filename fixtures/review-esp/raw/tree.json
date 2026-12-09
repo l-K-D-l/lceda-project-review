@@ -1,0 +1,908 @@
+{
+  "itemType": "Project",
+  "uuid": "9a1fdb9d9bd7419683e3372f058de8da",
+  "friendlyName": "ESP遥控器",
+  "name": "_lKD_/ESP遥控器",
+  "teamUuid": "3a5ab523106c49839cf1b1d5560b5739",
+  "description": "<p>待补充</p>",
+  "data": [
+    {
+      "itemType": "Board",
+      "name": "遥控器",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "b2d8c0c11c249d52",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "4e4bf26b484bf713",
+            "name": "P1",
+            "parentSchematicUuid": "b2d8c0c11c249d52",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-03"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-22"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "遥控器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P1"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "14:34:41"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic1"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "16:46:43"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "3ff2d4bda722e583",
+            "name": "P2",
+            "parentSchematicUuid": "b2d8c0c11c249d52",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-03"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-26"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "遥控器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P2"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "08:52:27"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic1"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "16:46:41"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+        "parentBoardName": "遥控器"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "5300f3f225efd58a",
+        "parentBoardName": "遥控器",
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+      },
+      "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+    },
+    {
+      "itemType": "Board",
+      "name": "双H桥驱动一体接收器",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "bb22033b0ef89dad",
+        "name": "Schematic2",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "434228bb487474c8",
+            "name": "P1",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-09"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-24"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P1"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "22:24:10"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "11:32:13"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "9c1048e899acc6e5",
+            "name": "P2",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-03"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-25"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P2"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "11:08:12"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "16:46:42"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "05291ce30c1489b5",
+            "name": "P3",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-03"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-25"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P3"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "11:08:13"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "16:46:43"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+        "parentBoardName": "双H桥驱动一体接收器"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB2",
+        "uuid": "316bf4cae8ec8367",
+        "parentBoardName": "双H桥驱动一体接收器",
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+      },
+      "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+    },
+    {
+      "itemType": "Panel",
+      "uuid": "4bf9ef3e0915bc90",
+      "name": "Panel1",
+      "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+    }
+  ]
+}
