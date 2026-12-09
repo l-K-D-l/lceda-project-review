@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 from typing import Any, Optional
 
@@ -255,6 +256,15 @@ def cmd_report(args: argparse.Namespace) -> None:
 
     result = build_report(args.workdir, serve=args.serve, port=args.port, open_browser=args.open)
     out(result)
+    if args.serve and result.get("url"):
+        # The HTTP server runs on a daemon thread; keep this process alive so it
+        # can actually serve the dashboard until the user presses Ctrl-C.
+        print(f"dashboard serving at {result['url']} (Ctrl-C to stop)", file=sys.stderr)
+        try:
+            while True:
+                time.sleep(3600)
+        except KeyboardInterrupt:
+            print("dashboard stopped", file=sys.stderr)
 
 
 def cmd_compare(args: argparse.Namespace) -> None:
