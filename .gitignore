@@ -6,3 +6,6 @@ review-work/
 cli-tmp/
 .tmp/
 selection.json
+
+fix-plan.json
+fix-plan.md
