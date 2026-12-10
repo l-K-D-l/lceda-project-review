@@ -60,9 +60,10 @@ cd fixtures/review-esp
 - 立创开源平台（同拓扑参考设计，仅作交叉验证）：<https://oshwhub.com/>
 
 > AP5056、SY8088 的具体手册版本以厂商官网/立创商城页面为准；在报告里引用时必须带版本或下载日期。
-## 真实修改闭环（离线副本）
+## 真实修改闭环
 
-客户端当时处于离线模式，因此没有写回账号内工程，而是在本地副本 `ESP遥控器.eprj3` 上完成了真实修改：
+该演示在早期版本中于本地副本上完成验证。现版本已改为**全在线直改**：用户确认后直接修改账号工程并保存，
+不再创建离线副本（`SKILL.md` 第 8 步）：
 
 - 问题：`cand-010`「U38 的 EN 缺少 RC 延时电容」。
 - 操作：放置 1 µF 电容 `C100`（器件 `0603B105K160NT`，LCSC C93816），`rotation=90`，两端分别接 `EN` 与 `GND`；
@@ -77,4 +78,4 @@ python scripts/lceda_review.py compare --before fixtures/review-esp --after revi
 ```
 
 修改前后裁剪图见 [`screenshots/fix-en-rc.png`](screenshots/fix-en-rc.png)，总览见 [`screenshots/report.png`](screenshots/report.png)。
-若在线恢复，按 SKILL.md 第 8–9 步对目标工程重复同一流程即可写回。
+正式使用时，同一流程直接作用于在线工程：改完 `saveFile`，重新导出并运行 `compare`。

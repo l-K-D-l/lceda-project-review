@@ -118,6 +118,16 @@ class Cli:
         except Exception:
             return "UNKNOWN"
 
+    def require_online(self) -> str:
+        """Online-only policy: never edit a local offline copy implicitly."""
+        mode = self.mode()
+        if mode.upper() != "ONLINE":
+            raise ReviewError(
+                f"客户端当前模式为 {mode}。本 skill 只支持在线模式："
+                "请在客户端切回在线/登录账号后再运行；不要用离线副本代替用户工程。"
+            )
+        return mode
+
     def open_session(self, project_path: Optional[str] = None) -> str:
         args = ["open", "--headless", "true"]
         if project_path:

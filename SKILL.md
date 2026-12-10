@@ -20,7 +20,7 @@ description: >-
 - 本 skill 只通过 `lceda-pro` / `easyeda-pro` 内置 CLI 操作客户端；不直接改二进制工程文件。
 - 需要“读派生结果”（网表、DRC）时，必须先打开文档并等待就绪（`waitForDocumentReady`），否则会读到上一份文档的缓存。
 - 修改电路属于高风险操作：**先备份、先说明、一次只改一类问题、改完必须重新导出验证**。
-- 在线工程与离线工程能力不同：离线模式下列不出云端工程；不要用示例工程冒充用户工程。
+- 本 skill 只走**全在线模式**：任何修改都在用户确认后直接作用于账号内工程并保存；不创建、不修改离线副本，也不把本地副本当作交付物。
 - 数据手册优先于本 skill 的任何经验规则；规则与手册冲突时，以手册为准，并把冲突写进报告。
 
 ## 环境与前置检查
@@ -31,11 +31,11 @@ CLI_BIN="$(command -v lceda-pro || command -v easyeda-pro)"
 $SKILL_DIR/scripts/lceda_review.py detect
 ```
 
-`detect` 会输出 CLI 路径、版本、当前模式（ONLINE/OFFLINE）、`doctor` 结果。若模式为 `OFFLINE`：
+`detect` 会输出 CLI 路径、版本、当前模式、`doctor` 结果。**必须为 `ONLINE`**。若为 `OFFLINE`/`HALF_OFFLINE`：
 
-1. 明确告知用户“当前客户端处于离线模式，只能看到本地工程；要审查云端工程需先登录/切回在线”。
-2. 不要反复重试 `projects` 或导出；不要伪造工程列表。
-3. 若用户接受，只审查本地 `.eprj2/.eprj3`，并在报告里注明数据边界。
+1. 停止流程，明确告知用户“需要先在客户端切回在线/登录账号”；CLI 的 `mode switch` 不能切到 online（online 固定），只能由用户操作。
+2. 不要运行 `projects`/`prepare`，不要改用离线副本或示例工程。
+3. 注意：`projects`、`prepare`、`export`、`drc` 已内置在线检查，离线时会直接报错。
 
 运行脚本时的 Python 约束：
 
@@ -158,12 +158,14 @@ $SKILL_DIR/scripts/lceda_review.py fix --workdir review-<slug>
 `fix` 产出 `fix-plan.json` / `fix-plan.md`：按严重度排序、按板分组，逐项写“对象/原因/动作/验证”。
 执行修改时：
 
-1. **先备份**：复制 `raw/project.epro2` 与 `manifest.json` 到 `backup/`；记录工程 uuid。
-2. 在线工程用 Source API 改原理图（`sch_SourcePrimitiveComponent` / `sch_SourceWire` / `sch_SourceNetLabel` 等）；PCB 相关改动先确认封装/网络同步。
-3. 一次只处理一个主题（例如“只补 EN RC”），改完调用 `analyze`，确认没有引入新候选，再做下一项。
+1. **先备份**：用 `export` 把改前归档写到 `backup/<timestamp>/project.epro2`；记录工程 uuid。备份用于回滚，不是让 agent 去改副本。
+2. 用户逐项确认后，直接对**当前打开的本工程**执行 Source API 修改（`sch_SourcePrimitiveComponent` / `sch_SourceWire` / `sch_SourceNetLabel` 等）；PCB 改动先确认封装/网络同步。改完调用 `SYS_FileManager.saveFile` 保存到账号工程，再导出复核。
+3. 一次只处理一个主题（例如“只补 EN RC”），保存并 `analyze`，确认没有引入新候选，再做下一项。
 4. 每项都写“改了什么、为什么、依据哪份手册/哪一页”。
 5. 需要新增器件时，优先从工程已有库/立创库选同封装、同参数的料号；不要凭记忆写 LCSC 编号，必须查证。
 6. 改完重新 `prepare`/`export`，得到 `review-<slug>-after/`。
+
+**禁止**：把工程另存或复制成离线副本再改；用离线模式演示冒充“已改用户工程”。用户未确认的项不得写入。
 
 若用户只要“审查报告”不要改，跳过本步，但要在报告里保留 `fix-plan` 作为建议。
 
@@ -234,14 +236,14 @@ return true;
 
 1. **`open` 请求 60s 超时**：空会话实测也可能 20s+；`projects` 偶发 `REQUEST_TIMEOUT`。脚本已内置重试；手工调用时失败就重试一次，不要立刻判定没登录。
 2. **没有 `eda.dmt_Team.getAllTeams`**：用 `getAllTeamsInfo` / `getAllInvolvedTeamInfo` / `getCurrentTeamInfo`；`getAllTeamsInfo` 首次可能为空，等 300ms 再读。
-3. **模式 OFFLINE**：云端工程列表消失，只剩本地目录；先处理登录/模式，不要拿示例工程凑数。
+3. **模式非 ONLINE**：云端工程列表不可用；不要用本地目录/示例凑数。让用户切回在线后重跑，本 skill 不提供离线审查分支。
 4. **DSH 工作区根目录跑 Python**：`types.py` 遮蔽标准库，报 `GenericAlias`；换 cwd。
 5. **`doc api` 用法**：`--class-name X --method-name Y`；不要用 `--class X`/`--surface` 把整个 API 表拉进上下文。
 6. **网表按板不按页**：同一板任一页返回整板网表；多板工程要逐板取。
 7. **DRC 结果结构因版本而异**：先看 `value.ok`/`value.res`，再归一化；空 `res` 不等于没问题，可能是未就绪。
 8. **图片在归档根目录**：`IMAGE/` 可能为空，按 `<docUuid>.webp` 回退查找。
 9. **`saveFile` 会弹保存框**：自动化用 `saveFileToFileSystem(uri, file, fileName)`。
-10. **图片坐标**：原理图坐标 x 约 0..1430、y 为负；dashboard 用 `left=x/1500`、`top=-y/1000`，不同图幅要复核。
+10. **图片坐标**：原理图坐标随页面原点/图幅变化，dashboard 按该页器件 bbox 归一化；不要再用固定 1500×1000。
 
 ## 产物结构
 
@@ -268,6 +270,7 @@ review-<slug>/
 - [ ] 每条问题有证据（网表/坐标/手册条款）与 confidence。
 - [ ] P0 全部有数据手册或明确设计规范支撑；无来源的标“待确认”。
 - [ ] dashboard 能勾选并写回 `selection.json`。
-- [ ] 修改前有备份；每轮只改一类问题。
+- [ ] 客户端为 ONLINE；修改前有导出备份；每轮只改一类问题。
+- [ ] 修改已用 `saveFile` 保存进账号工程，而不是离线副本。
 - [ ] 修改后有重新导出的网表/DRC/截图，`compare` 显示 resolved/remaining/introduced。
 - [ ] 最终报告明确“已解决/仍存在/新增/未验证”，不夸大。

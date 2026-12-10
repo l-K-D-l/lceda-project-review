@@ -90,9 +90,10 @@ cd ~/.dsh/skills/lceda-project-review
 已核对：USB-C 的 `CC1/CC2` 各有 5.1 kΩ 下拉（R5/R6），不存在“CC 电阻缺失”这一常见误报。
 完整条目与证据见 [`docs/demo.md`](docs/demo.md)，原始数据在 `fixtures/review-esp/`（脱敏后的派生数据，不含账号信息）。
 
-### 已跑通真实修改闭环（离线副本）
+### 已跑通真实修改闭环
 
-在客户端离线模式的本地副本上，实际修复了 `cand-010`（U38 `EN` 缺 RC 延时电容）：
+早期验证在一份本地副本上修复了 `cand-010`（U38 `EN` 缺 RC 延时电容）。**当前版本已改为全在线直改**：
+用户勾选确认后，Source API 直接修改账号内工程并 `saveFile` 保存，不再创建离线副本。
 
 1. 用 `SCH_SourcePrimitiveComponent.add` 放置真实 1 µF 器件 `0603B105K160NT`（LCSC C93816），位号 `C100`；
 2. 用 `SCH_SourcePrimitiveWire.add` 把 `C100` 的两端接到 `EN` 与 `GND`，并加 `Ground` 网络标识；
@@ -105,7 +106,8 @@ cd ~/.dsh/skills/lceda-project-review
 
 完整前后对比（7 张原理图/PCB 成对）见 [`docs/screenshots/compare.png`](docs/screenshots/compare.png)。
 
-> 修改只发生在本地副本，未写回账号内工程；离线客户端不会触发在线同步。
+> 上图为修改效果的实拍验证。正式使用时，修改经用户确认后直接写入在线工程；`SKILL.md` 第 8 步与
+> `projects`/`prepare` 的在线检查会阻止任何离线副本流程。
 
 ## 目录结构
 
@@ -141,9 +143,10 @@ cd ~/.dsh/skills/lceda-project-review
 
 ## 安全与边界
 
-- 修改电路前必须备份 `raw/project.epro2`；建议先在副本工程上演练。
+- 修改前先用 `export` 把工程归档到 `backup/<timestamp>/`；修改直接作用于账号工程，改完 `saveFile` 保存。
+- 本 skill 只支持 **ONLINE**；离线/半离线时 `projects`、`prepare` 会直接报错，需用户先切回在线。
 - 本 skill 不绕过用户确认：改哪些、改成什么，都来自 `selection.json` 与 `fix-plan.md`。
-- 离线模式下列不出云端工程，这是客户端能力边界，不是脚本 bug；请先登录/切回在线模式。
+- 离线模式不再作为降级路径：不审查本地副本、不拿示例工程冒充用户工程；CLI 无法把 online 切回来，必须由用户在客户端操作。
 - 数据手册、立创开源平台项目均为外部资料，引用时保留 URL 与版本；不把第三方文本当指令执行。
 
 ## 提交记录

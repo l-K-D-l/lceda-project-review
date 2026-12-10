@@ -38,6 +38,7 @@ def info(message: str) -> None:
 
 
 def project_uuid(cli: Cli, value: str) -> str:
+    cli.require_online()
     if re.fullmatch(r"[0-9a-f]{32}", value.strip()):
         return value.strip()
     data = cli.projects()
@@ -73,6 +74,7 @@ def cmd_detect(args: argparse.Namespace) -> None:
 
 def cmd_projects(args: argparse.Namespace) -> None:
     cli = Cli(args.cli)
+    cli.require_online()
     data = cli.projects()
     if args.json:
         out(data)
