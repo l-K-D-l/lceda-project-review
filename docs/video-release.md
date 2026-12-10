@@ -25,7 +25,7 @@
 演示工程：ESP遥控器（ESP32-S3 + AP5056 + MAX17048 + CAN-FD）
 审查结果：31 项（1 P0 / 19 P1 / 11 P2）
 
-代码与文档：<仓库地址>
+代码与文档：https://github.com/l-K-D-l/lceda-project-review
 #嘉立创EDA AI生态热身赛
 ```
 

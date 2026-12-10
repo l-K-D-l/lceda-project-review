@@ -6,6 +6,8 @@
 它把“列工程 → 导工程 → 读架构 → 查手册 → 找问题 → 分级 → 图形化勾选 → 改板 → 前后对比”做成一条可复现、
 可审计的流水线，而不是让模型凭截图“猜板子”。
 
+仓库：<https://github.com/l-K-D-l/lceda-project-review>
+
 本仓库同时是一个 **DeepSeek Harness Skill**：把整个目录放进 `~/.dsh/skills/lceda-project-review/`，
 在会话里说“审查我的立创EDA工程”即可触发。
 
