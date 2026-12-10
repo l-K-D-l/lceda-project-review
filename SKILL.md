@@ -235,7 +235,7 @@ return true;
 ## 常见坑（按出现频率）
 
 1. **`open` 请求 60s 超时**：空会话实测也可能 20s+；`projects` 偶发 `REQUEST_TIMEOUT`。脚本已内置重试；手工调用时失败就重试一次，不要立刻判定没登录。
-2. **没有 `eda.dmt_Team.getAllTeams`**：用 `getAllTeamsInfo` / `getAllInvolvedTeamInfo` / `getCurrentTeamInfo`；`getAllTeamsInfo` 首次可能为空，等 300ms 再读。
+2. **没有 `eda.dmt_Team.getAllTeams`**：用 `getAllTeamsInfo` / `getAllInvolvedTeamInfo` / `getCurrentTeamInfo`；`getAllTeamsInfo` 登录后首次约 2–3 秒才填充，`getWorkspaceTree` 在此之前返回 null。`projects` 已内置等待与重试，手工调用要循环等待。
 3. **模式非 ONLINE**：云端工程列表不可用；不要用本地目录/示例凑数。让用户切回在线后重跑，本 skill 不提供离线审查分支。
 4. **DSH 工作区根目录跑 Python**：`types.py` 遮蔽标准库，报 `GenericAlias`；换 cwd。
 5. **`doc api` 用法**：`--class-name X --method-name Y`；不要用 `--class X`/`--surface` 把整个 API 表拉进上下文。

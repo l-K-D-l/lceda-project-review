@@ -229,9 +229,21 @@ for (let i = 0; i < 8; i++) {
   if (workspaces && workspaces.length) break;
   await new Promise(function (r) { setTimeout(r, 300); });
 }
+// The team cache is filled asynchronously after login; getWorkspaceTree returns
+// null until it is ready.  Wait for teams before walking the tree.
+for (let i = 0; i < 10; i++) {
+  let teams = null;
+  try { teams = await eda.dmt_Team.getAllTeamsInfo(); } catch (e) { teams = null; }
+  if (teams && teams.length) break;
+  await new Promise(function (r) { setTimeout(r, 500); });
+}
 for (const ws of (workspaces || [])) {
   let tree = null;
-  try { tree = await eda.dmt_Workspace.getWorkspaceTree(ws.uuid); } catch (e) { tree = null; }
+  for (let i = 0; i < 15; i++) {
+    try { tree = await eda.dmt_Workspace.getWorkspaceTree(ws.uuid); } catch (e) { tree = null; }
+    if (tree && tree.teams) break;
+    await new Promise(function (r) { setTimeout(r, 500); });
+  }
   for (const team of ((tree && tree.teams) || [])) {
     const projects = [];
     const add = function (p, folder) {
