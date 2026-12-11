@@ -329,38 +329,62 @@ def flatten_drc(value: Any) -> list[dict]:
 
 
 def drc_candidates(board: str, value: Any, scope: str) -> list[dict]:
-    out = []
+    """One candidate per (errorType, errorObjType, rule) group, not per violation.
+
+    A board with 28 identical "Connection Error / SMD Pad" violations is one finding
+    with 28 locations, not 28 findings — otherwise the report drowns in duplicates.
+    """
+    groups: dict[tuple[str, str, str], list[dict]] = {}
     for leaf in flatten_drc(value):
         etype = str(leaf.get("errorType") or "DRC")
+        obj = str(leaf.get("errorObjType") or "")
         rule = str(leaf.get("ruleName") or "")
-        err = leaf.get("errData") or {}
-        explanation = leaf.get("explanation") or {}
-        params = explanation.get("param") if isinstance(explanation, dict) else {}
-        detail = ""
-        if isinstance(params, dict):
-            detail = str(params.get("width") or params.get("shouldBe") or "")
-        if "Differential" in etype and err.get("net_P"):
-            detail = f"{err.get('net_P')} / {err.get('net_N')} 长度差 {params.get('width', '?')}，要求 {params.get('shouldBe', '?')}"
-        elif not detail:
-            detail = json.dumps(explanation, ensure_ascii=False)[:300] if explanation else rule
+        groups.setdefault((etype, obj, rule), []).append(leaf)
+
+    out = []
+    for (etype, obj, rule), leaves in groups.items():
+        details: list[str] = []
+        samples: list[dict] = []
+        refs: list[str] = []
+        for leaf in leaves[:20]:
+            err = leaf.get("errData") or {}
+            explanation = leaf.get("explanation") or {}
+            params = explanation.get("param") if isinstance(explanation, dict) else {}
+            detail = ""
+            if isinstance(params, dict):
+                detail = str(params.get("width") or params.get("shouldBe") or "")
+            if "Differential" in etype and err.get("net_P"):
+                detail = (f"{err.get('net_P')} / {err.get('net_N')} 长度差 "
+                          f"{params.get('width', '?')}，要求 {params.get('shouldBe', '?')}")
+            elif not detail:
+                detail = json.dumps(explanation, ensure_ascii=False)[:200] if explanation else rule
+            pos = leaf.get("pos")
+            details.append(f"{detail} @ {pos}" if pos else detail)
+            samples.append({"objs": leaf.get("objs"), "position": pos, "errData": err, "detail": detail})
+            for x in (leaf.get("objs") or []):
+                s = str(x)
+                if s not in refs:
+                    refs.append(s)
         severity = "high" if "error" in etype.lower() or "error" in rule.lower() else "low"
         if etype.lower().startswith("differential") or "differential" in rule.lower():
             severity = "medium"
+        n = len(leaves)
+        title = f"{scope} DRC：{etype}" + (f" / {obj}" if obj else "") + (f" × {n}" if n > 1 else "")
         out.append({
             "severity_hint": severity,
             "category": "DRC",
-            "title": f"{scope} DRC：{etype}" + (f" / {leaf.get('errorObjType')}" if leaf.get("errorObjType") else ""),
-            "detail": f"板 {board}：{detail}",
+            "title": title,
+            "detail": f"板 {board}：共 {n} 处。" + "；".join(details[:8]) + ("；…" if n > 8 else ""),
             "evidence": {
                 "board": board,
                 "scope": scope,
                 "rule": rule,
                 "errorType": etype,
-                "objs": leaf.get("objs"),
-                "position": leaf.get("pos"),
-                "errData": err,
+                "errorObjType": obj,
+                "count": n,
+                "samples": samples,
             },
-            "refs": [str(x) for x in (leaf.get("objs") or [])],
+            "refs": refs[:40],
             "confidence": "high",
             "needs_review": False,
             "source": "easyeda-drc",
@@ -396,6 +420,8 @@ def run_checks(model: BoardModel) -> list[dict]:
     b = model.name
 
     # 1) Unconnected power / reset / exposed pads
+    floating: list[dict] = []
+    unpadded: list[dict] = []
     for pin in model.all_pins():
         if pin["net"]:
             continue
@@ -403,37 +429,82 @@ def run_checks(model: BoardModel) -> list[dict]:
         if not name or name.upper() in ("NC", "DNC", "ALRT#", "ALERT#"):
             continue
         if POWER_PIN_RE.match(name) or RESET_PIN_RE.match(name):
-            out.append(candidate(
-                "high", "连接性", f"{pin['designator']}.{name} 电源/复位引脚悬空",
-                f"{pin['designator']}（{pin['component']['part']}）的 {name} 引脚没有连接任何网络。",
-                {"board": b, "designator": pin["designator"], "pin": name, "number": pin["number"]},
-                [pin["designator"]], needs_review=False,
-                suggested_fix="确认该引脚是否应接电源/复位网络；若不用，按数据手册处理（上拉/下拉/接地），不要悬空。",
-                source="netlist",
-            ))
+            floating.append(pin)
         elif name.upper().startswith(("EP", "EPAD", "PAD")) and not is_ground(""):
-            out.append(candidate(
-                "medium", "连接性", f"{pin['designator']}.{name} 散热焊盘未接地",
-                f"{pin['designator']} 的 {name} 引脚未连接，散热/回流路径可能不足。",
-                {"board": b, "designator": pin["designator"], "pin": name, "number": pin["number"]},
-                [pin["designator"]], needs_review=False,
-                suggested_fix="将散热焊盘接到 GND，并按数据手册布置过孔阵列。",
-                source="netlist",
-            ))
+            unpadded.append(pin)
+
+    if len(floating) == 1:
+        pin = floating[0]
+        out.append(candidate(
+            "high", "连接性", f"{pin['designator']}.{pin['name']} 电源/复位引脚悬空",
+            f"{pin['designator']}（{pin['component']['part']}）的 {pin['name']} 引脚没有连接任何网络。",
+            {"board": b, "designator": pin["designator"], "pin": pin["name"], "number": pin["number"]},
+            [pin["designator"]], needs_review=False,
+            suggested_fix="确认该引脚是否应接电源/复位网络；若不用，按数据手册处理（上拉/下拉/接地），不要悬空。",
+            source="netlist",
+        ))
+    elif floating:
+        # 同一板多个电源脚同时悬空，更可能是网络标签/网表解析问题，而不是真的都悬空
+        names = [f"{p['designator']}.{p['name']}" for p in floating]
+        out.append(candidate(
+            "medium" if len(floating) > 2 else "high", "连接性",
+            f"{len(floating)} 个电源/复位引脚悬空：{'、'.join(names[:8])}" + ("…" if len(names) > 8 else ""),
+            f"板 {b} 有 {len(floating)} 个电源/复位引脚没有网络：{'、'.join(names)}。"
+            "同一板出现多个悬空电源脚时，更常见的原因是原理图网络标签与 PCB 网表不一致"
+            "（看 DRC 的 Netlist Error）或网表解析缺口，而不是这些脚真的都悬空——先核对网表再逐个确认。",
+            {"board": b, "pins": [{"designator": p["designator"], "pin": p["name"],
+                                   "number": p["number"], "part": p["component"]["part"]} for p in floating]},
+            sorted({p["designator"] for p in floating}), needs_review=True,
+            suggested_fix="先在原理图上确认这些脚的网络标签是否与 PCB 一致；确认确实悬空后，按数据手册上拉/下拉/接地。",
+            source="netlist",
+        ))
+
+    if unpadded:
+        names = [f"{p['designator']}.{p['name']}" for p in unpadded]
+        out.append(candidate(
+            "medium", "连接性",
+            f"{len(unpadded)} 个散热焊盘未接地：{'、'.join(names[:8])}" + ("…" if len(names) > 8 else ""),
+            f"板 {b}：{'、'.join(names)} 未连接，散热/回流路径可能不足。",
+            {"board": b, "pins": [{"designator": p["designator"], "pin": p["name"],
+                                   "number": p["number"]} for p in unpadded]},
+            sorted({p["designator"] for p in unpadded}), needs_review=False,
+            suggested_fix="将散热焊盘接到 GND，并按数据手册布置过孔阵列。",
+            source="netlist",
+        ))
 
     # 2) Single-pin nets
+    singles: list[tuple[str, dict]] = []
     for net, pins in model.nets.items():
         if len(pins) != 1 or is_ground(net) or is_power_net(net):
             continue
         ref = pins[0]
         if ref["pin"].upper() in ("NC", "DNC"):
             continue
+        singles.append((net, ref))
+
+    if len(singles) == 1:
+        net, ref = singles[0]
         out.append(candidate(
             "medium", "连接性", f"单点网络 {net} 只连接了 {ref['designator']}.{ref['pin']}",
             f"网络 {net} 只有一个引脚，实际没有形成回路，容易在改板/网表导入后丢失。",
             {"board": b, "net": net, "designator": ref["designator"], "pin": ref["pin"]},
             [ref["designator"]], needs_review=False,
             suggested_fix=f"确认 {net} 的用途：接到目标引脚，或在原理图上放置明确的 no-connect 标记。",
+            source="netlist",
+        ))
+    elif singles:
+        nets = [n for n, _ in singles]
+        out.append(candidate(
+            "medium", "连接性",
+            f"{len(singles)} 个单点网络：{'、'.join(nets[:10])}" + ("…" if len(nets) > 10 else ""),
+            f"板 {b} 有 {len(singles)} 个只连接一个引脚的网络："
+            + "、".join(f"{n}（{r['designator']}.{r['pin']}）" for n, r in singles[:20])
+            + ("…" if len(singles) > 20 else "")
+            + "。单点网络通常意味着另一端的网络标签与这一端不同名（原理图与 PCB 网表不一致），"
+              "或该网络确实只接了一个脚；成片出现时优先查前者。",
+            {"board": b, "nets": [{"net": n, "designator": r["designator"], "pin": r["pin"]} for n, r in singles]},
+            sorted({r["designator"] for _, r in singles}), needs_review=len(singles) > 5,
+            suggested_fix="逐个确认：另一端是否用了不同的网络名（改名或加网络标签统一），或该脚应标 no-connect。",
             source="netlist",
         ))
 

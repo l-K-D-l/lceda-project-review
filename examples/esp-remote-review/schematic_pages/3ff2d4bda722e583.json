@@ -1,0 +1,2346 @@
+{
+  "uuid": "3ff2d4bda722e583",
+  "title": "P2",
+  "meta": {
+    "board": "遥控器",
+    "id": "2",
+    "file": "2.esch"
+  },
+  "components": [
+    {
+      "id": "e7",
+      "designator": "C40",
+      "value": "100nF",
+      "device": "42b9ab0926f9e289",
+      "symbol": "25c6e74ebc584d20",
+      "footprint": "",
+      "manufacturer": "YAGEO(国巨)",
+      "supplier": "C14663",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+      "x": 125.0,
+      "y": 710.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "42b9ab0926f9e289",
+        "Symbol": "25c6e74ebc584d20",
+        "Footprint": "",
+        "Designator": "C40",
+        "Supplier": "LCSC",
+        "Manufacturer": "YAGEO(国巨)",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "Value": "100nF",
+        "Supplier Part": "C14663",
+        "JLCPCB Part Class": "Basic Part",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge19",
+        "LCSC Part Name": "100nF ±10% 50V",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Tolerance": "±10%",
+        "Voltage Rated": "50V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:50V;材质(温度系数):X7R;"
+      }
+    },
+    {
+      "id": "e9",
+      "designator": "R87",
+      "value": "",
+      "device": "994f8624bee9404a",
+      "symbol": "44e751ff959e8393",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 185.0,
+      "y": 360.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "994f8624bee9404a",
+        "Symbol": "44e751ff959e8393",
+        "Footprint": "",
+        "Designator": "R87",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge12",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e10",
+      "designator": "R88",
+      "value": "",
+      "device": "994f8624bee9404a",
+      "symbol": "44e751ff959e8393",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 255.0,
+      "y": 360.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "994f8624bee9404a",
+        "Symbol": "44e751ff959e8393",
+        "Footprint": "",
+        "Designator": "R88",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge10",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e44",
+      "designator": "U38",
+      "value": "",
+      "device": "a2c73c288a7c022a",
+      "symbol": "119d5219afc1ba7d",
+      "footprint": "",
+      "manufacturer": "ESPRESSIF(乐鑫)",
+      "supplier": "C2980300",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220628/A2AC12B3C87735CAEB7EBE2DBE80936C.pdf",
+      "x": 255.0,
+      "y": 625.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "a2c73c288a7c022a",
+        "Symbol": "119d5219afc1ba7d",
+        "Footprint": "",
+        "Designator": "U38",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge96",
+        "LCSC Part Name": "通用型Wi-Fi+低功耗蓝牙MCU模组",
+        "Supplier Part": "C2980300",
+        "Manufacturer": "ESPRESSIF(乐鑫)",
+        "Manufacturer Part": "ESP32-S3-WROOM-1U-N8R8",
+        "Supplier Footprint": "SMD,18x19.2mm",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220628/A2AC12B3C87735CAEB7EBE2DBE80936C.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "36199533deec4e26b7f6f73abf45ee22",
+        "3D Model Title": "WIRELM-SMD_ESP32-S3-WROOM-1U",
+        "3D Model Transform": "709.4474,756.2977,0,0,0,0,0,19.685,0",
+        "Description": ""
+      }
+    },
+    {
+      "id": "e59",
+      "designator": "SW35",
+      "value": "",
+      "device": "18c48356e1fd337f",
+      "symbol": "03b3e3a56733093a",
+      "footprint": "",
+      "manufacturer": "ALPSALPINE(阿尔卑斯阿尔派)",
+      "supplier": "C146170",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180125/C146170_15168615510911301620.pdf",
+      "x": 180.0,
+      "y": 130.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "18c48356e1fd337f",
+        "Symbol": "03b3e3a56733093a",
+        "Footprint": "",
+        "Designator": "SW35",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge257",
+        "LCSC Part Name": "RKJXV1224005",
+        "Supplier Part": "C146170",
+        "Manufacturer": "ALPSALPINE(阿尔卑斯阿尔派)",
+        "Manufacturer Part": "RKJXV1224005",
+        "Supplier Footprint": "插件,13x13mm",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180125/C146170_15168615510911301620.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "d71267aa208e4a128cc15a7eb8740b01",
+        "3D Model Title": "SW-TH_RKJXV1224005",
+        "3D Model Transform": "681.101,838.581,0,0,0,0,-5.905,-5.906,-86.614",
+        "Description": "操纵杆复位 中央按动开关 适用于航模玩具遥控器电位器、3D摇杆PS4手柄游戏机、无人机摇杆电位器、工业控制器"
+      }
+    },
+    {
+      "id": "e60",
+      "designator": "SW36",
+      "value": "",
+      "device": "18c48356e1fd337f",
+      "symbol": "03b3e3a56733093a",
+      "footprint": "",
+      "manufacturer": "ALPSALPINE(阿尔卑斯阿尔派)",
+      "supplier": "C146170",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180125/C146170_15168615510911301620.pdf",
+      "x": 355.0,
+      "y": 135.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "18c48356e1fd337f",
+        "Symbol": "03b3e3a56733093a",
+        "Footprint": "",
+        "Designator": "SW36",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge258",
+        "LCSC Part Name": "RKJXV1224005",
+        "Supplier Part": "C146170",
+        "Manufacturer": "ALPSALPINE(阿尔卑斯阿尔派)",
+        "Manufacturer Part": "RKJXV1224005",
+        "Supplier Footprint": "插件,13x13mm",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20180125/C146170_15168615510911301620.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "d71267aa208e4a128cc15a7eb8740b01",
+        "3D Model Title": "SW-TH_RKJXV1224005",
+        "3D Model Transform": "681.101,838.581,0,0,0,0,-5.905,-5.906,-86.614",
+        "Description": "操纵杆复位 中央按动开关 适用于航模玩具遥控器电位器、3D摇杆PS4手柄游戏机、无人机摇杆电位器、工业控制器"
+      }
+    },
+    {
+      "id": "e61",
+      "designator": "R115",
+      "value": "0R",
+      "device": "ba237b2d6c3b5682",
+      "symbol": "d973ba1fd415c86f",
+      "footprint": "",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 105.0,
+      "y": 380.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "ba237b2d6c3b5682",
+        "Symbol": "d973ba1fd415c86f",
+        "Footprint": "",
+        "Designator": "R115",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge232_1",
+        "LCSC Part Name": "20Ω ±1% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF200JT5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "0R",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:20Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e62",
+      "designator": "R23",
+      "value": "0R",
+      "device": "ba237b2d6c3b5682",
+      "symbol": "d973ba1fd415c86f",
+      "footprint": "",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 70.0,
+      "y": 380.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "ba237b2d6c3b5682",
+        "Symbol": "d973ba1fd415c86f",
+        "Footprint": "",
+        "Designator": "R23",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge232",
+        "LCSC Part Name": "20Ω ±1% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF200JT5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "0R",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:20Ω;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e113",
+      "designator": "U1",
+      "value": "",
+      "device": "d4c4df383c4c3b6d",
+      "symbol": "19f785aeaeaef184",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 555.0,
+      "y": 775.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "d4c4df383c4c3b6d",
+        "Symbol": "19f785aeaeaef184",
+        "Footprint": "",
+        "Unique ID": "gge271",
+        "Designator": "U1",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e115",
+      "designator": "U2",
+      "value": "",
+      "device": "d4c4df383c4c3b6d",
+      "symbol": "19f785aeaeaef184",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 555.0,
+      "y": 740.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "d4c4df383c4c3b6d",
+        "Symbol": "19f785aeaeaef184",
+        "Footprint": "",
+        "Designator": "U2",
+        "Name": "={Manufacturer Part}",
+        "Unique ID": "gge272",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e123",
+      "designator": "FPC1",
+      "value": "",
+      "device": "f0bdb7a8fa753960",
+      "symbol": "8714870edbbb07f2",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 1085.0,
+      "y": 650.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "f0bdb7a8fa753960",
+        "Symbol": "8714870edbbb07f2",
+        "Footprint": "",
+        "Unique ID": "gge273",
+        "Name": "={Manufacturer Part}",
+        "Designator": "FPC1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e127",
+      "designator": "R1",
+      "value": "",
+      "device": "caa322d6baa0ad82",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 1015.0,
+      "y": 665.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "caa322d6baa0ad82",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Unique ID": "gge274",
+        "Designator": "R1",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e130",
+      "designator": "R2",
+      "value": "1K",
+      "device": "8f49dce063b9ed1b",
+      "symbol": "b7b14a269305d45e",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 905.0,
+      "y": 715.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "8f49dce063b9ed1b",
+        "Symbol": "b7b14a269305d45e",
+        "Footprint": "",
+        "Designator": "R2",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge43_1",
+        "LCSC Part Name": "100kΩ ±5% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603J104 TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "1K",
+        "Tolerance": "±5%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±5%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e139",
+      "designator": "R4",
+      "value": "2.2R",
+      "device": "caa322d6baa0ad82",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 1015.0,
+      "y": 760.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "caa322d6baa0ad82",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Unique ID": "gge275",
+        "Designator": "R4",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Value": "2.2R"
+      }
+    },
+    {
+      "id": "e140",
+      "designator": "SW1",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 555.0,
+      "y": 385.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Unique ID": "gge278",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e141",
+      "designator": "SW3",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 620.0,
+      "y": 385.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW3",
+        "Unique ID": "gge279",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e142",
+      "designator": "SW4",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 690.0,
+      "y": 385.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW4",
+        "Unique ID": "gge280",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e143",
+      "designator": "SW5",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 755.0,
+      "y": 385.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW5",
+        "Unique ID": "gge281",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e144",
+      "designator": "SW6",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 570.0,
+      "y": 650.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW6",
+        "Unique ID": "gge282",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e145",
+      "designator": "SW7",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 625.0,
+      "y": 650.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW7",
+        "Unique ID": "gge283",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e146",
+      "designator": "SW8",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 680.0,
+      "y": 650.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW8",
+        "Unique ID": "gge284",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e147",
+      "designator": "SW9",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 735.0,
+      "y": 650.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW9",
+        "Unique ID": "gge285",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e148",
+      "designator": "SW10",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 575.0,
+      "y": 515.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW10",
+        "Unique ID": "gge286",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e149",
+      "designator": "SW11",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 630.0,
+      "y": 515.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW11",
+        "Unique ID": "gge287",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e150",
+      "designator": "SW12",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 685.0,
+      "y": 515.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW12",
+        "Unique ID": "gge288",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e151",
+      "designator": "C3",
+      "value": "10uF",
+      "device": "2237363a58305405",
+      "symbol": "48b46dfc52137b8b",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 85.0,
+      "y": 710.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "2237363a58305405",
+        "Symbol": "48b46dfc52137b8b",
+        "Footprint": "",
+        "Unique ID": "gge289",
+        "Designator": "C3",
+        "Supplier Footprint": "0805",
+        "3D Model": "1ba041120af144c991958decab20d241|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+        "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+        "Value": "10uF",
+        "Name": "={Value}",
+        "Description": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e153",
+      "designator": "SW2",
+      "value": "",
+      "device": "1164e6d97425b0b9",
+      "symbol": "3c7e449f68ceaf8a",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 740.0,
+      "y": 515.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "1164e6d97425b0b9",
+        "Symbol": "3c7e449f68ceaf8a",
+        "Footprint": "",
+        "Name": "={Manufacturer Part}",
+        "Designator": "SW2",
+        "Unique ID": "gge288_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e161",
+      "designator": "U4",
+      "value": "",
+      "device": "d3600fe2eb1eaa07",
+      "symbol": "075d25c6cce63e52",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 425.0,
+      "y": 775.0,
+      "rotation": 180.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "d3600fe2eb1eaa07",
+        "Symbol": "075d25c6cce63e52",
+        "Footprint": "",
+        "Designator": "U4",
+        "Name": "={Manufacturer Part}",
+        "Unique ID": "gge292",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e163",
+      "designator": "R12",
+      "value": "",
+      "device": "994f8624bee9404a",
+      "symbol": "44e751ff959e8393",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 325.0,
+      "y": 360.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "994f8624bee9404a",
+        "Symbol": "44e751ff959e8393",
+        "Footprint": "",
+        "Designator": "R12",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge10_1",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e164",
+      "designator": "R16",
+      "value": "10K",
+      "device": "caa322d6baa0ad82",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "5a1c1660320021b9",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 450.0,
+      "y": 625.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "caa322d6baa0ad82",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "5a1c1660320021b9",
+        "Unique ID": "gge294",
+        "Designator": "R16",
+        "Supplier Footprint": "0603",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "10K",
+        "Name": "={Value}",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e175",
+      "designator": "Q1",
+      "value": "",
+      "device": "cd3ca8e5221eef5a",
+      "symbol": "8a821ef1c092b741",
+      "footprint": "",
+      "manufacturer": "AOS",
+      "supplier": "C15127",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160507/1462613609053.pdf",
+      "x": 975.0,
+      "y": 750.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "cd3ca8e5221eef5a",
+        "Symbol": "8a821ef1c092b741",
+        "Footprint": "",
+        "Designator": "Q1",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge42_1",
+        "LCSC Part Name": "1个P沟道 耐压:30V 电流:4A",
+        "Supplier Part": "C15127",
+        "Manufacturer": "AOS",
+        "Manufacturer Part": "AO3401A",
+        "Supplier Footprint": "SOT-23",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160507/1462613609053.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "c62791f0466c4ae2a892c056b845b0ca",
+        "3D Model Title": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+        "3D Model Transform": "98.64468,114.173,0,180,0,0,0,0,0",
+        "Type": "1个P沟道",
+        "Drain Source Voltage (Vdss)": "30V",
+        "Continuous Drain Current (Id)": "4A",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "44mΩ@10V,4.3A",
+        "Power Dissipation (Pd)": "1.4W",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "1.3V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "12.2nC@4.5V",
+        "Input Capacitance (Ciss@Vds)": "1.2nF@15V",
+        "Operating Temperature": "-55℃~+150℃@(Tj)",
+        "Description": "类型:1个P沟道;漏源电压(Vdss):30V;连续漏极电流(Id):4A;导通电阻(RDS(on)@Vgs,Id):44mΩ@10V,4.3A;功率(Pd):1.4W;阈值电压(Vgs(th)@Id):1.3V@250uA;"
+      }
+    },
+    {
+      "id": "e176",
+      "designator": "R17",
+      "value": "10K",
+      "device": "8f49dce063b9ed1b",
+      "symbol": "b7b14a269305d45e",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 940.0,
+      "y": 735.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "8f49dce063b9ed1b",
+        "Symbol": "b7b14a269305d45e",
+        "Footprint": "",
+        "Designator": "R17",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge44_1",
+        "LCSC Part Name": "100kΩ ±5% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603J104 TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "10K",
+        "Tolerance": "±5%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±5%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e180",
+      "designator": "SW13",
+      "value": "",
+      "device": "cb7ed36fe028a687",
+      "symbol": "fdfcbfbadf81dfc9",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 905.0,
+      "y": 465.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "cb7ed36fe028a687",
+        "Symbol": "fdfcbfbadf81dfc9",
+        "Footprint": "",
+        "Designator": "SW13",
+        "Name": "={Manufacturer Part}",
+        "Unique ID": "gge295",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e181",
+      "designator": "SW15",
+      "value": "",
+      "device": "cb7ed36fe028a687",
+      "symbol": "fdfcbfbadf81dfc9",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 1035.0,
+      "y": 465.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "cb7ed36fe028a687",
+        "Symbol": "fdfcbfbadf81dfc9",
+        "Footprint": "",
+        "Designator": "SW15",
+        "Name": "={Manufacturer Part}",
+        "Unique ID": "gge295_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e187",
+      "designator": "C4",
+      "value": "100nF",
+      "device": "d1e882a67738d443",
+      "symbol": "48b46dfc52137b8b",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 185.0,
+      "y": 320.0,
+      "rotation": 270.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "d1e882a67738d443",
+        "Symbol": "48b46dfc52137b8b",
+        "Footprint": "",
+        "Unique ID": "",
+        "Designator": "C4",
+        "Supplier Footprint": "0603",
+        "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "100nF",
+        "Name": "={Value}",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    }
+  ],
+  "texts": [
+    {
+      "text": "35,36,37用于\n内部PSROM",
+      "x": 385,
+      "y": 585
+    },
+    {
+      "text": "主控芯片",
+      "x": 220,
+      "y": 280
+    }
+  ],
+  "pins": {
+    "C40.1": {
+      "name": "1",
+      "net": "3V3",
+      "value": "100nF"
+    },
+    "U38.2": {
+      "name": "3V3",
+      "net": "3V3",
+      "value": ""
+    },
+    "C3.1": {
+      "name": "1",
+      "net": "3V3",
+      "value": "10uF"
+    },
+    "C40.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "100nF"
+    },
+    "U38.41": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "U38.1": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "U38.40": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "C3.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "10uF"
+    },
+    "R87.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": ""
+    },
+    "R87.1": {
+      "name": "1",
+      "net": "EN",
+      "value": ""
+    },
+    "C4.1": {
+      "name": "1",
+      "net": "EN",
+      "value": "100nF"
+    },
+    "R88.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": ""
+    },
+    "R88.1": {
+      "name": "1",
+      "net": "IO0",
+      "value": ""
+    },
+    "U38.14": {
+      "name": "IO20",
+      "net": "IO20",
+      "value": ""
+    },
+    "U38.13": {
+      "name": "IO19",
+      "net": "IO19",
+      "value": ""
+    },
+    "U38.12": {
+      "name": "IO8",
+      "net": "IO8",
+      "value": ""
+    },
+    "U38.11": {
+      "name": "IO18",
+      "net": "IO18",
+      "value": ""
+    },
+    "U38.10": {
+      "name": "IO17",
+      "net": "IO17",
+      "value": ""
+    },
+    "U38.9": {
+      "name": "IO16",
+      "net": "IO16",
+      "value": ""
+    },
+    "U38.8": {
+      "name": "IO15",
+      "net": "IO15",
+      "value": ""
+    },
+    "U38.7": {
+      "name": "IO7",
+      "net": "IO7",
+      "value": ""
+    },
+    "U38.6": {
+      "name": "IO6",
+      "net": "IO6",
+      "value": ""
+    },
+    "U38.5": {
+      "name": "IO5",
+      "net": "IO5",
+      "value": ""
+    },
+    "U38.4": {
+      "name": "IO4",
+      "net": "IO4",
+      "value": ""
+    },
+    "U38.3": {
+      "name": "EN",
+      "net": "EN",
+      "value": ""
+    },
+    "U38.26": {
+      "name": "IO45",
+      "net": "IO45",
+      "value": ""
+    },
+    "U38.25": {
+      "name": "IO48",
+      "net": "IO48",
+      "value": ""
+    },
+    "U38.24": {
+      "name": "IO47",
+      "net": "IO47",
+      "value": ""
+    },
+    "U38.23": {
+      "name": "IO21",
+      "net": "IO21",
+      "value": ""
+    },
+    "U38.22": {
+      "name": "IO14",
+      "net": "IO14",
+      "value": ""
+    },
+    "U38.21": {
+      "name": "IO13",
+      "net": "IO13",
+      "value": ""
+    },
+    "U38.20": {
+      "name": "IO12",
+      "net": "IO12",
+      "value": ""
+    },
+    "U38.19": {
+      "name": "IO11",
+      "net": "IO11",
+      "value": ""
+    },
+    "U38.18": {
+      "name": "IO10",
+      "net": "IO10",
+      "value": ""
+    },
+    "U38.17": {
+      "name": "IO9",
+      "net": "IO9",
+      "value": ""
+    },
+    "U38.16": {
+      "name": "IO46",
+      "net": "IO46",
+      "value": ""
+    },
+    "U38.15": {
+      "name": "IO3",
+      "net": "IO3",
+      "value": ""
+    },
+    "U38.27": {
+      "name": "IO0",
+      "net": "IO0",
+      "value": ""
+    },
+    "U38.28": {
+      "name": "IO35",
+      "net": null,
+      "value": ""
+    },
+    "U38.29": {
+      "name": "IO36",
+      "net": null,
+      "value": ""
+    },
+    "U38.30": {
+      "name": "IO37",
+      "net": null,
+      "value": ""
+    },
+    "U38.31": {
+      "name": "IO38",
+      "net": "IO38",
+      "value": ""
+    },
+    "U38.32": {
+      "name": "IO39",
+      "net": "IO39",
+      "value": ""
+    },
+    "U38.33": {
+      "name": "IO40",
+      "net": "IO40",
+      "value": ""
+    },
+    "U38.34": {
+      "name": "IO41",
+      "net": "IO41",
+      "value": ""
+    },
+    "U38.35": {
+      "name": "IO42",
+      "net": "IO42",
+      "value": ""
+    },
+    "U38.36": {
+      "name": "RXD0",
+      "net": "RX",
+      "value": ""
+    },
+    "U38.37": {
+      "name": "TXD0",
+      "net": "TX",
+      "value": ""
+    },
+    "U38.38": {
+      "name": "IO2",
+      "net": "IO2",
+      "value": ""
+    },
+    "U38.39": {
+      "name": "IO1",
+      "net": "IO1",
+      "value": ""
+    },
+    "SW35.1": {
+      "name": "B",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.2": {
+      "name": "DTA",
+      "net": "CH4",
+      "value": ""
+    },
+    "SW35.3": {
+      "name": "A",
+      "net": "3V3",
+      "value": ""
+    },
+    "SW35.4": {
+      "name": "A",
+      "net": "3V3",
+      "value": ""
+    },
+    "SW35.5": {
+      "name": "DTA",
+      "net": "CH3",
+      "value": ""
+    },
+    "SW35.6": {
+      "name": "B",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.8": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.9": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.10": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.7": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.a": {
+      "name": "a",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.c": {
+      "name": "c",
+      "net": "GND",
+      "value": ""
+    },
+    "SW35.b": {
+      "name": "b",
+      "net": "KEY_3",
+      "value": ""
+    },
+    "SW35.d": {
+      "name": "d",
+      "net": "KEY_3",
+      "value": ""
+    },
+    "SW36.1": {
+      "name": "B",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.2": {
+      "name": "DTA",
+      "net": "CH1",
+      "value": ""
+    },
+    "SW36.3": {
+      "name": "A",
+      "net": "3V3",
+      "value": ""
+    },
+    "SW36.4": {
+      "name": "A",
+      "net": "3V3",
+      "value": ""
+    },
+    "SW36.5": {
+      "name": "DTA",
+      "net": "CH0",
+      "value": ""
+    },
+    "SW36.6": {
+      "name": "B",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.8": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.9": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.10": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.7": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.a": {
+      "name": "a",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.c": {
+      "name": "c",
+      "net": "GND",
+      "value": ""
+    },
+    "SW36.b": {
+      "name": "b",
+      "net": "KEY_4",
+      "value": ""
+    },
+    "SW36.d": {
+      "name": "d",
+      "net": "KEY_4",
+      "value": ""
+    },
+    "R115.2": {
+      "name": "2",
+      "net": "D+",
+      "value": "0R"
+    },
+    "R115.1": {
+      "name": "1",
+      "net": "U_USB_D+",
+      "value": "0R"
+    },
+    "R23.2": {
+      "name": "2",
+      "net": "D-",
+      "value": "0R"
+    },
+    "R23.1": {
+      "name": "1",
+      "net": "U_USB_D-",
+      "value": "0R"
+    },
+    "U1.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "U1.1": {
+      "name": "1",
+      "net": "EN",
+      "value": ""
+    },
+    "U2.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "U2.1": {
+      "name": "1",
+      "net": "IO0",
+      "value": ""
+    },
+    "FPC1.1": {
+      "name": "1",
+      "net": "LEDA",
+      "value": ""
+    },
+    "FPC1.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "FPC1.3": {
+      "name": "3",
+      "net": "LCD_RST",
+      "value": ""
+    },
+    "R1.2": {
+      "name": "2",
+      "net": "LCD_RST",
+      "value": ""
+    },
+    "FPC1.4": {
+      "name": "4",
+      "net": "LCD_DC",
+      "value": ""
+    },
+    "FPC1.5": {
+      "name": "5",
+      "net": "LCD_MOSI",
+      "value": ""
+    },
+    "FPC1.6": {
+      "name": "6",
+      "net": "LCD_SCK",
+      "value": ""
+    },
+    "FPC1.7": {
+      "name": "7",
+      "net": "3V3",
+      "value": ""
+    },
+    "FPC1.8": {
+      "name": "8",
+      "net": "LCD_CS",
+      "value": ""
+    },
+    "FPC1.9": {
+      "name": "9",
+      "net": "GND",
+      "value": ""
+    },
+    "FPC1.10": {
+      "name": "10",
+      "net": "GND",
+      "value": ""
+    },
+    "R1.1": {
+      "name": "1",
+      "net": "3V3",
+      "value": ""
+    },
+    "R2.2": {
+      "name": "2",
+      "net": "LCD_BL",
+      "value": "1K"
+    },
+    "R2.1": {
+      "name": "1",
+      "net": null,
+      "value": "1K"
+    },
+    "Q1.1": {
+      "name": "G",
+      "net": null,
+      "value": ""
+    },
+    "R17.1": {
+      "name": "1",
+      "net": null,
+      "value": "10K"
+    },
+    "R4.2": {
+      "name": "2",
+      "net": "LEDA",
+      "value": "2.2R"
+    },
+    "R4.1": {
+      "name": "1",
+      "net": null,
+      "value": "2.2R"
+    },
+    "Q1.3": {
+      "name": "D",
+      "net": null,
+      "value": ""
+    },
+    "SW1.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW1.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW3.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW3.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW4.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW4.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW5.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW5.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW1.3": {
+      "name": "3",
+      "net": "KEY_5",
+      "value": ""
+    },
+    "SW1.4": {
+      "name": "4",
+      "net": "KEY_5",
+      "value": ""
+    },
+    "SW3.3": {
+      "name": "3",
+      "net": "KEY_6",
+      "value": ""
+    },
+    "SW3.4": {
+      "name": "4",
+      "net": "KEY_6",
+      "value": ""
+    },
+    "SW4.3": {
+      "name": "3",
+      "net": "KEY_7",
+      "value": ""
+    },
+    "SW4.4": {
+      "name": "4",
+      "net": "KEY_7",
+      "value": ""
+    },
+    "SW5.3": {
+      "name": "3",
+      "net": "KEY_8",
+      "value": ""
+    },
+    "SW5.4": {
+      "name": "4",
+      "net": "KEY_8",
+      "value": ""
+    },
+    "SW6.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW6.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW7.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW7.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW8.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW8.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW9.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW9.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW6.3": {
+      "name": "3",
+      "net": "KEY_9",
+      "value": ""
+    },
+    "SW6.4": {
+      "name": "4",
+      "net": "KEY_9",
+      "value": ""
+    },
+    "SW7.3": {
+      "name": "3",
+      "net": "KEY_10",
+      "value": ""
+    },
+    "SW7.4": {
+      "name": "4",
+      "net": "KEY_10",
+      "value": ""
+    },
+    "SW8.3": {
+      "name": "3",
+      "net": "KEY_11",
+      "value": ""
+    },
+    "SW8.4": {
+      "name": "4",
+      "net": "KEY_11",
+      "value": ""
+    },
+    "SW9.3": {
+      "name": "3",
+      "net": "KEY_12",
+      "value": ""
+    },
+    "SW9.4": {
+      "name": "4",
+      "net": "KEY_12",
+      "value": ""
+    },
+    "SW10.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW10.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW11.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW11.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW12.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW12.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW2.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "SW2.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "SW10.3": {
+      "name": "3",
+      "net": "KEY_13",
+      "value": ""
+    },
+    "SW10.4": {
+      "name": "4",
+      "net": "KEY_13",
+      "value": ""
+    },
+    "SW11.3": {
+      "name": "3",
+      "net": "KEY_14",
+      "value": ""
+    },
+    "SW11.4": {
+      "name": "4",
+      "net": "KEY_14",
+      "value": ""
+    },
+    "SW12.3": {
+      "name": "3",
+      "net": "KEY_15",
+      "value": ""
+    },
+    "SW12.4": {
+      "name": "4",
+      "net": "KEY_15",
+      "value": ""
+    },
+    "SW2.3": {
+      "name": "3",
+      "net": "KEY_16",
+      "value": ""
+    },
+    "SW2.4": {
+      "name": "4",
+      "net": "KEY_16",
+      "value": ""
+    },
+    "U4.1": {
+      "name": "1",
+      "net": "3V3",
+      "value": ""
+    },
+    "U4.2": {
+      "name": "2",
+      "net": "GND",
+      "value": ""
+    },
+    "U4.3": {
+      "name": "3",
+      "net": "RX",
+      "value": ""
+    },
+    "U4.4": {
+      "name": "4",
+      "net": "TX",
+      "value": ""
+    },
+    "U4.5": {
+      "name": "5",
+      "net": "GND",
+      "value": ""
+    },
+    "U4.6": {
+      "name": "6",
+      "net": "GND",
+      "value": ""
+    },
+    "R12.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": ""
+    },
+    "R12.1": {
+      "name": "1",
+      "net": "IO3",
+      "value": ""
+    },
+    "R16.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "10K"
+    },
+    "R16.1": {
+      "name": "1",
+      "net": "KEY_4",
+      "value": "10K"
+    },
+    "Q1.2": {
+      "name": "S",
+      "net": "3V3",
+      "value": ""
+    },
+    "R17.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "10K"
+    },
+    "SW13.1": {
+      "name": "1",
+      "net": "KEY_1",
+      "value": ""
+    },
+    "SW13.2": {
+      "name": "2",
+      "net": "KEY_1",
+      "value": ""
+    },
+    "SW13.3": {
+      "name": "3",
+      "net": "GND",
+      "value": ""
+    },
+    "SW13.4": {
+      "name": "4",
+      "net": "GND",
+      "value": ""
+    },
+    "SW15.3": {
+      "name": "3",
+      "net": "GND",
+      "value": ""
+    },
+    "SW15.4": {
+      "name": "4",
+      "net": "GND",
+      "value": ""
+    },
+    "SW15.1": {
+      "name": "1",
+      "net": "KEY_2",
+      "value": ""
+    },
+    "SW15.2": {
+      "name": "2",
+      "net": "KEY_2",
+      "value": ""
+    },
+    "C4.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "100nF"
+    }
+  },
+  "nets": {
+    "3V3": [
+      "C3.1",
+      "C40.1",
+      "FPC1.7",
+      "Q1.2",
+      "R1.1",
+      "R12.2",
+      "R17.2",
+      "R87.2",
+      "R88.2",
+      "SW35.3",
+      "SW35.4",
+      "SW36.3",
+      "SW36.4",
+      "U38.2",
+      "U4.1"
+    ],
+    "CH0": [
+      "SW36.5"
+    ],
+    "CH1": [
+      "SW36.2"
+    ],
+    "CH3": [
+      "SW35.5"
+    ],
+    "CH4": [
+      "SW35.2"
+    ],
+    "D+": [
+      "R115.2"
+    ],
+    "D-": [
+      "R23.2"
+    ],
+    "EN": [
+      "C4.1",
+      "R87.1",
+      "U1.1",
+      "U38.3"
+    ],
+    "GND": [
+      "C3.2",
+      "C4.2",
+      "C40.2",
+      "FPC1.10",
+      "FPC1.2",
+      "FPC1.9",
+      "R16.2",
+      "SW1.1",
+      "SW1.2",
+      "SW10.1",
+      "SW10.2",
+      "SW11.1",
+      "SW11.2",
+      "SW12.1",
+      "SW12.2",
+      "SW13.3",
+      "SW13.4",
+      "SW15.3",
+      "SW15.4",
+      "SW2.1",
+      "SW2.2",
+      "SW3.1",
+      "SW3.2",
+      "SW35.1",
+      "SW35.10",
+      "SW35.6",
+      "SW35.7",
+      "SW35.8",
+      "SW35.9",
+      "SW35.a",
+      "SW35.c",
+      "SW36.1",
+      "SW36.10",
+      "SW36.6",
+      "SW36.7",
+      "SW36.8",
+      "SW36.9",
+      "SW36.a",
+      "SW36.c",
+      "SW4.1",
+      "SW4.2",
+      "SW5.1",
+      "SW5.2",
+      "SW6.1",
+      "SW6.2",
+      "SW7.1",
+      "SW7.2",
+      "SW8.1",
+      "SW8.2",
+      "SW9.1",
+      "SW9.2",
+      "U1.2",
+      "U2.2",
+      "U38.1",
+      "U38.40",
+      "U38.41",
+      "U4.2",
+      "U4.5",
+      "U4.6"
+    ],
+    "IO0": [
+      "R88.1",
+      "U2.1",
+      "U38.27"
+    ],
+    "IO1": [
+      "U38.39"
+    ],
+    "IO10": [
+      "U38.18"
+    ],
+    "IO11": [
+      "U38.19"
+    ],
+    "IO12": [
+      "U38.20"
+    ],
+    "IO13": [
+      "U38.21"
+    ],
+    "IO14": [
+      "U38.22"
+    ],
+    "IO15": [
+      "U38.8"
+    ],
+    "IO16": [
+      "U38.9"
+    ],
+    "IO17": [
+      "U38.10"
+    ],
+    "IO18": [
+      "U38.11"
+    ],
+    "IO19": [
+      "U38.13"
+    ],
+    "IO2": [
+      "U38.38"
+    ],
+    "IO20": [
+      "U38.14"
+    ],
+    "IO21": [
+      "U38.23"
+    ],
+    "IO3": [
+      "R12.1",
+      "U38.15"
+    ],
+    "IO38": [
+      "U38.31"
+    ],
+    "IO39": [
+      "U38.32"
+    ],
+    "IO4": [
+      "U38.4"
+    ],
+    "IO40": [
+      "U38.33"
+    ],
+    "IO41": [
+      "U38.34"
+    ],
+    "IO42": [
+      "U38.35"
+    ],
+    "IO45": [
+      "U38.26"
+    ],
+    "IO46": [
+      "U38.16"
+    ],
+    "IO47": [
+      "U38.24"
+    ],
+    "IO48": [
+      "U38.25"
+    ],
+    "IO5": [
+      "U38.5"
+    ],
+    "IO6": [
+      "U38.6"
+    ],
+    "IO7": [
+      "U38.7"
+    ],
+    "IO8": [
+      "U38.12"
+    ],
+    "IO9": [
+      "U38.17"
+    ],
+    "KEY_1": [
+      "SW13.1",
+      "SW13.2"
+    ],
+    "KEY_10": [
+      "SW7.3",
+      "SW7.4"
+    ],
+    "KEY_11": [
+      "SW8.3",
+      "SW8.4"
+    ],
+    "KEY_12": [
+      "SW9.3",
+      "SW9.4"
+    ],
+    "KEY_13": [
+      "SW10.3",
+      "SW10.4"
+    ],
+    "KEY_14": [
+      "SW11.3",
+      "SW11.4"
+    ],
+    "KEY_15": [
+      "SW12.3",
+      "SW12.4"
+    ],
+    "KEY_16": [
+      "SW2.3",
+      "SW2.4"
+    ],
+    "KEY_2": [
+      "SW15.1",
+      "SW15.2"
+    ],
+    "KEY_3": [
+      "SW35.b",
+      "SW35.d"
+    ],
+    "KEY_4": [
+      "R16.1",
+      "SW36.b",
+      "SW36.d"
+    ],
+    "KEY_5": [
+      "SW1.3",
+      "SW1.4"
+    ],
+    "KEY_6": [
+      "SW3.3",
+      "SW3.4"
+    ],
+    "KEY_7": [
+      "SW4.3",
+      "SW4.4"
+    ],
+    "KEY_8": [
+      "SW5.3",
+      "SW5.4"
+    ],
+    "KEY_9": [
+      "SW6.3",
+      "SW6.4"
+    ],
+    "LCD_BL": [
+      "R2.2"
+    ],
+    "LCD_CS": [
+      "FPC1.8"
+    ],
+    "LCD_DC": [
+      "FPC1.4"
+    ],
+    "LCD_MOSI": [
+      "FPC1.5"
+    ],
+    "LCD_RST": [
+      "FPC1.3",
+      "R1.2"
+    ],
+    "LCD_SCK": [
+      "FPC1.6"
+    ],
+    "LEDA": [
+      "FPC1.1",
+      "R4.2"
+    ],
+    "RX": [
+      "U38.36",
+      "U4.3"
+    ],
+    "TX": [
+      "U38.37",
+      "U4.4"
+    ],
+    "U_USB_D+": [
+      "R115.1"
+    ],
+    "U_USB_D-": [
+      "R23.1"
+    ]
+  },
+  "unnamed_groups": [
+    [
+      "U38.28"
+    ],
+    [
+      "U38.29"
+    ],
+    [
+      "U38.30"
+    ],
+    [
+      "Q1.1",
+      "R17.1",
+      "R2.1"
+    ],
+    [
+      "Q1.3",
+      "R4.1"
+    ]
+  ]
+}

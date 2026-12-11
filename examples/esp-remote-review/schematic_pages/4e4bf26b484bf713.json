@@ -1,0 +1,2178 @@
+{
+  "uuid": "4e4bf26b484bf713",
+  "title": "P1",
+  "meta": {
+    "board": "遥控器",
+    "id": "1",
+    "file": "1.esch"
+  },
+  "components": [
+    {
+      "id": "e6",
+      "designator": "U3",
+      "value": "",
+      "device": "928ad051f8708058",
+      "symbol": "740e29e2b515ad0b",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 465.0,
+      "y": 590.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "928ad051f8708058",
+        "Symbol": "740e29e2b515ad0b",
+        "Footprint": "",
+        "Unique ID": "gge266",
+        "Designator": "U3",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e13",
+      "designator": "C1",
+      "value": "",
+      "device": "99073b2e15922cb9",
+      "symbol": "48b46dfc52137b8b",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 380.0,
+      "y": 570.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "99073b2e15922cb9",
+        "Symbol": "48b46dfc52137b8b",
+        "Footprint": "",
+        "Unique ID": "gge267",
+        "Designator": "C1",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e18",
+      "designator": "D1",
+      "value": "",
+      "device": "df33ec1cdea9cb5b",
+      "symbol": "5fb2d490b7c1040a",
+      "footprint": "",
+      "manufacturer": "VISHAY(威世)",
+      "supplier": "C84317",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20171211/C84317_15129614642811174637.pdf",
+      "x": 275.0,
+      "y": 820.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "df33ec1cdea9cb5b",
+        "Symbol": "5fb2d490b7c1040a",
+        "Footprint": "",
+        "Designator": "D1",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge28",
+        "LCSC Part Name": "电压:40V 电流:2A",
+        "Supplier Part": "C84317",
+        "Manufacturer": "VISHAY(威世)",
+        "Manufacturer Part": "SS24S-E3/61T",
+        "Supplier Footprint": "SMA(DO-214AC)",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20171211/C84317_15129614642811174637.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "4f1e9ef2303f48b48aa8ce0cacf8d7b1",
+        "3D Model Title": "SMA_L4.4-W2.8-LS5.4-RD",
+        "3D Model Transform": "204.724,102.362,0,0,0,0,0,0,0",
+        "Forward Voltage (Vf@If)": "550mV@2A",
+        "Reverse Voltage (Vr)": "40V",
+        "Rectified Current": "2A",
+        "Reverse Leakage Current (Ir)": "200uA@40V",
+        "Description": "正向压降(Vf):550mV@2A;直流反向耐压(Vr):40V;整流电流:2A;"
+      }
+    },
+    {
+      "id": "e22",
+      "designator": "C2",
+      "value": "10uF",
+      "device": "2237363a58305405",
+      "symbol": "48b46dfc52137b8b",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 295.0,
+      "y": 625.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "2237363a58305405",
+        "Symbol": "48b46dfc52137b8b",
+        "Footprint": "",
+        "Unique ID": "gge268",
+        "Designator": "C2",
+        "Supplier Footprint": "0805",
+        "3D Model": "1ba041120af144c991958decab20d241|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+        "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+        "Value": "10uF",
+        "Name": "={Value}",
+        "Description": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e29",
+      "designator": "L3",
+      "value": "2.2uH",
+      "device": "b3fa4eb12b667413",
+      "symbol": "fc0e06a3cd97bf0a",
+      "footprint": "",
+      "manufacturer": "cjiang(长江微电)",
+      "supplier": "C3040393",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/975CD70F8F8BB72DF45FA36D37878048.pdf",
+      "x": 940.0,
+      "y": 950.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "b3fa4eb12b667413",
+        "Symbol": "fc0e06a3cd97bf0a",
+        "Footprint": "",
+        "Designator": "L3",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge21",
+        "Check": "true",
+        "LCSC Part Name": "2.2uH ±20% 3.3A",
+        "Supplier Part": "C3040393",
+        "Manufacturer": "cjiang(长江微电)",
+        "Manufacturer Part": "FXLB252012-2R2-M",
+        "Supplier Footprint": "SMD,2.5x2.0x1.2mm",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/975CD70F8F8BB72DF45FA36D37878048.pdf",
+        "Supplier": "LCSC",
+        "Value": "2.2uH",
+        "Tolerance": "±20%",
+        "Rated Current": "3A",
+        "Saturation Current (Isat)": "3.3A",
+        "DC Resistance (DCR)": "68mΩ",
+        "Type": "一体成型电感",
+        "Ratings": "AEC-Q200",
+        "3D Model": "e143e04106934774881cec608355723f",
+        "3D Model Title": "IND-SMD_L2.5-W2.0-VLS252012CX-150M",
+        "3D Model Transform": "98.504,78.819,0,0,0,0,-0.004,-0.003,0",
+        "Description": "电感值:2.2uH;精度:±20%;额定电流:3A;饱和电流(Isat):3.3A;类型:一体成型电感;"
+      }
+    },
+    {
+      "id": "e30",
+      "designator": "U47",
+      "value": "",
+      "device": "9be90214c9a78609",
+      "symbol": "92f44d2cea06db32",
+      "footprint": "",
+      "manufacturer": "silergy(矽力杰)",
+      "supplier": "C79313",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170329/1490752163260.pdf",
+      "x": 850.0,
+      "y": 960.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "9be90214c9a78609",
+        "Symbol": "92f44d2cea06db32",
+        "Footprint": "",
+        "Designator": "U47",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge20",
+        "Check": "true",
+        "LCSC Part Name": "SY8088AAC",
+        "Supplier Part": "C79313",
+        "Manufacturer": "silergy(矽力杰)",
+        "Manufacturer Part": "SY8088AAC",
+        "Supplier Footprint": "SOT-23-5",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170329/1490752163260.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "0a2a1b8f50944f73965918ad6e5fe167",
+        "3D Model Title": "SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95",
+        "3D Model Transform": "114.173,109.636,0,180,0,0,0,0,0",
+        "Function": "降压型",
+        "Input Voltage": "-",
+        "Output Current (Max)": "-",
+        "Switching Frequency": "-",
+        "Synchronous Rectification": "-",
+        "Number of Outputs": "-",
+        "Topology": "-",
+        "Switch tube (built-in/external)": "内置",
+        "Description": "功能类型:降压型;输入电压:-;输出电流(最大值):-;"
+      }
+    },
+    {
+      "id": "e31",
+      "designator": "C42",
+      "value": "100nF",
+      "device": "42b9ab0926f9e289",
+      "symbol": "25c6e74ebc584d20",
+      "footprint": "",
+      "manufacturer": "YAGEO(国巨)",
+      "supplier": "C14663",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+      "x": 790.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "42b9ab0926f9e289",
+        "Symbol": "25c6e74ebc584d20",
+        "Footprint": "",
+        "Designator": "C42",
+        "Supplier": "LCSC",
+        "Manufacturer": "YAGEO(国巨)",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "Value": "100nF",
+        "Supplier Part": "C14663",
+        "JLCPCB Part Class": "Basic Part",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge19_1",
+        "LCSC Part Name": "100nF ±10% 50V",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Tolerance": "±10%",
+        "Voltage Rated": "50V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:50V;材质(温度系数):X7R;"
+      }
+    },
+    {
+      "id": "e32",
+      "designator": "C45",
+      "value": "100nF",
+      "device": "42b9ab0926f9e289",
+      "symbol": "25c6e74ebc584d20",
+      "footprint": "",
+      "manufacturer": "YAGEO(国巨)",
+      "supplier": "C14663",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+      "x": 1055.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "42b9ab0926f9e289",
+        "Symbol": "25c6e74ebc584d20",
+        "Footprint": "",
+        "Designator": "C45",
+        "Supplier": "LCSC",
+        "Manufacturer": "YAGEO(国巨)",
+        "Manufacturer Part": "CC0603KRX7R9BB104",
+        "Value": "100nF",
+        "Supplier Part": "C14663",
+        "JLCPCB Part Class": "Basic Part",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge19_2",
+        "LCSC Part Name": "100nF ±10% 50V",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170116/1484561234239.pdf",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Tolerance": "±10%",
+        "Voltage Rated": "50V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:50V;材质(温度系数):X7R;"
+      }
+    },
+    {
+      "id": "e33",
+      "designator": "C43",
+      "value": "",
+      "device": "517740c227e5e31f",
+      "symbol": "52879802e030d991",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+      "x": 760.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "517740c227e5e31f",
+        "Symbol": "52879802e030d991",
+        "Footprint": "",
+        "Designator": "C43",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge18_1",
+        "LCSC Part Name": "10uF ±10% 10V",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Tolerance": "±10%",
+        "Voltage Rated": "10V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:10V;材质(温度系数):X5R;"
+      }
+    },
+    {
+      "id": "e34",
+      "designator": "C44",
+      "value": "",
+      "device": "517740c227e5e31f",
+      "symbol": "52879802e030d991",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+      "x": 1090.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "517740c227e5e31f",
+        "Symbol": "52879802e030d991",
+        "Footprint": "",
+        "Designator": "C44",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge18_2",
+        "LCSC Part Name": "10uF ±10% 10V",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Tolerance": "±10%",
+        "Voltage Rated": "10V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:10V;材质(温度系数):X5R;"
+      }
+    },
+    {
+      "id": "e35",
+      "designator": "C46",
+      "value": "22pF",
+      "device": "be9964d7830f9203",
+      "symbol": "0183d466c8fc3ac6",
+      "footprint": "",
+      "manufacturer": "SAMSUNG(三星)",
+      "supplier": "C1653",
+      "datasheet": "https://item.szlcsc.com/datasheet/CL10C220JB8NNNC/2005.html",
+      "x": 1020.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "be9964d7830f9203",
+        "Symbol": "0183d466c8fc3ac6",
+        "Footprint": "",
+        "Designator": "C46",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge263",
+        "LCSC Part Name": "22pF ±5% 50V",
+        "Supplier Part": "C1653",
+        "Manufacturer": "SAMSUNG(三星)",
+        "Manufacturer Part": "CL10C220JB8NNNC",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL10C220JB8NNNC/2005.html",
+        "Supplier": "LCSC",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "22pF",
+        "Tolerance": "±5%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "C0G",
+        "Description": "容值:22pF;精度:±5%;额定电压:50V;温度系数:C0G;"
+      }
+    },
+    {
+      "id": "e36",
+      "designator": "R122",
+      "value": "",
+      "device": "994f8624bee9404a",
+      "symbol": "44e751ff959e8393",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "x": 935.0,
+      "y": 970.0,
+      "rotation": 180.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "994f8624bee9404a",
+        "Symbol": "44e751ff959e8393",
+        "Footprint": "",
+        "Designator": "R122",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge12_1",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e37",
+      "designator": "R123",
+      "value": "680kΩ",
+      "device": "272f676f58dce7cc",
+      "symbol": "b2f0cf877f28b07e",
+      "footprint": "",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier": "C25822",
+      "datasheet": "https://item.szlcsc.com/datasheet/0603WAF6803T5E/26565.html",
+      "x": 975.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "272f676f58dce7cc",
+        "Symbol": "b2f0cf877f28b07e",
+        "Footprint": "",
+        "Designator": "R123",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge264",
+        "LCSC Part Name": "680kΩ ±1% 100mW 厚膜电阻",
+        "Supplier Part": "C25822",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF6803T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF6803T5E/26565.html",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "680kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:680kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e38",
+      "designator": "R124",
+      "value": "150kΩ",
+      "device": "4e0293018cdaef2e",
+      "symbol": "d5d32b205d213391",
+      "footprint": "",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier": "C22807",
+      "datasheet": "https://item.szlcsc.com/datasheet/0603WAF1503T5E/23534.html",
+      "x": 925.0,
+      "y": 890.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "4e0293018cdaef2e",
+        "Symbol": "d5d32b205d213391",
+        "Footprint": "",
+        "Designator": "R124",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge265",
+        "LCSC Part Name": "150kΩ ±1% 100mW 厚膜电阻",
+        "Supplier Part": "C22807",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF1503T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1503T5E/23534.html",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "150kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:150kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e45",
+      "designator": "C11",
+      "value": "10uF",
+      "device": "517740c227e5e31f",
+      "symbol": "0158203add198ba1",
+      "footprint": "",
+      "manufacturer": "SAMSUNG(三星)",
+      "supplier": "C19702",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+      "x": 765.0,
+      "y": 545.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "517740c227e5e31f",
+        "Symbol": "0158203add198ba1",
+        "Footprint": "",
+        "Designator": "C11",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge31",
+        "LCSC Part Name": "10uF ±10% 10V",
+        "Supplier Part": "C19702",
+        "Manufacturer": "SAMSUNG(三星)",
+        "Manufacturer Part": "CL10A106KP8NNNC",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "10uF",
+        "Tolerance": "±10%",
+        "Voltage Rated": "10V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:10V;材质(温度系数):X5R;"
+      }
+    },
+    {
+      "id": "e46",
+      "designator": "LED1",
+      "value": "",
+      "device": "20337fc2c26237a9",
+      "symbol": "8011614de7ae5d79",
+      "footprint": "",
+      "manufacturer": "KENTO",
+      "supplier": "C2286",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160616/1466072038404.pdf",
+      "x": 1060.0,
+      "y": 585.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "20337fc2c26237a9",
+        "Symbol": "8011614de7ae5d79",
+        "Footprint": "",
+        "Designator": "LED1",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge34",
+        "LCSC Part Name": "0603 红灯 高亮",
+        "Supplier Part": "C2286",
+        "Manufacturer": "KENTO",
+        "Manufacturer Part": "KT-0603R",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160616/1466072038404.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "1f0d29a91be547639d425604e9b96ebb",
+        "3D Model Title": "LED0603-RD",
+        "3D Model Transform": "63.7794,32.283,0,0,0,0,0,0,0",
+        "Emitted Color": "红色",
+        "Power Dissipation": "-",
+        "Forward Current": "-",
+        "Dominant Wavelength": "-",
+        "Peak Wavelength": "-",
+        "Diode Configuration": "-",
+        "Lens Color": "-",
+        "Color Temperature": "-",
+        "Viewing Angle": "-",
+        "Mounting Sytle": "-",
+        "Operating Temperature": "-40℃~+85℃",
+        "Description": "发光颜色:红色;功率:-;正向电流:-;主波长:-;二极管配置:-;透镜颜色:-;色温:-;发光角度:-;载带方式:-;工作温度:-40℃~+85℃;"
+      }
+    },
+    {
+      "id": "e47",
+      "designator": "R10",
+      "value": "5.1kΩ",
+      "device": "b4eb171dab0d00a1",
+      "symbol": "aa169883d97de077",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "C2907044",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 1035.0,
+      "y": 635.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "b4eb171dab0d00a1",
+        "Symbol": "aa169883d97de077",
+        "Footprint": "",
+        "Designator": "R10",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge33",
+        "LCSC Part Name": "5.1kΩ ±1% 100mW 厚膜电阻",
+        "Supplier Part": "C2907044",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603F5101TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "5.1kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e48",
+      "designator": "R9",
+      "value": "5.1kΩ",
+      "device": "b4eb171dab0d00a1",
+      "symbol": "aa169883d97de077",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "C2907044",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 1035.0,
+      "y": 660.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "b4eb171dab0d00a1",
+        "Symbol": "aa169883d97de077",
+        "Footprint": "",
+        "Designator": "R9",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge32",
+        "LCSC Part Name": "5.1kΩ ±1% 100mW 厚膜电阻",
+        "Supplier Part": "C2907044",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603F5101TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "5.1kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e52",
+      "designator": "LED2",
+      "value": "",
+      "device": "3b37c11fbae71998",
+      "symbol": "f925c060d257f6c4",
+      "footprint": "",
+      "manufacturer": "国星光电",
+      "supplier": "C84267",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200820/C84267_04BA7703640BAC111D09F5EFB971FBF3.pdf",
+      "x": 1015.0,
+      "y": 580.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "3b37c11fbae71998",
+        "Symbol": "f925c060d257f6c4",
+        "Footprint": "",
+        "Designator": "LED2",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge35",
+        "LCSC Part Name": "NCD0603G1",
+        "Supplier Part": "C84267",
+        "Manufacturer": "国星光电",
+        "Manufacturer Part": "NCD0603G1",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200820/C84267_04BA7703640BAC111D09F5EFB971FBF3.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "3beb0148d24d477aac1d9f7d4b6d534c",
+        "3D Model Title": "LED0603-RD_1",
+        "3D Model Transform": "62.2046,31.496,0,0,0,0,-1.948,0.215,0",
+        "Illumination Color": "翠绿色",
+        "Voltage - Forward(Vf)": "2.6V~3.6V",
+        "Power(Watts)": "72mW",
+        "Forward Current": "20mA",
+        "Wavelength - Dominant": "515nm~530nm",
+        "Lens Color": "-",
+        "Luminous Intensity": "330mcd~900mcd",
+        "Viewing Angle": "130°",
+        "Operating Temperature": "-30℃~+85℃",
+        "Description": "发光颜色:翠绿色;正向压降(Vf):2.6V~3.6V;功率:72mW;正向电流:20mA;波长:515nm~530nm;透镜颜色:-;发光强度:330mcd~900mcd;发光角度:130°;工作温度:-30℃~+85℃;"
+      }
+    },
+    {
+      "id": "e54",
+      "designator": "U8",
+      "value": "",
+      "device": "6e80b1c57fc5372e",
+      "symbol": "0e136670e1622c5e",
+      "footprint": "",
+      "manufacturer": "chipown(芯朋微电子)",
+      "supplier": "C81910",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170918/C81910_1505700200349975039.pdf",
+      "x": 915.0,
+      "y": 585.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "6e80b1c57fc5372e",
+        "Symbol": "0e136670e1622c5e",
+        "Footprint": "",
+        "Designator": "U8",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge29",
+        "LCSC Part Name": "AP5056",
+        "Supplier Part": "C81910",
+        "Manufacturer": "chipown(芯朋微电子)",
+        "Manufacturer Part": "AP5056",
+        "Supplier Footprint": "SOP-8-EP",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20170918/C81910_1505700200349975039.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "94c97984fe8342edbe821bc2ce85d11e",
+        "3D Model Title": "SOP-8_L4.9-W3.9-H1.7-LS6.0-P1.30",
+        "3D Model Transform": "236.22,839.658,0,90,0,0,0.0005,-0.0005,0",
+        "Description": "常用锂电池充电芯片，功能同TP4056"
+      }
+    },
+    {
+      "id": "e55",
+      "designator": "R8",
+      "value": "2K",
+      "device": "2d3668c98dd078d0",
+      "symbol": "ddd0f0663d477bf7",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 830.0,
+      "y": 585.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "2d3668c98dd078d0",
+        "Symbol": "ddd0f0663d477bf7",
+        "Footprint": "",
+        "Designator": "R8",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge30",
+        "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603F1001TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "2K",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e57",
+      "designator": "R13",
+      "value": "4.7K",
+      "device": "8f49dce063b9ed1b",
+      "symbol": "b7b14a269305d45e",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 455.0,
+      "y": 900.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "8f49dce063b9ed1b",
+        "Symbol": "b7b14a269305d45e",
+        "Footprint": "",
+        "Designator": "R13",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge43",
+        "LCSC Part Name": "100kΩ ±5% 100mW 厚膜电阻",
+        "Supplier Part": "",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603J104 TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "4.7K",
+        "Tolerance": "±5%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±5%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e58",
+      "designator": "R14",
+      "value": "100kΩ",
+      "device": "8f49dce063b9ed1b",
+      "symbol": "b7b14a269305d45e",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "C2907088",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 435.0,
+      "y": 880.0,
+      "rotation": 270.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "8f49dce063b9ed1b",
+        "Symbol": "b7b14a269305d45e",
+        "Footprint": "",
+        "Designator": "R14",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge44",
+        "LCSC Part Name": "100kΩ ±5% 100mW 厚膜电阻",
+        "Supplier Part": "C2907088",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603J104 TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "100kΩ",
+        "Tolerance": "±5%",
+        "Power(Watts)": "100mW",
+        "Overload Voltage (Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature Range": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±5%;功率:100mW;最大工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "id": "e62",
+      "designator": "R15",
+      "value": "0Ω",
+      "device": "5ba7e6bf148c3d0a",
+      "symbol": "1b2bdb1949d622f2",
+      "footprint": "",
+      "manufacturer": "FOJAN(富捷)",
+      "supplier": "C2906974",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+      "x": 520.0,
+      "y": 960.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "5ba7e6bf148c3d0a",
+        "Symbol": "1b2bdb1949d622f2",
+        "Footprint": "",
+        "Designator": "R15",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge46",
+        "LCSC Part Name": "0Ω ±1% 100mW 厚膜电阻",
+        "Supplier Part": "C2906974",
+        "Manufacturer": "FOJAN(富捷)",
+        "Manufacturer Part": "FRC0603F0000TS",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "扩展库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20211221/925EC7D7225764EE0046F22065062C87.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "0Ω",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:0Ω;精度:±1%;功率:100mW;工作电压:75V;"
+      }
+    },
+    {
+      "id": "e63",
+      "designator": "Q3",
+      "value": "",
+      "device": "cd3ca8e5221eef5a",
+      "symbol": "8a821ef1c092b741",
+      "footprint": "",
+      "manufacturer": "AOS",
+      "supplier": "C15127",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160507/1462613609053.pdf",
+      "x": 495.0,
+      "y": 930.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "cd3ca8e5221eef5a",
+        "Symbol": "8a821ef1c092b741",
+        "Footprint": "",
+        "Designator": "Q3",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Unique ID": "gge42",
+        "LCSC Part Name": "1个P沟道 耐压:30V 电流:4A",
+        "Supplier Part": "C15127",
+        "Manufacturer": "AOS",
+        "Manufacturer Part": "AO3401A",
+        "Supplier Footprint": "SOT-23",
+        "JLCPCB Part Class": "基础库",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20160507/1462613609053.pdf",
+        "Supplier": "LCSC",
+        "3D Model": "c62791f0466c4ae2a892c056b845b0ca",
+        "3D Model Title": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+        "3D Model Transform": "98.64468,114.173,0,180,0,0,0,0,0",
+        "Type": "1个P沟道",
+        "Drain Source Voltage (Vdss)": "30V",
+        "Continuous Drain Current (Id)": "4A",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "44mΩ@10V,4.3A",
+        "Power Dissipation (Pd)": "1.4W",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "1.3V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "12.2nC@4.5V",
+        "Input Capacitance (Ciss@Vds)": "1.2nF@15V",
+        "Operating Temperature": "-55℃~+150℃@(Tj)",
+        "Description": "类型:1个P沟道;漏源电压(Vdss):30V;连续漏极电流(Id):4A;导通电阻(RDS(on)@Vgs,Id):44mΩ@10V,4.3A;功率(Pd):1.4W;阈值电压(Vgs(th)@Id):1.3V@250uA;"
+      }
+    },
+    {
+      "id": "e75",
+      "designator": "R7",
+      "value": "5.1K",
+      "device": "caa322d6baa0ad82",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 545.0,
+      "y": 640.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "caa322d6baa0ad82",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Unique ID": "gge290",
+        "Designator": "R7",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Value": "5.1K"
+      }
+    },
+    {
+      "id": "e76",
+      "designator": "R11",
+      "value": "5.1K",
+      "device": "caa322d6baa0ad82",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 575.0,
+      "y": 640.0,
+      "rotation": 90.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "caa322d6baa0ad82",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Unique ID": "gge291",
+        "Designator": "R11",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Value": "5.1K"
+      }
+    },
+    {
+      "id": "e80",
+      "designator": "SW14",
+      "value": "",
+      "device": "5fcca8b9edc06f66",
+      "symbol": "91bacfb0022db73f",
+      "footprint": "",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "supplier": "C319015",
+      "datasheet": "https://item.szlcsc.com/datasheet/SS-12D06L5/300107.html",
+      "x": 600.0,
+      "y": 930.0,
+      "rotation": 0.0,
+      "mirror": 1,
+      "properties": {
+        "Device": "5fcca8b9edc06f66",
+        "Symbol": "91bacfb0022db73f",
+        "Footprint": "",
+        "Designator": "SW14",
+        "Unique ID": "gge269",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "LCSC Part Name": "柄长5mm 卧插双档 滑动开关",
+        "Supplier Part": "C319015",
+        "Manufacturer": "XKB Connection(中国星坤)",
+        "Manufacturer Part": "SS-12D06L5",
+        "Supplier Footprint": "插件,13x6.6mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/SS-12D06L5/300107.html",
+        "Supplier": "LCSC",
+        "3D Model": "cdc951e5f4794e0cacc9ea6ffda3ed7a|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "SW-TH_3P-P4.70_L11.1-W12.7",
+        "3D Model Transform": "509.842,582.67596,0,0,0,0,0,-265.748,-145.669",
+        "Circuit": "单刀双掷",
+        "Actuator Style": "矩形柱状",
+        "Termination Style": "PC引脚",
+        "Length": "12.95mm",
+        "Width": "6.6mm",
+        "Switch Height": "6.3mm",
+        "Mounting Type": "-",
+        "Actuator Color": "黑色",
+        "Current Rating": "3A",
+        "Voltage Rating": "125V",
+        "Life": "1万次",
+        "Operating Temperature": "-40℃~+85℃",
+        "Description": "电路结构:单刀双掷;安装方式:-;开关颜色:黑色;额定电流:3A;额定电压:125V;工作寿命:1万次;"
+      }
+    },
+    {
+      "id": "e89",
+      "designator": "R5",
+      "value": "5.1K",
+      "device": "bde98a29e18640b2",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 165.0,
+      "y": 980.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "bde98a29e18640b2",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Designator": "R5",
+        "Unique ID": "gge38",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Value": "5.1K",
+        "Supplier Footprint": "0603",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": ""
+      }
+    },
+    {
+      "id": "e90",
+      "designator": "R6",
+      "value": "5.1K",
+      "device": "bde98a29e18640b2",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 360.0,
+      "y": 935.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "bde98a29e18640b2",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Designator": "R6",
+        "Unique ID": "gge39",
+        "Name": "={Value}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Value": "5.1K",
+        "Supplier Footprint": "0603",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": ""
+      }
+    },
+    {
+      "id": "e91",
+      "designator": "USB1",
+      "value": "",
+      "device": "f68d3750be0079a4",
+      "symbol": "9c99376072d4d10c",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 267.0,
+      "y": 949.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "f68d3750be0079a4",
+        "Symbol": "9c99376072d4d10c",
+        "Footprint": "",
+        "Designator": "USB1",
+        "Unique ID": "gge37",
+        "Name": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "",
+        "Supplier Footprint": "SMD",
+        "3D Model": "35058e297fd54ee2afd2de30c3ce7155|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "USB-C_SMD-TYPE-C-31-M-12",
+        "3D Model Transform": "360,318.121,0,180,0,0,0,-41.02,-39.37",
+        "Description": ""
+      }
+    },
+    {
+      "id": "e97",
+      "designator": "CN1",
+      "value": "",
+      "device": "04614682780764fc",
+      "symbol": "c3d82e83fa0a9546",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 240.0,
+      "y": 625.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "04614682780764fc",
+        "Symbol": "c3d82e83fa0a9546",
+        "Footprint": "",
+        "Unique ID": "gge296",
+        "Name": "={Manufacturer Part}",
+        "Designator": "CN1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e98",
+      "designator": "CN2",
+      "value": "",
+      "device": "5cd342c7c06170ca",
+      "symbol": "4014e19fbad8bf71",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 265.0,
+      "y": 535.0,
+      "rotation": 180.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "5cd342c7c06170ca",
+        "Symbol": "4014e19fbad8bf71",
+        "Footprint": "",
+        "Unique ID": "gge297",
+        "Designator": "CN2",
+        "Name": "={Manufacturer Part}",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e106",
+      "designator": "R19",
+      "value": "0R",
+      "device": "bde98a29e18640b2",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 915.0,
+      "y": 485.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "bde98a29e18640b2",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Designator": "R19",
+        "Unique ID": "gge298",
+        "Supplier Footprint": "0603",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "0R",
+        "Name": "={Value}",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e108",
+      "designator": "R3",
+      "value": "10K",
+      "device": "bde98a29e18640b2",
+      "symbol": "edf8d93bc5763cb3",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 915.0,
+      "y": 510.0,
+      "rotation": 0.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "bde98a29e18640b2",
+        "Symbol": "edf8d93bc5763cb3",
+        "Footprint": "",
+        "Designator": "R3",
+        "Unique ID": "gge299",
+        "Supplier Footprint": "0603",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Value": "10K",
+        "Name": "={Value}",
+        "Description": "",
+        "Sim Model": "",
+        "Sim Model Title": "",
+        "Sim Model Path": "",
+        "NGSpice Model": "",
+        "NGSpice Model Title": "",
+        "NGspice Model Path": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    },
+    {
+      "id": "e115",
+      "designator": "D3",
+      "value": "",
+      "device": "adee13eb2d8925a8",
+      "symbol": "20af9352a91c9ab7",
+      "footprint": "",
+      "manufacturer": "",
+      "supplier": "",
+      "datasheet": "",
+      "x": 225.0,
+      "y": 800.0,
+      "rotation": 270.0,
+      "mirror": 0,
+      "properties": {
+        "Device": "adee13eb2d8925a8",
+        "Symbol": "20af9352a91c9ab7",
+        "Footprint": "",
+        "Designator": "D3",
+        "Name": "={Manufacturer Part}",
+        "Unique ID": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": ""
+      }
+    }
+  ],
+  "texts": [
+    {
+      "text": "TYPE-C输入",
+      "x": 240,
+      "y": 730
+    },
+    {
+      "text": "降压电路",
+      "x": 1000,
+      "y": 855
+    },
+    {
+      "text": "电源选择",
+      "x": 515,
+      "y": 840
+    },
+    {
+      "text": "若电池有ntc,贴R8，否则贴R19",
+      "x": 775,
+      "y": 415
+    }
+  ],
+  "pins": {
+    "U3.1": {
+      "name": "CTG",
+      "net": "GND",
+      "value": ""
+    },
+    "U3.4": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "C1.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "U3.2": {
+      "name": "CELL",
+      "net": "VBAT",
+      "value": ""
+    },
+    "U3.3": {
+      "name": "VDD",
+      "net": "VBAT",
+      "value": ""
+    },
+    "C1.2": {
+      "name": "2",
+      "net": "VBAT",
+      "value": ""
+    },
+    "U3.5": {
+      "name": "ALRT#",
+      "net": null,
+      "value": ""
+    },
+    "U3.6": {
+      "name": "QSTRT",
+      "net": "GND",
+      "value": ""
+    },
+    "U3.7": {
+      "name": "SCL",
+      "net": "I2C_SCL",
+      "value": ""
+    },
+    "R11.1": {
+      "name": "1",
+      "net": "I2C_SCL",
+      "value": "5.1K"
+    },
+    "U3.8": {
+      "name": "SDA",
+      "net": "I2C_SDA",
+      "value": ""
+    },
+    "R7.1": {
+      "name": "1",
+      "net": "I2C_SDA",
+      "value": "5.1K"
+    },
+    "U3.9": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "D1.2": {
+      "name": "A",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "D3.1": {
+      "name": "K",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "D1.1": {
+      "name": "K",
+      "net": "VBUS",
+      "value": ""
+    },
+    "C2.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "10uF"
+    },
+    "CN1.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "C2.2": {
+      "name": "2",
+      "net": "VBAT",
+      "value": "10uF"
+    },
+    "CN1.3": {
+      "name": "3",
+      "net": "VBAT",
+      "value": ""
+    },
+    "L3.1": {
+      "name": "1",
+      "net": "3V3",
+      "value": "2.2uH"
+    },
+    "C45.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "100nF"
+    },
+    "C44.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": ""
+    },
+    "C46.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "22pF"
+    },
+    "R123.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "680kΩ"
+    },
+    "L3.2": {
+      "name": "2",
+      "net": null,
+      "value": "2.2uH"
+    },
+    "U47.3": {
+      "name": "LX",
+      "net": null,
+      "value": ""
+    },
+    "U47.1": {
+      "name": "EN",
+      "net": null,
+      "value": ""
+    },
+    "R122.1": {
+      "name": "1",
+      "net": null,
+      "value": ""
+    },
+    "U47.2": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "U47.4": {
+      "name": "IN",
+      "net": "+5V",
+      "value": ""
+    },
+    "C42.2": {
+      "name": "2",
+      "net": "+5V",
+      "value": "100nF"
+    },
+    "C43.2": {
+      "name": "2",
+      "net": "+5V",
+      "value": ""
+    },
+    "R122.2": {
+      "name": "2",
+      "net": "+5V",
+      "value": ""
+    },
+    "U47.5": {
+      "name": "FB",
+      "net": null,
+      "value": ""
+    },
+    "C46.1": {
+      "name": "1",
+      "net": null,
+      "value": "22pF"
+    },
+    "R123.1": {
+      "name": "1",
+      "net": null,
+      "value": "680kΩ"
+    },
+    "R124.1": {
+      "name": "1",
+      "net": null,
+      "value": "150kΩ"
+    },
+    "C42.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "100nF"
+    },
+    "C43.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "C45.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "100nF"
+    },
+    "C44.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "R124.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "150kΩ"
+    },
+    "C11.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "10uF"
+    },
+    "U8.3": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "R8.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "2K"
+    },
+    "C11.2": {
+      "name": "2",
+      "net": "VBUS",
+      "value": "10uF"
+    },
+    "R10.1": {
+      "name": "1",
+      "net": "VBUS",
+      "value": "5.1kΩ"
+    },
+    "R9.1": {
+      "name": "1",
+      "net": "VBUS",
+      "value": "5.1kΩ"
+    },
+    "U8.4": {
+      "name": "VCC",
+      "net": "VBUS",
+      "value": ""
+    },
+    "U8.8": {
+      "name": "CE",
+      "net": "VBUS",
+      "value": ""
+    },
+    "LED1.1": {
+      "name": "K",
+      "net": null,
+      "value": ""
+    },
+    "U8.7": {
+      "name": "CHRG#",
+      "net": null,
+      "value": ""
+    },
+    "LED1.2": {
+      "name": "A",
+      "net": null,
+      "value": ""
+    },
+    "R10.2": {
+      "name": "2",
+      "net": null,
+      "value": "5.1kΩ"
+    },
+    "R9.2": {
+      "name": "2",
+      "net": null,
+      "value": "5.1kΩ"
+    },
+    "LED2.2": {
+      "name": "A",
+      "net": null,
+      "value": ""
+    },
+    "LED2.1": {
+      "name": "K",
+      "net": null,
+      "value": ""
+    },
+    "U8.6": {
+      "name": "STDBY#",
+      "net": null,
+      "value": ""
+    },
+    "U8.1": {
+      "name": "TEMP",
+      "net": "BNTC",
+      "value": ""
+    },
+    "U8.2": {
+      "name": "PROG",
+      "net": null,
+      "value": ""
+    },
+    "R8.2": {
+      "name": "2",
+      "net": null,
+      "value": "2K"
+    },
+    "U8.5": {
+      "name": "BAT",
+      "net": "VBAT",
+      "value": ""
+    },
+    "U8.9": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "R13.2": {
+      "name": "2",
+      "net": "VBUS",
+      "value": "4.7K"
+    },
+    "R14.1": {
+      "name": "1",
+      "net": "VBUS",
+      "value": "100kΩ"
+    },
+    "R13.1": {
+      "name": "1",
+      "net": null,
+      "value": "4.7K"
+    },
+    "Q3.1": {
+      "name": "G",
+      "net": null,
+      "value": ""
+    },
+    "R14.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "100kΩ"
+    },
+    "R15.2": {
+      "name": "2",
+      "net": "VBUS",
+      "value": "0Ω"
+    },
+    "R15.1": {
+      "name": "1",
+      "net": "AUX_VCC",
+      "value": "0Ω"
+    },
+    "Q3.2": {
+      "name": "S",
+      "net": "AUX_VCC",
+      "value": ""
+    },
+    "SW14.2": {
+      "name": "2",
+      "net": "AUX_VCC",
+      "value": ""
+    },
+    "SW14.3": {
+      "name": "3",
+      "net": "AUX_VCC",
+      "value": ""
+    },
+    "Q3.3": {
+      "name": "D",
+      "net": "VBAT",
+      "value": ""
+    },
+    "R7.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "5.1K"
+    },
+    "R11.2": {
+      "name": "2",
+      "net": "3V3",
+      "value": "5.1K"
+    },
+    "SW14.1": {
+      "name": "1",
+      "net": "+5V",
+      "value": ""
+    },
+    "R5.2": {
+      "name": "2",
+      "net": null,
+      "value": "5.1K"
+    },
+    "USB1.A5": {
+      "name": "CC1",
+      "net": null,
+      "value": ""
+    },
+    "R5.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "5.1K"
+    },
+    "R6.2": {
+      "name": "2",
+      "net": "GND",
+      "value": "5.1K"
+    },
+    "R6.1": {
+      "name": "1",
+      "net": null,
+      "value": "5.1K"
+    },
+    "USB1.B5": {
+      "name": "CC2",
+      "net": null,
+      "value": ""
+    },
+    "USB1.A12": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.A9": {
+      "name": "VBUS",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "USB1.A8": {
+      "name": "SBUS1",
+      "net": null,
+      "value": ""
+    },
+    "USB1.A7": {
+      "name": "DN1",
+      "net": "D-",
+      "value": ""
+    },
+    "USB1.A6": {
+      "name": "DP1",
+      "net": "D+",
+      "value": ""
+    },
+    "USB1.A4": {
+      "name": "VBUS",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "USB1.A1": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.B12": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.B9": {
+      "name": "VBUS",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "USB1.B8": {
+      "name": "SBUS2",
+      "net": null,
+      "value": ""
+    },
+    "USB1.B7": {
+      "name": "DN2",
+      "net": "D-",
+      "value": ""
+    },
+    "USB1.B6": {
+      "name": "DP2",
+      "net": "D+",
+      "value": ""
+    },
+    "USB1.B4": {
+      "name": "VBUS",
+      "net": "VBUS0",
+      "value": ""
+    },
+    "USB1.B1": {
+      "name": "GND",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.1": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.2": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.3": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "USB1.4": {
+      "name": "EP",
+      "net": "GND",
+      "value": ""
+    },
+    "CN1.2": {
+      "name": "2",
+      "net": "BNTC",
+      "value": ""
+    },
+    "CN1.4": {
+      "name": "4",
+      "net": "GND",
+      "value": ""
+    },
+    "CN1.5": {
+      "name": "5",
+      "net": "GND",
+      "value": ""
+    },
+    "CN2.1": {
+      "name": "1",
+      "net": "GND",
+      "value": ""
+    },
+    "CN2.2": {
+      "name": "2",
+      "net": "VBAT",
+      "value": ""
+    },
+    "CN2.3": {
+      "name": "3",
+      "net": "GND",
+      "value": ""
+    },
+    "CN2.4": {
+      "name": "4",
+      "net": "GND",
+      "value": ""
+    },
+    "R19.2": {
+      "name": "2",
+      "net": "BNTC",
+      "value": "0R"
+    },
+    "R3.2": {
+      "name": "2",
+      "net": "BNTC",
+      "value": "10K"
+    },
+    "R19.1": {
+      "name": "1",
+      "net": "GND",
+      "value": "0R"
+    },
+    "R3.1": {
+      "name": "1",
+      "net": "VBUS",
+      "value": "10K"
+    },
+    "D3.2": {
+      "name": "A",
+      "net": "GND",
+      "value": ""
+    }
+  },
+  "nets": {
+    "+5V": [
+      "C42.2",
+      "C43.2",
+      "R122.2",
+      "SW14.1",
+      "U47.4"
+    ],
+    "3V3": [
+      "C44.2",
+      "C45.2",
+      "C46.2",
+      "L3.1",
+      "R11.2",
+      "R123.2",
+      "R7.2"
+    ],
+    "AUX_VCC": [
+      "Q3.2",
+      "R15.1",
+      "SW14.2",
+      "SW14.3"
+    ],
+    "BNTC": [
+      "CN1.2",
+      "R19.2",
+      "R3.2",
+      "U8.1"
+    ],
+    "D+": [
+      "USB1.A6",
+      "USB1.B6"
+    ],
+    "D-": [
+      "USB1.A7",
+      "USB1.B7"
+    ],
+    "GND": [
+      "C1.1",
+      "C11.1",
+      "C2.1",
+      "C42.1",
+      "C43.1",
+      "C44.1",
+      "C45.1",
+      "CN1.1",
+      "CN1.4",
+      "CN1.5",
+      "CN2.1",
+      "CN2.3",
+      "CN2.4",
+      "D3.2",
+      "R124.2",
+      "R14.2",
+      "R19.1",
+      "R5.1",
+      "R6.2",
+      "R8.1",
+      "U3.1",
+      "U3.4",
+      "U3.6",
+      "U3.9",
+      "U47.2",
+      "U8.3",
+      "U8.9",
+      "USB1.1",
+      "USB1.2",
+      "USB1.3",
+      "USB1.4",
+      "USB1.A1",
+      "USB1.A12",
+      "USB1.B1",
+      "USB1.B12"
+    ],
+    "I2C_SCL": [
+      "R11.1",
+      "U3.7"
+    ],
+    "I2C_SDA": [
+      "R7.1",
+      "U3.8"
+    ],
+    "VBAT": [
+      "C1.2",
+      "C2.2",
+      "CN1.3",
+      "CN2.2",
+      "Q3.3",
+      "U3.2",
+      "U3.3",
+      "U8.5"
+    ],
+    "VBUS": [
+      "C11.2",
+      "D1.1",
+      "R10.1",
+      "R13.2",
+      "R14.1",
+      "R15.2",
+      "R3.1",
+      "R9.1",
+      "U8.4",
+      "U8.8"
+    ],
+    "VBUS0": [
+      "D1.2",
+      "D3.1",
+      "USB1.A4",
+      "USB1.A9",
+      "USB1.B4",
+      "USB1.B9"
+    ]
+  },
+  "unnamed_groups": [
+    [
+      "U3.5"
+    ],
+    [
+      "L3.2",
+      "U47.3"
+    ],
+    [
+      "R122.1",
+      "U47.1"
+    ],
+    [
+      "C46.1",
+      "R123.1",
+      "R124.1",
+      "U47.5"
+    ],
+    [
+      "LED1.1",
+      "U8.7"
+    ],
+    [
+      "LED1.2",
+      "R10.2"
+    ],
+    [
+      "LED2.2",
+      "R9.2"
+    ],
+    [
+      "LED2.1",
+      "U8.6"
+    ],
+    [
+      "R8.2",
+      "U8.2"
+    ],
+    [
+      "Q3.1",
+      "R13.1"
+    ],
+    [
+      "R5.2",
+      "USB1.A5"
+    ],
+    [
+      "R6.1",
+      "USB1.B5"
+    ],
+    [
+      "USB1.A8"
+    ],
+    [
+      "USB1.B8"
+    ]
+  ]
+}

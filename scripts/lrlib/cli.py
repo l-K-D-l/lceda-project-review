@@ -7,6 +7,7 @@ bad envelope) instead of silently returning empty data.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import shutil
@@ -198,27 +199,63 @@ class Cli:
             self.close_session(session, destroy=True)
 
     def netlist(self, project_uuid: str, page_uuid: str) -> dict:
+        """Read a page netlist.
+
+        ``sch_Netlist.getNetlist`` is deprecated and returns an empty string on
+        pages that are still rendering, so the file API is tried first and both
+        are retried.  The result always carries ``ready``/``error`` so callers
+        can report *why* a page produced nothing.
+        """
         session = self.open_session()
         try:
-            code = NETLIST_JS.format(uuid=json.dumps(project_uuid), doc=json.dumps(page_uuid))
-            return self.invoke(session, code, timeout=120000)
+            code = render_js(NETLIST_JS, uuid=project_uuid, doc=page_uuid)
+            value = self.invoke(session, code, timeout=180000) or {}
         finally:
             self.close_session(session, destroy=True)
+        result = dict(value) if isinstance(value, dict) else {}
+        if not result.get("netlist") and result.get("fileBase64"):
+            raw = base64.b64decode(result["fileBase64"]).decode("utf-8", errors="replace")
+            result["rawText"] = raw
+            try:
+                result["netlist"] = json.loads(raw)
+            except json.JSONDecodeError:
+                result.setdefault("error", "网表文件不是 JSON，无法解析")
+        if not result.get("netlist"):
+            result.setdefault("error", result.get("error") or "网表为空")
+        return result
 
     def screenshot(self, project_uuid: str, doc_uuid: str, out_path: str, width: int = 1600, height: int = 1000) -> dict:
+        """Save the editor canvas of one document as an image.
+
+        The editor only answers for a document that is open and rendered, so
+        the call zooms to fit, waits, and retries.  ``out_path`` may end in
+        ``.webp``; Pillow is used to convert when it is available.
+        """
         session = self.open_session()
         try:
-            code = render_js(
-                SCREENSHOT_JS,
-                uuid=project_uuid,
-                doc=doc_uuid,
-                out=str(Path(out_path).resolve()),
-                w=int(width),
-                h=int(height),
-            )
-            return self.invoke(session, code, timeout=120000)
+            code = render_js(SCREENSHOT_JS, uuid=project_uuid, doc=doc_uuid, w=int(width), h=int(height))
+            value = self.invoke(session, code, timeout=180000) or {}
         finally:
             self.close_session(session, destroy=True)
+        if not isinstance(value, dict) or not value.get("base64"):
+            raise ReviewError(f"没有拿到画布图像：{doc_uuid}（{value if isinstance(value, dict) else value}）")
+        blob = base64.b64decode(value["base64"])
+        target = Path(out_path)
+        ensure_dir(target.parent)
+        if target.suffix.lower() == ".webp":
+            try:
+                from io import BytesIO
+
+                from PIL import Image  # type: ignore
+
+                image = Image.open(BytesIO(blob)).convert("RGB")
+                image.thumbnail((1800, 1800))
+                image.save(target, "WEBP", quality=88, method=6)
+                return {"path": str(target), "bytes": target.stat().st_size, "source": value.get("type") or "blob"}
+            except Exception:  # noqa: BLE001 - fall back to the raw blob
+                pass
+        target.write_bytes(blob)
+        return {"path": str(target), "bytes": target.stat().st_size, "source": value.get("type") or "blob"}
 
 
 PROJECTS_JS = r"""
@@ -331,26 +368,63 @@ await eda.dmt_Project.waitForReady(60000);
 const tab = await eda.dmt_EditorControl.openDocument(doc);
 if (!tab) throw new Error('打开文档失败: ' + doc);
 const ready = await eda.dmt_EditorControl.waitForDocumentReady(tab, 45000);
-const netlist = await eda.sch_Netlist.getNetlist('JLCEDA');
-if (!netlist) throw new Error('网表为空');
-return { ready: ready, netlist: netlist };
+const sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+const blobToBase64 = function (blob) {
+  return new Promise(function (res, rej) {
+    const fr = new FileReader();
+    fr.onload = function () { res(String(fr.result).split(',')[1] || ''); };
+    fr.onerror = function () { rej(new Error('读取文件失败')); };
+    fr.readAsDataURL(blob);
+  });
+};
+let netlist = null;
+let fileBase64 = null;
+let fileName = null;
+let error = null;
+// getNetlist is deprecated and answers with an empty string while the page is
+// still rendering, so try the file API first and retry both a few times.
+for (let attempt = 0; attempt < 3 && !netlist && !fileBase64; attempt++) {
+  if (attempt) await sleep(3000);
+  try {
+    if (eda.sch_Netlist && eda.sch_Netlist.getNetlistFile) {
+      const file = await eda.sch_Netlist.getNetlistFile('JLCEDA');
+      if (file) { fileBase64 = await blobToBase64(file); fileName = file.name || 'netlist'; }
+    }
+  } catch (e) { error = String((e && e.message) || e); }
+  if (!fileBase64) {
+    try {
+      const value = await eda.sch_Netlist.getNetlist('JLCEDA');
+      if (value) netlist = value;
+    } catch (e) { error = String((e && e.message) || e); }
+  }
+}
+return { ready: ready, netlist: netlist, fileBase64: fileBase64, fileName: fileName, error: error };
 """
 
 SCREENSHOT_JS = r"""
 const uuid = __UUID__;
 const doc = __DOC__;
-const out = __OUT__;
-const w = __W__;
-const h = __H__;
 await eda.dmt_Project.openProject(uuid);
 await eda.dmt_Project.waitForReady(60000);
 const tab = await eda.dmt_EditorControl.openDocument(doc);
 if (!tab) throw new Error('打开文档失败: ' + doc);
 await eda.dmt_EditorControl.waitForDocumentReady(tab, 45000);
-const file = await eda.sys_ManufactureData.getPngFile({{
-  resolution: { width: w, height: h },
-  fileName: 'screenshot.png'
-}});
-const b64 = await eda.sys_FileSystem.getFileBase64(file);
-return { base64: b64, name: file.name };
+const sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+let blob = null;
+let error = null;
+// The canvas image only exists once the page is rendered and zoomed to fit.
+for (let attempt = 0; attempt < 3 && !blob; attempt++) {
+  try { await eda.dmt_EditorControl.zoomToAllPrimitives(tab); } catch (e) {}
+  await sleep(attempt ? 4000 : 2000);
+  try { blob = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab); }
+  catch (e) { error = String((e && e.message) || e); }
+}
+if (!blob) throw new Error('没有拿到画布图像: ' + (error || '空'));
+const base64 = await new Promise(function (res, rej) {
+  const fr = new FileReader();
+  fr.onload = function () { res(String(fr.result).split(',')[1] || ''); };
+  fr.onerror = function () { rej(new Error('读取画布图像失败')); };
+  fr.readAsDataURL(blob);
+});
+return { base64: base64, size: blob.size || 0, type: blob.type || '' };
 """

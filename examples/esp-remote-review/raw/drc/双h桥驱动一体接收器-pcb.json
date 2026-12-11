@@ -1,0 +1,1338 @@
+{
+  "board": "双H桥驱动一体接收器",
+  "scope": "PCB",
+  "doc": "316bf4cae8ec8367",
+  "value": {
+    "ready": true,
+    "result": [
+      {
+        "name": "Clearance Error",
+        "list": [
+          {
+            "name": "SMD Pad to Track",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "SMD Pad to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VIN+5V): e1450"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D1_1"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err2",
+                    "position": {
+                      "x": 48.47294,
+                      "y": -8
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "d373454b3f7b7c30",
+                    "obj1Type": "Track",
+                    "obj2": "14659825243bfbd6e6",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VIN+5V): e1450",
+                    "obj2Suffix": "(+5V): D1_1"
+                  }
+                },
+                "objs": [
+                  "d373454b3f7b7c30",
+                  "14659825243bfbd6e6"
+                ],
+                "globalIndex": "err2",
+                "pos": {
+                  "x": 48.47294,
+                  "y": -8
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|SMD Pad to Track"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "SMD Pad to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VIN+5V): e1450"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS0): D1_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err3",
+                    "position": {
+                      "x": 67.67408,
+                      "y": -8
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "d373454b3f7b7c30",
+                    "obj1Type": "Track",
+                    "obj2": "14659825243bfbd6e5",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VIN+5V): e1450",
+                    "obj2Suffix": "(VBUS0): D1_2"
+                  }
+                },
+                "objs": [
+                  "d373454b3f7b7c30",
+                  "14659825243bfbd6e5"
+                ],
+                "globalIndex": "err3",
+                "pos": {
+                  "x": 67.67408,
+                  "y": -8
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|SMD Pad to Track"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "SMD Pad to Track",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(VIN+5V): e1451"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D1_1"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err4",
+                    "position": {
+                      "x": 48.47294,
+                      "y": -8
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "41618f56e007a7cd",
+                    "obj1Type": "Track",
+                    "obj2": "14659825243bfbd6e6",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VIN+5V): e1451",
+                    "obj2Suffix": "(+5V): D1_1"
+                  }
+                },
+                "objs": [
+                  "41618f56e007a7cd",
+                  "14659825243bfbd6e6"
+                ],
+                "globalIndex": "err4",
+                "pos": {
+                  "x": 48.47294,
+                  "y": -8
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|SMD Pad to Track"
+              }
+            ],
+            "count": 3,
+            "title": [
+              "SMD Pad",
+              "to",
+              "Track",
+              "(3)"
+            ],
+            "visible": true
+          },
+          {
+            "name": "SMD Pad to SMD Pad",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "SMD Pad to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(GND): LED1_1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D5_1"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err5",
+                    "position": {
+                      "x": 72.61500000000001,
+                      "y": 10.724999999999998
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "93fa4a02bde33e3ae1",
+                    "obj1Type": "SMD Pad",
+                    "obj2": "0f1679f1be47a940e6",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): LED1_1",
+                    "obj2Suffix": "(+5V): D5_1"
+                  }
+                },
+                "objs": [
+                  "93fa4a02bde33e3ae1",
+                  "0f1679f1be47a940e6"
+                ],
+                "globalIndex": "err5",
+                "pos": {
+                  "x": 72.61500000000001,
+                  "y": 10.724999999999998
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|SMD Pad to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "SMD Pad to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(GND): R1_1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VIN+5V): D5_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err6",
+                    "position": {
+                      "x": 92.2008,
+                      "y": 8.446449999999999
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "a20e601ca14a6ed6e8",
+                    "obj1Type": "SMD Pad",
+                    "obj2": "0f1679f1be47a940e5",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): R1_1",
+                    "obj2Suffix": "(VIN+5V): D5_2"
+                  }
+                },
+                "objs": [
+                  "a20e601ca14a6ed6e8",
+                  "0f1679f1be47a940e5"
+                ],
+                "globalIndex": "err6",
+                "pos": {
+                  "x": 92.2008,
+                  "y": 8.446449999999999
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|SMD Pad to SMD Pad"
+              }
+            ],
+            "count": 2,
+            "title": [
+              "SMD Pad",
+              "to",
+              "SMD Pad",
+              "(2)"
+            ],
+            "visible": true
+          },
+          {
+            "name": "Fill Region to SMD Pad",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Fill Region to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VIN+5V): R7_1"
+                },
+                "obj2": {
+                  "typeName": "Fill Region",
+                  "suffix": "(VIN): e26"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err7",
+                    "position": {
+                      "x": 43.44645,
+                      "y": -43.7008
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "1dcdf2fbf00af992e8",
+                    "obj1Type": "SMD Pad",
+                    "obj2": "8d8ec043ce4335bd",
+                    "obj2Type": "Fill Region",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VIN+5V): R7_1",
+                    "obj2Suffix": "(VIN): e26"
+                  }
+                },
+                "objs": [
+                  "1dcdf2fbf00af992e8",
+                  "8d8ec043ce4335bd"
+                ],
+                "globalIndex": "err7",
+                "pos": {
+                  "x": 43.44645,
+                  "y": -43.7008
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Fill Region to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Fill Region to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS0): D1_2"
+                },
+                "obj2": {
+                  "typeName": "Fill Region",
+                  "suffix": "(+5V): e25"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.152mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err8",
+                    "position": {
+                      "x": 67.67408,
+                      "y": -2.486090000000001
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "14659825243bfbd6e5",
+                    "obj1Type": "SMD Pad",
+                    "obj2": "fecd0b89628de16d",
+                    "obj2Type": "Fill Region",
+                    "minDistance": 0,
+                    "clearance": 0.59843,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(VBUS0): D1_2",
+                    "obj2Suffix": "(+5V): e25"
+                  }
+                },
+                "objs": [
+                  "14659825243bfbd6e5",
+                  "fecd0b89628de16d"
+                ],
+                "globalIndex": "err8",
+                "pos": {
+                  "x": 67.67408,
+                  "y": -2.486090000000001
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Fill Region to SMD Pad"
+              }
+            ],
+            "count": 2,
+            "title": [
+              "Fill Region",
+              "to",
+              "SMD Pad",
+              "(2)"
+            ],
+            "visible": true
+          },
+          {
+            "name": "Copper Region(Filled) to SMD Pad",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Copper Region(Filled) to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Copper Region(Filled)",
+                  "suffix": "(GND): e1e1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "($1N42): R7_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0.093mm",
+                    "shouldBe": ">= 0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err9",
+                    "position": {
+                      "x": 52.93658,
+                      "y": -43.084407904132604
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "9c5264babb51b3c4",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "1dcdf2fbf00af992e7",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0.36605999999999594,
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj2Suffix": "($1N42): R7_2"
+                  }
+                },
+                "objs": [
+                  "9c5264babb51b3c4",
+                  "1dcdf2fbf00af992e7"
+                ],
+                "globalIndex": "err9",
+                "pos": {
+                  "x": 52.93658,
+                  "y": -43.084407904132604
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Copper Region(Filled) to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Copper Region(Filled)",
+                  "suffix": "(GND): e1e1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS0): D1_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err10",
+                    "position": {
+                      "x": 67.67408,
+                      "y": -6.09
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "1ab48986317ae735",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "14659825243bfbd6e5",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj2Suffix": "(VBUS0): D1_2"
+                  }
+                },
+                "objs": [
+                  "1ab48986317ae735",
+                  "14659825243bfbd6e5"
+                ],
+                "globalIndex": "err10",
+                "pos": {
+                  "x": 67.67408,
+                  "y": -6.09
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Copper Region(Filled) to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Copper Region(Filled)",
+                  "suffix": "(GND): e1e1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D1_1"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err11",
+                    "position": {
+                      "x": 52.24108,
+                      "y": -2.4860900000000026
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "1ab48986317ae735",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "14659825243bfbd6e6",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj2Suffix": "(+5V): D1_1"
+                  }
+                },
+                "objs": [
+                  "1ab48986317ae735",
+                  "14659825243bfbd6e6"
+                ],
+                "globalIndex": "err11",
+                "pos": {
+                  "x": 52.24108,
+                  "y": -2.4860900000000026
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Copper Region(Filled) to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Copper Region(Filled)",
+                  "suffix": "(GND): e1e1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VIN+5V): D5_2"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err12",
+                    "position": {
+                      "x": 91.37478,
+                      "y": 10.74181
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "1ab48986317ae735",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "0f1679f1be47a940e5",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj2Suffix": "(VIN+5V): D5_2"
+                  }
+                },
+                "objs": [
+                  "1ab48986317ae735",
+                  "0f1679f1be47a940e5"
+                ],
+                "globalIndex": "err12",
+                "pos": {
+                  "x": 91.37478,
+                  "y": 10.74181
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Pad"
+              },
+              {
+                "visible": true,
+                "errorType": "Clearance Error",
+                "errorObjType": "Copper Region(Filled) to SMD Pad",
+                "ruleName": "copperThickness1oz",
+                "ruleTypeName": "Safe Spacing",
+                "obj1": {
+                  "typeName": "Copper Region(Filled)",
+                  "suffix": "(GND): e1e1"
+                },
+                "obj2": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D5_1"
+                },
+                "layer": "Top Layer",
+                "explanation": {
+                  "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                  "param": {
+                    "minDistance": "0mm",
+                    "shouldBe": ">= 0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "ClearanceError"
+                  },
+                  "errData": {
+                    "globalIndex": "err13",
+                    "position": {
+                      "x": 75.94178000000001,
+                      "y": 10.74181
+                    },
+                    "name": "copperThickness1oz",
+                    "obj1": "1ab48986317ae735",
+                    "obj1Type": "Copper Region(Filled)",
+                    "obj2": "0f1679f1be47a940e6",
+                    "obj2Type": "SMD Pad",
+                    "minDistance": 0,
+                    "clearance": 1,
+                    "errorType": "Safe Spacing",
+                    "isInSameComponent": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "obj1Suffix": "(GND): e1e1",
+                    "obj2Suffix": "(+5V): D5_1"
+                  }
+                },
+                "objs": [
+                  "1ab48986317ae735",
+                  "0f1679f1be47a940e6"
+                ],
+                "globalIndex": "err13",
+                "pos": {
+                  "x": 75.94178000000001,
+                  "y": 10.74181
+                },
+                "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Pad"
+              }
+            ],
+            "count": 5,
+            "title": [
+              "Copper Region(Filled)",
+              "to",
+              "SMD Pad",
+              "(5)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 12,
+        "title": [
+          "Clearance Error",
+          "(12)"
+        ]
+      },
+      {
+        "name": "Differential Pair Error",
+        "list": [
+          {
+            "name": "Track to Track",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Differential Pair Error",
+                "errorObjType": "Track to Track",
+                "ruleName": "differentialPair",
+                "ruleTypeName": "Differential Pair",
+                "obj1": {
+                  "suffix": "(D-)",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(D+)",
+                  "typeName": "Track"
+                },
+                "explanation": {
+                  "str": "{obj1} to {obj2} length tolerance is {width}, should be {shouldBe}",
+                  "param": {
+                    "width": "0.284mm",
+                    "shouldBe": "<=0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "DifferentPairLengthError"
+                  },
+                  "errData": {
+                    "globalIndex": "err0",
+                    "position": {
+                      "x": 35.20201,
+                      "y": 6.717030000000001
+                    },
+                    "name": "differentialPair",
+                    "net_P": "D-",
+                    "net_N": "D+",
+                    "toleranceScope": 1,
+                    "toleranceUnit": "mm",
+                    "value_P": 153.32426400688533,
+                    "value_N": 154.4414923204693,
+                    "unableComputeDelay": false,
+                    "errorType": "Differential Pair Error"
+                  }
+                },
+                "objs": [
+                  "D-",
+                  "D+"
+                ],
+                "globalIndex": "err0",
+                "globalIndexIsNet": true,
+                "pos": {
+                  "x": 35.20201,
+                  "y": 6.717030000000001
+                },
+                "parentId": "DRCTab|_|Errors|_|Differential Pair Error|_|Track to Track"
+              },
+              {
+                "visible": true,
+                "errorType": "Differential Pair Error",
+                "errorObjType": "Track to Track",
+                "ruleName": "differentialPair",
+                "ruleTypeName": "Differential Pair",
+                "obj1": {
+                  "suffix": "(IO19)",
+                  "typeName": "Track"
+                },
+                "obj2": {
+                  "suffix": "(IO20)",
+                  "typeName": "Track"
+                },
+                "explanation": {
+                  "str": "{obj1} to {obj2} length tolerance is {width}, should be {shouldBe}",
+                  "param": {
+                    "width": "0.735mm",
+                    "shouldBe": "<=0.254mm",
+                    "obj1": "Object 1",
+                    "obj2": "object 2",
+                    "type": "DifferentPairLengthError"
+                  },
+                  "errData": {
+                    "globalIndex": "err1",
+                    "position": {
+                      "x": -45.069455000000005,
+                      "y": -7.146604999999998
+                    },
+                    "name": "differentialPair",
+                    "net_P": "IO19",
+                    "net_N": "IO20",
+                    "toleranceScope": 1,
+                    "toleranceUnit": "mm",
+                    "value_P": 23.20400930357983,
+                    "value_N": 20.311028034300158,
+                    "unableComputeDelay": false,
+                    "errorType": "Differential Pair Error"
+                  }
+                },
+                "objs": [
+                  "IO19",
+                  "IO20"
+                ],
+                "globalIndex": "err1",
+                "globalIndexIsNet": true,
+                "pos": {
+                  "x": -45.069455000000005,
+                  "y": -7.146604999999998
+                },
+                "parentId": "DRCTab|_|Errors|_|Differential Pair Error|_|Track to Track"
+              }
+            ],
+            "count": 2,
+            "title": [
+              "Track",
+              "to",
+              "Track",
+              "(2)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 2,
+        "title": [
+          "Differential Pair Error",
+          "(2)"
+        ]
+      },
+      {
+        "name": "Connection Error",
+        "list": [
+          {
+            "name": "$1N14",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "($1N14): e1375"
+                },
+                "isFree": true,
+                "net": "$1N14",
+                "explanation": {
+                  "str": "{obj1} is a free track",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err15",
+                    "position": {
+                      "x": 50.485445,
+                      "y": 1.1198549999999998
+                    },
+                    "name": "Common",
+                    "obj1": "b1745f78a10860c7",
+                    "obj1Type": "Track",
+                    "net": "$1N14",
+                    "isFree": true,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "($1N14): e1375"
+                  }
+                },
+                "objs": [
+                  "b1745f78a10860c7"
+                ],
+                "globalIndex": "err15",
+                "pos": {
+                  "x": 50.485445,
+                  "y": 1.1198549999999998
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|$1N14"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 1,
+            "title": "$1N14 (1)",
+            "visible": true
+          },
+          {
+            "name": "VBUS0",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS0): D1_2"
+                },
+                "isFree": false,
+                "net": "VBUS0",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err16",
+                    "position": {
+                      "x": 64.52448,
+                      "y": -5.832539999999999
+                    },
+                    "name": "Common",
+                    "obj1": "14659825243bfbd6e5",
+                    "obj1Type": "SMD Pad",
+                    "net": "VBUS0",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS0): D1_2"
+                  }
+                },
+                "objs": [
+                  "14659825243bfbd6e5"
+                ],
+                "globalIndex": "err16",
+                "pos": {
+                  "x": 64.52448,
+                  "y": -5.832539999999999
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS0"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VBUS0): USB1_A4"
+                },
+                "isFree": false,
+                "net": "VBUS0",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err17",
+                    "position": {
+                      "x": 98.492,
+                      "y": 12.960999999999999
+                    },
+                    "name": "Common",
+                    "obj1": "48bc7eed69178ba3e3",
+                    "obj1Type": "SMD Pad",
+                    "net": "VBUS0",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VBUS0): USB1_A4"
+                  }
+                },
+                "objs": [
+                  "48bc7eed69178ba3e3"
+                ],
+                "globalIndex": "err17",
+                "pos": {
+                  "x": 98.492,
+                  "y": 12.960999999999999
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VBUS0"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 2,
+            "title": "VBUS0 (2)",
+            "visible": true
+          },
+          {
+            "name": "+5V",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Track",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Track",
+                  "suffix": "(+5V): e2674"
+                },
+                "isFree": false,
+                "net": "+5V",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err18",
+                    "position": {
+                      "x": 46.91919,
+                      "y": 9.116855000000001
+                    },
+                    "name": "Common",
+                    "obj1": "ac1ee1e6bb398bd0",
+                    "obj1Type": "Track",
+                    "net": "+5V",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(+5V): e2674"
+                  }
+                },
+                "objs": [
+                  "ac1ee1e6bb398bd0"
+                ],
+                "globalIndex": "err18",
+                "pos": {
+                  "x": 46.91919,
+                  "y": 9.116855000000001
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|+5V"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(+5V): D1_1"
+                },
+                "isFree": false,
+                "net": "+5V",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err19",
+                    "position": {
+                      "x": 49.09148,
+                      "y": -5.832540000000001
+                    },
+                    "name": "Common",
+                    "obj1": "14659825243bfbd6e6",
+                    "obj1Type": "SMD Pad",
+                    "net": "+5V",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(+5V): D1_1"
+                  }
+                },
+                "objs": [
+                  "14659825243bfbd6e6"
+                ],
+                "globalIndex": "err19",
+                "pos": {
+                  "x": 49.09148,
+                  "y": -5.832540000000001
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|+5V"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 2,
+            "title": "+5V (2)",
+            "visible": true
+          },
+          {
+            "name": "VIN+5V",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "Fill Region",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "Fill Region",
+                  "suffix": "(VIN+5V): e28"
+                },
+                "isFree": false,
+                "net": "VIN+5V",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err20",
+                    "position": {
+                      "x": 31.75,
+                      "y": -7.250000000000002
+                    },
+                    "name": "Common",
+                    "obj1": "b364d1dca6b8f3e1",
+                    "obj1Type": "Fill Region",
+                    "net": "VIN+5V",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VIN+5V): e28"
+                  }
+                },
+                "objs": [
+                  "b364d1dca6b8f3e1"
+                ],
+                "globalIndex": "err20",
+                "pos": {
+                  "x": 31.75,
+                  "y": -7.250000000000002
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VIN+5V"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VIN+5V): R7_1"
+                },
+                "isFree": false,
+                "net": "VIN+5V",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err21",
+                    "position": {
+                      "x": 45.034,
+                      "y": -42
+                    },
+                    "name": "Common",
+                    "obj1": "1dcdf2fbf00af992e8",
+                    "obj1Type": "SMD Pad",
+                    "net": "VIN+5V",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VIN+5V): R7_1"
+                  }
+                },
+                "objs": [
+                  "1dcdf2fbf00af992e8"
+                ],
+                "globalIndex": "err21",
+                "pos": {
+                  "x": 45.034,
+                  "y": -42
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VIN+5V"
+              },
+              {
+                "visible": true,
+                "errorType": "Connection Error",
+                "errorObjType": "SMD Pad",
+                "ruleName": "Common",
+                "obj1": {
+                  "typeName": "SMD Pad",
+                  "suffix": "(VIN+5V): D5_2"
+                },
+                "isFree": false,
+                "net": "VIN+5V",
+                "explanation": {
+                  "str": "{obj1} is disconnected from other objects of the same network",
+                  "param": {
+                    "obj1": "Object 1",
+                    "type": "ConnectError"
+                  },
+                  "errData": {
+                    "globalIndex": "err22",
+                    "position": {
+                      "x": 88.22518,
+                      "y": 7.39536
+                    },
+                    "name": "Common",
+                    "obj1": "0f1679f1be47a940e5",
+                    "obj1Type": "SMD Pad",
+                    "net": "VIN+5V",
+                    "isFree": false,
+                    "layerIds": [
+                      1
+                    ],
+                    "errorType": "No Connection",
+                    "obj1Suffix": "(VIN+5V): D5_2"
+                  }
+                },
+                "objs": [
+                  "0f1679f1be47a940e5"
+                ],
+                "globalIndex": "err22",
+                "pos": {
+                  "x": 88.22518,
+                  "y": 7.39536
+                },
+                "parentId": "DRCTab|_|Errors|_|Connection Error|_|VIN+5V"
+              }
+            ],
+            "doNotTranslate": true,
+            "count": 3,
+            "title": "VIN+5V (3)",
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 8,
+        "title": [
+          "Connection Error",
+          "(8)"
+        ]
+      },
+      {
+        "name": "Netlist Error",
+        "list": [
+          {
+            "name": "Netlist Error",
+            "list": [
+              {
+                "visible": true,
+                "errorType": "Netlist Error",
+                "errorObjType": "Netlist Error",
+                "ruleName": "Import Changes",
+                "ruleTypeName": "Import Changes",
+                "obj1": {
+                  "typeName": "Schematic Netlist",
+                  "suffix": ""
+                },
+                "obj2": {
+                  "typeName": "PCB Netlist",
+                  "suffix": ""
+                },
+                "objs": [
+                  "err14"
+                ],
+                "explanation": {
+                  "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+                  "param": {}
+                },
+                "globalIndex": "err14",
+                "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+              }
+            ],
+            "count": 1,
+            "title": [
+              "Netlist Error",
+              "(1)"
+            ],
+            "visible": true
+          }
+        ],
+        "visible": true,
+        "count": 1,
+        "title": [
+          "Netlist Error",
+          "(1)"
+        ]
+      }
+    ]
+  }
+}

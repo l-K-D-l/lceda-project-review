@@ -1,0 +1,3390 @@
+{
+  "project": {
+    "title": "_lKD_/ESP遥控器",
+    "meta": {},
+    "tree": {
+      "itemType": "Project",
+      "uuid": "9a1fdb9d9bd7419683e3372f058de8da",
+      "friendlyName": "ESP遥控器",
+      "name": "_lKD_/ESP遥控器",
+      "teamUuid": "REDACTED-TEAM-UUID",
+      "description": "<p>待补充</p>",
+      "data": [
+        {
+          "itemType": "Board",
+          "name": "遥控器",
+          "schematic": {
+            "itemType": "Schematic",
+            "uuid": "b2d8c0c11c249d52",
+            "name": "Schematic1",
+            "page": [
+              {
+                "itemType": "Schematic Page",
+                "uuid": "4e4bf26b484bf713",
+                "name": "P1",
+                "parentSchematicUuid": "b2d8c0c11c249d52",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "ESP遥控器"
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-11"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-11-22"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "遥控器"
+                  },
+                  "@Page Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "P1"
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "14:34:41"
+                  },
+                  "@Page Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 2
+                  },
+                  "@Page No": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1
+                  },
+                  "@Schematic Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Schematic1"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "17:30:36"
+                  },
+                  "@Assembly Variant": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Basic"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Size": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "A4"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1655
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "ID": {}
+                }
+              },
+              {
+                "itemType": "Schematic Page",
+                "uuid": "3ff2d4bda722e583",
+                "name": "P2",
+                "parentSchematicUuid": "b2d8c0c11c249d52",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "ESP遥控器"
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-11"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-11-26"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "遥控器"
+                  },
+                  "@Page Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "P2"
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "08:52:27"
+                  },
+                  "@Page Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 2
+                  },
+                  "@Page No": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 2
+                  },
+                  "@Schematic Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Schematic1"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "17:25:40"
+                  },
+                  "@Assembly Variant": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Basic"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Size": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "A4"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1655
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "ID": {}
+                }
+              }
+            ],
+            "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+            "parentBoardName": "遥控器"
+          },
+          "pcb": {
+            "itemType": "PCB",
+            "name": "PCB1",
+            "uuid": "5300f3f225efd58a",
+            "parentBoardName": "遥控器",
+            "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+          },
+          "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+        },
+        {
+          "itemType": "Board",
+          "name": "双H桥驱动一体接收器",
+          "schematic": {
+            "itemType": "Schematic",
+            "uuid": "bb22033b0ef89dad",
+            "name": "Schematic2",
+            "page": [
+              {
+                "itemType": "Schematic Page",
+                "uuid": "434228bb487474c8",
+                "name": "P1",
+                "parentSchematicUuid": "bb22033b0ef89dad",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "ESP遥控器"
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-11"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-11-24"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "双H桥驱动一体接收器"
+                  },
+                  "@Page Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "P1"
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "22:24:10"
+                  },
+                  "@Page Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 3
+                  },
+                  "@Page No": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1
+                  },
+                  "@Schematic Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Schematic2"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "17:28:29"
+                  },
+                  "@Assembly Variant": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Basic"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Size": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "A4"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1655
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "ID": {}
+                }
+              },
+              {
+                "itemType": "Schematic Page",
+                "uuid": "9c1048e899acc6e5",
+                "name": "P2",
+                "parentSchematicUuid": "bb22033b0ef89dad",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "ESP遥控器"
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-11"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-11-25"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "双H桥驱动一体接收器"
+                  },
+                  "@Page Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "P2"
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "11:08:12"
+                  },
+                  "@Page Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 3
+                  },
+                  "@Page No": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 2
+                  },
+                  "@Schematic Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Schematic2"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "17:25:59"
+                  },
+                  "@Assembly Variant": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Basic"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Size": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "A4"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1655
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "ID": {}
+                }
+              },
+              {
+                "itemType": "Schematic Page",
+                "uuid": "05291ce30c1489b5",
+                "name": "P3",
+                "parentSchematicUuid": "bb22033b0ef89dad",
+                "showTitleBlock": true,
+                "titleBlockData": {
+                  "Symbol": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "Company": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "嘉立创EDA"
+                  },
+                  "Drawed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Reviewed": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Part Number": {
+                    "showTitle": false,
+                    "showValue": true,
+                    "value": ""
+                  },
+                  "Version": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "V1.0"
+                  },
+                  "Page Size": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "A4"
+                  },
+                  "@Project Name": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "ESP遥控器"
+                  },
+                  "@Update Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-12-03"
+                  },
+                  "@Create Date": {
+                    "showTitle": false,
+                    "showValue": false,
+                    "value": "2026-11-25"
+                  },
+                  "Device": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Drawing-Symbol_A4"
+                  },
+                  "@Board Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "双H桥驱动一体接收器"
+                  },
+                  "@Page Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "P3"
+                  },
+                  "@Create Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "11:08:13"
+                  },
+                  "@Page Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 3
+                  },
+                  "@Page No": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 3
+                  },
+                  "@Schematic Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Schematic2"
+                  },
+                  "@Update Time": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "16:46:43"
+                  },
+                  "@Assembly Variant": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "Basic"
+                  },
+                  "Border": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Title Block Position": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "3"
+                  },
+                  "Size": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "A4"
+                  },
+                  "Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1655
+                  },
+                  "Height": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 1170
+                  },
+                  "Region Start": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "X Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 6
+                  },
+                  "Y Region Count": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 4
+                  },
+                  "Blade Width": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": 10
+                  },
+                  "Color": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Title Block": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": "1"
+                  },
+                  "Name": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "Description": {
+                    "showTitle": null,
+                    "showValue": null,
+                    "value": ""
+                  },
+                  "ID": {}
+                }
+              }
+            ],
+            "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+            "parentBoardName": "双H桥驱动一体接收器"
+          },
+          "pcb": {
+            "itemType": "PCB",
+            "name": "PCB2",
+            "uuid": "316bf4cae8ec8367",
+            "parentBoardName": "双H桥驱动一体接收器",
+            "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+          },
+          "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+        },
+        {
+          "itemType": "Panel",
+          "uuid": "4bf9ef3e0915bc90",
+          "name": "Panel1",
+          "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+        }
+      ]
+    }
+  },
+  "boards": [
+    {
+      "name": "遥控器",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "b2d8c0c11c249d52",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "4e4bf26b484bf713",
+            "name": "P1",
+            "parentSchematicUuid": "b2d8c0c11c249d52",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-11"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-22"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "遥控器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P1"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "14:34:41"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic1"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "17:30:36"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "3ff2d4bda722e583",
+            "name": "P2",
+            "parentSchematicUuid": "b2d8c0c11c249d52",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-11"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-26"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "遥控器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P2"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "08:52:27"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic1"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "17:25:40"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+        "parentBoardName": "遥控器"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "5300f3f225efd58a",
+        "parentBoardName": "遥控器",
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+      },
+      "facts": null
+    },
+    {
+      "name": "双H桥驱动一体接收器",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "bb22033b0ef89dad",
+        "name": "Schematic2",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "434228bb487474c8",
+            "name": "P1",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-11"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-24"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P1"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "22:24:10"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "17:28:29"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "9c1048e899acc6e5",
+            "name": "P2",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-11"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-25"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P2"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "11:08:12"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 2
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "17:25:59"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          },
+          {
+            "itemType": "Schematic Page",
+            "uuid": "05291ce30c1489b5",
+            "name": "P3",
+            "parentSchematicUuid": "bb22033b0ef89dad",
+            "showTitleBlock": true,
+            "titleBlockData": {
+              "Symbol": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "Drawing-Symbol_A4"
+              },
+              "Company": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "嘉立创EDA"
+              },
+              "Drawed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Reviewed": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Part Number": {
+                "showTitle": false,
+                "showValue": true,
+                "value": ""
+              },
+              "Version": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "V1.0"
+              },
+              "Page Size": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "A4"
+              },
+              "@Project Name": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "ESP遥控器"
+              },
+              "@Update Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-12-03"
+              },
+              "@Create Date": {
+                "showTitle": false,
+                "showValue": false,
+                "value": "2026-11-25"
+              },
+              "Device": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Drawing-Symbol_A4"
+              },
+              "@Board Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "双H桥驱动一体接收器"
+              },
+              "@Page Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "P3"
+              },
+              "@Create Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "11:08:13"
+              },
+              "@Page Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Page No": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 3
+              },
+              "@Schematic Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Schematic2"
+              },
+              "@Update Time": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "16:46:43"
+              },
+              "@Assembly Variant": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "Basic"
+              },
+              "Border": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Title Block Position": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "3"
+              },
+              "Size": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "A4"
+              },
+              "Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1655
+              },
+              "Height": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 1170
+              },
+              "Region Start": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "X Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 6
+              },
+              "Y Region Count": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 4
+              },
+              "Blade Width": {
+                "showTitle": null,
+                "showValue": null,
+                "value": 10
+              },
+              "Color": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Title Block": {
+                "showTitle": null,
+                "showValue": null,
+                "value": "1"
+              },
+              "Name": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "Description": {
+                "showTitle": null,
+                "showValue": null,
+                "value": ""
+              },
+              "ID": {}
+            }
+          }
+        ],
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da",
+        "parentBoardName": "双H桥驱动一体接收器"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB2",
+        "uuid": "316bf4cae8ec8367",
+        "parentBoardName": "双H桥驱动一体接收器",
+        "parentProjectUuid": "9a1fdb9d9bd7419683e3372f058de8da"
+      },
+      "facts": null
+    }
+  ],
+  "candidates": [
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.254mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "9c5264babb51b3c4",
+          "1dcdf2fbf00af992e7"
+        ],
+        "position": {
+          "x": 52.93658,
+          "y": -43.084407904132604
+        },
+        "errData": {}
+      },
+      "refs": [
+        "9c5264babb51b3c4",
+        "1dcdf2fbf00af992e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-001"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.254mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "1ab48986317ae735",
+          "14659825243bfbd6e5"
+        ],
+        "position": {
+          "x": 67.67408,
+          "y": -6.09
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1ab48986317ae735",
+        "14659825243bfbd6e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-002"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.254mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "1ab48986317ae735",
+          "14659825243bfbd6e6"
+        ],
+        "position": {
+          "x": 52.24108,
+          "y": -2.4860900000000026
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1ab48986317ae735",
+        "14659825243bfbd6e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-003"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.254mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "1ab48986317ae735",
+          "0f1679f1be47a940e5"
+        ],
+        "position": {
+          "x": 91.37478,
+          "y": 10.74181
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1ab48986317ae735",
+        "0f1679f1be47a940e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-004"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.254mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "1ab48986317ae735",
+          "0f1679f1be47a940e6"
+        ],
+        "position": {
+          "x": 75.94178000000001,
+          "y": 10.74181
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1ab48986317ae735",
+        "0f1679f1be47a940e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-005"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 遥控器：>= 10mil",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "5079d69e0e594042",
+          "f96777e8ca784af5e6"
+        ],
+        "position": {
+          "x": 32.00420000000001,
+          "y": 116.85810000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "5079d69e0e594042",
+        "f96777e8ca784af5e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-006"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 遥控器：>= 10mil",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "5079d69e0e594042",
+          "f96777e8ca784af5e7"
+        ],
+        "position": {
+          "x": 36.92620000000001,
+          "y": 116.85810000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "5079d69e0e594042",
+        "f96777e8ca784af5e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-007"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Copper Region(Filled) to SMD Pad",
+      "detail": "板 遥控器：>= 10mil",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "5079d69e0e594042",
+          "a3aac9ab2b755734e10"
+        ],
+        "position": {
+          "x": 38.1143,
+          "y": 138.85809999999998
+        },
+        "errData": {}
+      },
+      "refs": [
+        "5079d69e0e594042",
+        "a3aac9ab2b755734e10"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-008"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Fill Region to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "1dcdf2fbf00af992e8",
+          "8d8ec043ce4335bd"
+        ],
+        "position": {
+          "x": 43.44645,
+          "y": -43.7008
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1dcdf2fbf00af992e8",
+        "8d8ec043ce4335bd"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-009"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / Fill Region to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "14659825243bfbd6e5",
+          "fecd0b89628de16d"
+        ],
+        "position": {
+          "x": 67.67408,
+          "y": -2.486090000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "14659825243bfbd6e5",
+        "fecd0b89628de16d"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-010"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / SMD Pad to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "93fa4a02bde33e3ae1",
+          "0f1679f1be47a940e6"
+        ],
+        "position": {
+          "x": 72.61500000000001,
+          "y": 10.724999999999998
+        },
+        "errData": {}
+      },
+      "refs": [
+        "93fa4a02bde33e3ae1",
+        "0f1679f1be47a940e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-011"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / SMD Pad to SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "a20e601ca14a6ed6e8",
+          "0f1679f1be47a940e5"
+        ],
+        "position": {
+          "x": 92.2008,
+          "y": 8.446449999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "a20e601ca14a6ed6e8",
+        "0f1679f1be47a940e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-012"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / SMD Pad to Track",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "d373454b3f7b7c30",
+          "14659825243bfbd6e6"
+        ],
+        "position": {
+          "x": 48.47294,
+          "y": -8
+        },
+        "errData": {}
+      },
+      "refs": [
+        "d373454b3f7b7c30",
+        "14659825243bfbd6e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-013"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / SMD Pad to Track",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "d373454b3f7b7c30",
+          "14659825243bfbd6e5"
+        ],
+        "position": {
+          "x": 67.67408,
+          "y": -8
+        },
+        "errData": {}
+      },
+      "refs": [
+        "d373454b3f7b7c30",
+        "14659825243bfbd6e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-014"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Clearance Error / SMD Pad to Track",
+      "detail": "板 双H桥驱动一体接收器：>= 0.152mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "copperThickness1oz",
+        "errorType": "Clearance Error",
+        "objs": [
+          "41618f56e007a7cd",
+          "14659825243bfbd6e6"
+        ],
+        "position": {
+          "x": 48.47294,
+          "y": -8
+        },
+        "errData": {}
+      },
+      "refs": [
+        "41618f56e007a7cd",
+        "14659825243bfbd6e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-015"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Fill Region",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err20\", \"position\": {\"x\": 31.75, \"y\": -7.250000000000002}, \"name\": \"Common\", \"obj1\": \"b364d1dca6b8f3e1\", \"obj1Type\": \"Fill Region\", \"net\": \"VIN+",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "b364d1dca6b8f3e1"
+        ],
+        "position": {
+          "x": 31.75,
+          "y": -7.250000000000002
+        },
+        "errData": {}
+      },
+      "refs": [
+        "b364d1dca6b8f3e1"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-016"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err16\", \"position\": {\"x\": 64.52448, \"y\": -5.832539999999999}, \"name\": \"Common\", \"obj1\": \"14659825243bfbd6e5\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBU",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "14659825243bfbd6e5"
+        ],
+        "position": {
+          "x": 64.52448,
+          "y": -5.832539999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "14659825243bfbd6e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-017"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err17\", \"position\": {\"x\": 98.492, \"y\": 12.960999999999999}, \"name\": \"Common\", \"obj1\": \"48bc7eed69178ba3e3\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS0",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "48bc7eed69178ba3e3"
+        ],
+        "position": {
+          "x": 98.492,
+          "y": 12.960999999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "48bc7eed69178ba3e3"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-018"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err19\", \"position\": {\"x\": 49.09148, \"y\": -5.832540000000001}, \"name\": \"Common\", \"obj1\": \"14659825243bfbd6e6\", \"obj1Type\": \"SMD Pad\", \"net\": \"+5V",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "14659825243bfbd6e6"
+        ],
+        "position": {
+          "x": 49.09148,
+          "y": -5.832540000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "14659825243bfbd6e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-019"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err21\", \"position\": {\"x\": 45.034, \"y\": -42}, \"name\": \"Common\", \"obj1\": \"1dcdf2fbf00af992e8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VIN+5V\", \"isFree\": f",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "1dcdf2fbf00af992e8"
+        ],
+        "position": {
+          "x": 45.034,
+          "y": -42
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1dcdf2fbf00af992e8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-020"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err22\", \"position\": {\"x\": 88.22518, \"y\": 7.39536}, \"name\": \"Common\", \"obj1\": \"0f1679f1be47a940e5\", \"obj1Type\": \"SMD Pad\", \"net\": \"VIN+5V\", \"isFr",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "0f1679f1be47a940e5"
+        ],
+        "position": {
+          "x": 88.22518,
+          "y": 7.39536
+        },
+        "errData": {}
+      },
+      "refs": [
+        "0f1679f1be47a940e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-021"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err6\", \"position\": {\"x\": 40.809, \"y\": 134.01600000000002}, \"name\": \"Common\", \"obj1\": \"cdf60d62d05d8e91ie14\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "cdf60d62d05d8e91ie14"
+        ],
+        "position": {
+          "x": 40.809,
+          "y": 134.01600000000002
+        },
+        "errData": {}
+      },
+      "refs": [
+        "cdf60d62d05d8e91ie14"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-022"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err7\", \"position\": {\"x\": 40.809, \"y\": 135.98400000000004}, \"name\": \"Common\", \"obj1\": \"cdf60d62d05d8e91ie13\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "cdf60d62d05d8e91ie13"
+        ],
+        "position": {
+          "x": 40.809,
+          "y": 135.98400000000004
+        },
+        "errData": {}
+      },
+      "refs": [
+        "cdf60d62d05d8e91ie13"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-023"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err8\", \"position\": {\"x\": 35.256, \"y\": 132.5}, \"name\": \"Common\", \"obj1\": \"d7bc7f8b89b8a094e14\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT\", \"isFree\": f",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "d7bc7f8b89b8a094e14"
+        ],
+        "position": {
+          "x": 35.256,
+          "y": 132.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "d7bc7f8b89b8a094e14"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-024"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err9\", \"position\": {\"x\": 36.5395, \"y\": 135.7085}, \"name\": \"Common\", \"obj1\": \"a3aac9ab2b755734e10\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT\", \"isFree",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "a3aac9ab2b755734e10"
+        ],
+        "position": {
+          "x": 36.5395,
+          "y": 135.7085
+        },
+        "errData": {}
+      },
+      "refs": [
+        "a3aac9ab2b755734e10"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-025"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err10\", \"position\": {\"x\": 34.437, \"y\": 140}, \"name\": \"Common\", \"obj1\": \"2f48d4be49312373e15\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT\", \"isFree\": fa",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "2f48d4be49312373e15"
+        ],
+        "position": {
+          "x": 34.437,
+          "y": 140
+        },
+        "errData": {}
+      },
+      "refs": [
+        "2f48d4be49312373e15"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-026"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err11\", \"position\": {\"x\": 15.084999999999994, \"y\": 112.5}, \"name\": \"Common\", \"obj1\": \"8cdd3f5011f765a5e12\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBAT\"",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "8cdd3f5011f765a5e12"
+        ],
+        "position": {
+          "x": 15.084999999999994,
+          "y": 112.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "8cdd3f5011f765a5e12"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-027"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err12\", \"position\": {\"x\": 33.57900000000001, \"y\": 113.70850000000002}, \"name\": \"Common\", \"obj1\": \"f96777e8ca784af5e6\", \"obj1Type\": \"SMD Pad\", \"n",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "f96777e8ca784af5e6"
+        ],
+        "position": {
+          "x": 33.57900000000001,
+          "y": 113.70850000000002
+        },
+        "errData": {}
+      },
+      "refs": [
+        "f96777e8ca784af5e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-028"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err15\", \"position\": {\"x\": 48.191, \"y\": 137.95300000000003}, \"name\": \"Common\", \"obj1\": \"cdf60d62d05d8e91ie19\", \"obj1Type\": \"SMD Pad\", \"net\": \"I2C",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "cdf60d62d05d8e91ie19"
+        ],
+        "position": {
+          "x": 48.191,
+          "y": 137.95300000000003
+        },
+        "errData": {}
+      },
+      "refs": [
+        "cdf60d62d05d8e91ie19"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-029"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err16\", \"position\": {\"x\": 48.191, \"y\": 135.98400000000004}, \"name\": \"Common\", \"obj1\": \"cdf60d62d05d8e91ie18\", \"obj1Type\": \"SMD Pad\", \"net\": \"I2C",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "cdf60d62d05d8e91ie18"
+        ],
+        "position": {
+          "x": 48.191,
+          "y": 135.98400000000004
+        },
+        "errData": {}
+      },
+      "refs": [
+        "cdf60d62d05d8e91ie18"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-030"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err18\", \"position\": {\"x\": 36.91499999999999, \"y\": 97.5}, \"name\": \"Common\", \"obj1\": \"8cdd3f5011f765a5e5\", \"obj1Type\": \"SMD Pad\", \"net\": \"BNTC\", \"",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "8cdd3f5011f765a5e5"
+        ],
+        "position": {
+          "x": 36.91499999999999,
+          "y": 97.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "8cdd3f5011f765a5e5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-031"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err19\", \"position\": {\"x\": 38.501000000000005, \"y\": 113.70850000000002}, \"name\": \"Common\", \"obj1\": \"f96777e8ca784af5e7\", \"obj1Type\": \"SMD Pad\", \"",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "f96777e8ca784af5e7"
+        ],
+        "position": {
+          "x": 38.501000000000005,
+          "y": 113.70850000000002
+        },
+        "errData": {}
+      },
+      "refs": [
+        "f96777e8ca784af5e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-032"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err20\", \"position\": {\"x\": 13.728560000000002, \"y\": 75.39902}, \"name\": \"Common\", \"obj1\": \"9b3c03ac05b13e23e7\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBU",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "9b3c03ac05b13e23e7"
+        ],
+        "position": {
+          "x": 13.728560000000002,
+          "y": 75.39902
+        },
+        "errData": {}
+      },
+      "refs": [
+        "9b3c03ac05b13e23e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-033"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err21\", \"position\": {\"x\": 18.302139999999998, \"y\": 75.4422}, \"name\": \"Common\", \"obj1\": \"ea5b44f180cfac73e8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "ea5b44f180cfac73e8"
+        ],
+        "position": {
+          "x": 18.302139999999998,
+          "y": 75.4422
+        },
+        "errData": {}
+      },
+      "refs": [
+        "ea5b44f180cfac73e8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-034"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err22\", \"position\": {\"x\": 2.966, \"y\": 86}, \"name\": \"Common\", \"obj1\": \"76f749d6a581320ee8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", \"isFree\": false",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "76f749d6a581320ee8"
+        ],
+        "position": {
+          "x": 2.966,
+          "y": 86
+        },
+        "errData": {}
+      },
+      "refs": [
+        "76f749d6a581320ee8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-035"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err23\", \"position\": {\"x\": 2.9659999999999993, \"y\": 91}, \"name\": \"Common\", \"obj1\": \"d8b3f077ef42ce78e8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", \"i",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "d8b3f077ef42ce78e8"
+        ],
+        "position": {
+          "x": 2.9659999999999993,
+          "y": 91
+        },
+        "errData": {}
+      },
+      "refs": [
+        "d8b3f077ef42ce78e8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-036"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err24\", \"position\": {\"x\": 13.430530000000001, \"y\": 80.68768}, \"name\": \"Common\", \"obj1\": \"cc0bd160ec42bf68e7\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBU",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "cc0bd160ec42bf68e7"
+        ],
+        "position": {
+          "x": 13.430530000000001,
+          "y": 80.68768
+        },
+        "errData": {}
+      },
+      "refs": [
+        "cc0bd160ec42bf68e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-037"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err25\", \"position\": {\"x\": 15.084999999999994, \"y\": 97.5}, \"name\": \"Common\", \"obj1\": \"8cdd3f5011f765a5e9\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", ",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "8cdd3f5011f765a5e9"
+        ],
+        "position": {
+          "x": 15.084999999999994,
+          "y": 97.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "8cdd3f5011f765a5e9"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-038"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err26\", \"position\": {\"x\": 20.034, \"y\": 92}, \"name\": \"Common\", \"obj1\": \"ff329fe04a12822ce8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", \"isFree\": fals",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "ff329fe04a12822ce8"
+        ],
+        "position": {
+          "x": 20.034,
+          "y": 92
+        },
+        "errData": {}
+      },
+      "refs": [
+        "ff329fe04a12822ce8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-039"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err27\", \"position\": {\"x\": 36.91499999999999, \"y\": 112.5}, \"name\": \"Common\", \"obj1\": \"8cdd3f5011f765a5e8\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", ",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "8cdd3f5011f765a5e8"
+        ],
+        "position": {
+          "x": 36.91499999999999,
+          "y": 112.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "8cdd3f5011f765a5e8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-040"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err28\", \"position\": {\"x\": 44.5, \"y\": 114.24399999999999}, \"name\": \"Common\", \"obj1\": \"1f51441f18088253e14\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\",",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "1f51441f18088253e14"
+        ],
+        "position": {
+          "x": 44.5,
+          "y": 114.24399999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "1f51441f18088253e14"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-041"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err29\", \"position\": {\"x\": 8.9, \"y\": 65}, \"name\": \"Common\", \"obj1\": \"fe80849309e0d40ce13\", \"obj1Type\": \"SMD Pad\", \"net\": \"VBUS\", \"isFree\": false,",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "fe80849309e0d40ce13"
+        ],
+        "position": {
+          "x": 8.9,
+          "y": 65
+        },
+        "errData": {}
+      },
+      "refs": [
+        "fe80849309e0d40ce13"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-042"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err30\", \"position\": {\"x\": 36.91499999999999, \"y\": 102.5}, \"name\": \"Common\", \"obj1\": \"8cdd3f5011f765a5e6\", \"obj1Type\": \"SMD Pad\", \"net\": \"$1N36\",",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "8cdd3f5011f765a5e6"
+        ],
+        "position": {
+          "x": 36.91499999999999,
+          "y": 102.5
+        },
+        "errData": {}
+      },
+      "refs": [
+        "8cdd3f5011f765a5e6"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-043"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / SMD Pad",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err31\", \"position\": {\"x\": 44, \"y\": 102.03399999999999}, \"name\": \"Common\", \"obj1\": \"741cc294a6eb85d2e7\", \"obj1Type\": \"SMD Pad\", \"net\": \"$1N36\", \"",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "741cc294a6eb85d2e7"
+        ],
+        "position": {
+          "x": 44,
+          "y": 102.03399999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "741cc294a6eb85d2e7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-044"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Track",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is a free track\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err15\", \"position\": {\"x\": 50.485445, \"y\": 1.1198549999999998}, \"name\": \"Common\", \"obj1\": \"b1745f78a10860c7\", \"obj1Type\": \"Track\", \"net\": \"$1N14\", \"isFree\": true, \"layerIds\": [1], \"err",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "b1745f78a10860c7"
+        ],
+        "position": {
+          "x": 50.485445,
+          "y": 1.1198549999999998
+        },
+        "errData": {}
+      },
+      "refs": [
+        "b1745f78a10860c7"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-045"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Track",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err18\", \"position\": {\"x\": 46.91919, \"y\": 9.116855000000001}, \"name\": \"Common\", \"obj1\": \"ac1ee1e6bb398bd0\", \"obj1Type\": \"Track\", \"net\": \"+5V\", \"i",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "ac1ee1e6bb398bd0"
+        ],
+        "position": {
+          "x": 46.91919,
+          "y": 9.116855000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "ac1ee1e6bb398bd0"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-046"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Track",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err14\", \"position\": {\"x\": 46, \"y\": 139.75}, \"name\": \"Common\", \"obj1\": \"00dc2ac9de42c364\", \"obj1Type\": \"Track\", \"net\": \"I2C_SDA\", \"isFree\": false",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "00dc2ac9de42c364"
+        ],
+        "position": {
+          "x": 46,
+          "y": 139.75
+        },
+        "errData": {}
+      },
+      "refs": [
+        "00dc2ac9de42c364"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-047"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Track",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err17\", \"position\": {\"x\": 50, \"y\": 141.25}, \"name\": \"Common\", \"obj1\": \"f6f42e7084f49dd8\", \"obj1Type\": \"Track\", \"net\": \"I2C_SCL\", \"isFree\": false",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "f6f42e7084f49dd8"
+        ],
+        "position": {
+          "x": 50,
+          "y": 141.25
+        },
+        "errData": {}
+      },
+      "refs": [
+        "f6f42e7084f49dd8"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-048"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Connection Error / Via",
+      "detail": "板 遥控器：{\"str\": \"{obj1} is disconnected from other objects of the same network\", \"param\": {\"obj1\": \"Object 1\", \"type\": \"ConnectError\"}, \"errData\": {\"globalIndex\": \"err13\", \"position\": {\"x\": -4.57549, \"y\": 74.97999999999999}, \"name\": \"Common\", \"obj1\": \"eff807dcd97e8317\", \"obj1Type\": \"Via\", \"net\": \"VBAT\", \"is",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Common",
+        "errorType": "Connection Error",
+        "objs": [
+          "eff807dcd97e8317"
+        ],
+        "position": {
+          "x": -4.57549,
+          "y": 74.97999999999999
+        },
+        "errData": {}
+      },
+      "refs": [
+        "eff807dcd97e8317"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-049"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Netlist Error / Netlist Error",
+      "detail": "板 双H桥驱动一体接收器：{\"str\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\", \"param\": {}}",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "Import Changes",
+        "errorType": "Netlist Error",
+        "objs": [
+          "err14"
+        ],
+        "position": null,
+        "errData": {}
+      },
+      "refs": [
+        "err14"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-050"
+    },
+    {
+      "severity_hint": "high",
+      "category": "DRC",
+      "title": "PCB DRC：Netlist Error / Netlist Error",
+      "detail": "板 遥控器：{\"str\": \"PCB and schematic netlist does not match. You can click on the rule name \\\"Import Changes\\\" to view the difference.\", \"param\": {}}",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "Import Changes",
+        "errorType": "Netlist Error",
+        "objs": [
+          "err5"
+        ],
+        "position": null,
+        "errData": {}
+      },
+      "refs": [
+        "err5"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-051"
+    },
+    {
+      "severity_hint": "medium",
+      "category": "DRC",
+      "title": "PCB DRC：Differential Pair Error / Track to Track",
+      "detail": "板 双H桥驱动一体接收器：0.284mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "differentialPair",
+        "errorType": "Differential Pair Error",
+        "objs": [
+          "D-",
+          "D+"
+        ],
+        "position": {
+          "x": 35.20201,
+          "y": 6.717030000000001
+        },
+        "errData": {}
+      },
+      "refs": [
+        "D-",
+        "D+"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-052"
+    },
+    {
+      "severity_hint": "medium",
+      "category": "DRC",
+      "title": "PCB DRC：Differential Pair Error / Track to Track",
+      "detail": "板 双H桥驱动一体接收器：0.735mm",
+      "evidence": {
+        "board": "双H桥驱动一体接收器",
+        "scope": "PCB",
+        "rule": "differentialPair",
+        "errorType": "Differential Pair Error",
+        "objs": [
+          "IO19",
+          "IO20"
+        ],
+        "position": {
+          "x": -45.069455000000005,
+          "y": -7.146604999999998
+        },
+        "errData": {}
+      },
+      "refs": [
+        "IO19",
+        "IO20"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-053"
+    },
+    {
+      "severity_hint": "medium",
+      "category": "DRC",
+      "title": "PCB DRC：Differential Pair Error / Track to Track",
+      "detail": "板 遥控器：18.3mil",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "differentialPair",
+        "errorType": "Differential Pair Error",
+        "objs": [
+          "D+",
+          "D-"
+        ],
+        "position": {
+          "x": 9.186032064542268,
+          "y": 117.38050793545773
+        },
+        "errData": {}
+      },
+      "refs": [
+        "D+",
+        "D-"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-054"
+    },
+    {
+      "severity_hint": "medium",
+      "category": "DRC",
+      "title": "PCB DRC：Differential Pair Error / Track to Track",
+      "detail": "板 遥控器：67.7mil",
+      "evidence": {
+        "board": "遥控器",
+        "scope": "PCB",
+        "rule": "differentialPair",
+        "errorType": "Differential Pair Error",
+        "objs": [
+          "IO20",
+          "IO19"
+        ],
+        "position": {
+          "x": -38.45937164845704,
+          "y": 164.20680206454227
+        },
+        "errData": {}
+      },
+      "refs": [
+        "IO20",
+        "IO19"
+      ],
+      "confidence": "high",
+      "needs_review": false,
+      "source": "easyeda-drc",
+      "suggested_fix": "按 DRC 规则修正走线/长度/网格/属性后复跑 DRC。",
+      "id": "cand-055"
+    }
+  ],
+  "summary": {
+    "boards": 2,
+    "components": 0,
+    "nets": 0,
+    "candidates": 55,
+    "by_severity": {
+      "high": 51,
+      "medium": 4
+    }
+  }
+}

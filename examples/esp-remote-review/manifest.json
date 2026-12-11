@@ -1,0 +1,140 @@
+{
+  "boards": [
+    {
+      "name": "双H桥驱动一体接收器",
+      "schematics": [
+        {
+          "name": "P1",
+          "uuid": "434228bb487474c8",
+          "image": null
+        },
+        {
+          "name": "P2",
+          "uuid": "9c1048e899acc6e5",
+          "image": null
+        },
+        {
+          "name": "P3",
+          "uuid": "05291ce30c1489b5",
+          "image": null
+        }
+      ],
+      "pcb": {
+        "name": "双H桥驱动一体接收器",
+        "uuid": "52448fdaa26bfc7d7899b738a6a35e14",
+        "image": null
+      }
+    },
+    {
+      "name": "遥控器",
+      "schematics": [
+        {
+          "name": "P1",
+          "uuid": "4e4bf26b484bf713",
+          "image": null
+        },
+        {
+          "name": "P2",
+          "uuid": "3ff2d4bda722e583",
+          "image": null
+        }
+      ],
+      "pcb": {
+        "name": "遥控器",
+        "uuid": "357b85056385f9a945011f8959ef7824",
+        "image": null
+      }
+    }
+  ],
+  "images": [],
+  "documents": [
+    {
+      "uuid": "434228bb487474c8",
+      "type": "SCH_PAGE",
+      "title": "P1",
+      "meta": {
+        "board": "双H桥驱动一体接收器",
+        "id": "1",
+        "file": null
+      },
+      "records": 0,
+      "types": {}
+    },
+    {
+      "uuid": "9c1048e899acc6e5",
+      "type": "SCH_PAGE",
+      "title": "P2",
+      "meta": {
+        "board": "双H桥驱动一体接收器",
+        "id": "2",
+        "file": null
+      },
+      "records": 0,
+      "types": {}
+    },
+    {
+      "uuid": "05291ce30c1489b5",
+      "type": "SCH_PAGE",
+      "title": "P3",
+      "meta": {
+        "board": "双H桥驱动一体接收器",
+        "id": "3",
+        "file": "3.esch"
+      },
+      "records": 1510,
+      "types": {}
+    },
+    {
+      "uuid": "4e4bf26b484bf713",
+      "type": "SCH_PAGE",
+      "title": "P1",
+      "meta": {
+        "board": "遥控器",
+        "id": "1",
+        "file": "1.esch"
+      },
+      "records": 1401,
+      "types": {}
+    },
+    {
+      "uuid": "3ff2d4bda722e583",
+      "type": "SCH_PAGE",
+      "title": "P2",
+      "meta": {
+        "board": "遥控器",
+        "id": "2",
+        "file": "2.esch"
+      },
+      "records": 1422,
+      "types": {}
+    },
+    {
+      "uuid": "52448fdaa26bfc7d7899b738a6a35e14",
+      "type": "PCB",
+      "title": "双H桥驱动一体接收器",
+      "meta": {
+        "board": "双H桥驱动一体接收器",
+        "file": "52448fdaa26bfc7d7899b738a6a35e14.epcb"
+      },
+      "records": 2708,
+      "types": {}
+    },
+    {
+      "uuid": "357b85056385f9a945011f8959ef7824",
+      "type": "PCB",
+      "title": "遥控器",
+      "meta": {
+        "board": "遥控器",
+        "file": "357b85056385f9a945011f8959ef7824.epcb"
+      },
+      "records": 1741,
+      "types": {}
+    }
+  ],
+  "warnings": [
+    "板 双H桥驱动一体接收器 的 P1（id=1）与另一块板的文件 1.esch 重名，归档里该页内容已被覆盖，无法还原",
+    "板 双H桥驱动一体接收器 的 P2（id=2）与另一块板的文件 2.esch 重名，归档里该页内容已被覆盖，无法还原",
+    "板 双H桥驱动一体接收器：214 个引脚的网络来自 PCB（原理图页在归档里缺失）",
+    "板 遥控器：4 个引脚的网络来自 PCB（原理图页在归档里缺失）"
+  ]
+}

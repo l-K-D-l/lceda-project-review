@@ -206,9 +206,11 @@ scripts/lceda_review.py drc      --project "<uuid>" --doc "<doc uuid>" --kind sc
 ```js
 // 读取整板网表（先打开任意一页，再等文档就绪）
 const t = await eda.dmt_EditorControl.openDocument("<pageUuid>");
-await eda.dmt_EditorControl.waitForDocumentReady(t, 30000);
-const n = await eda.sch_Netlist.getNetlist("JLCEDA");
-return n; // 注意：getNetlist 返回整板，不是当前页
+await eda.dmt_EditorControl.waitForDocumentReady(t, 45000);
+// getNetlist 已废弃，页面没渲染完时会返回空串；优先用文件接口，失败再回退并重试
+const file = await eda.sch_Netlist.getNetlistFile("JLCEDA");   // File
+const n = file ? null : await eda.sch_Netlist.getNetlist("JLCEDA");
+return {ready: true, netlist: n, file: file ? file.name : null}; // 注意：返回整板，不是当前页
 ```
 
 ```js
@@ -225,11 +227,16 @@ return {name: f.name, size: f.size, base64: b64};
 ```
 
 ```js
-// 保存截图：直接落盘，避免大 base64 回传
-const png = await eda.sch_ManufactureData.getPngFile({width: 1600, height: 1000});
-const f = new File([Uint8Array.from(atob(png), c => c.charCodeAt(0))], "page.png");
-await eda.sys_FileSystem.saveFileToFileSystem("/abs/path/page.png", f, "page.png");
-return true;
+// 文档预览图：只有打开并渲染好的文档才有画布图像，所以先缩放到全部图元再取图
+const t = await eda.dmt_EditorControl.openDocument("<docUuid>");
+await eda.dmt_EditorControl.waitForDocumentReady(t, 45000);
+await eda.dmt_EditorControl.zoomToAllPrimitives(t);
+await new Promise(r => setTimeout(r, 2000));
+const blob = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(t); // Blob(image/png)
+// 回传前转 base64（1 MiB 上限内），Python 侧用 Pillow 落成 .webp
+const fr = new FileReader();
+const b64 = await new Promise((res, rej) => { fr.onload = () => res(fr.result.split(",")[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+return {base64: b64, size: blob.size, type: blob.type};
 ```
 
 ## 常见坑（按出现频率）
@@ -244,6 +251,15 @@ return true;
 8. **图片在归档根目录**：`IMAGE/` 可能为空，按 `<docUuid>.webp` 回退查找。
 9. **`saveFile` 会弹保存框**：自动化用 `saveFileToFileSystem(uri, file, fileName)`。
 10. **图片坐标**：原理图坐标随页面原点/图幅变化，dashboard 按该页器件 bbox 归一化；不要再用固定 1500×1000。
+11. **新客户端导出的是"扁平归档"**：`.epro3` 里是 `project.json`（工程树 + 器件库）+ 每文档一个 JSON-lines 记录流（`*.esch`/`*.epcb`/`*.esym`/`*.efoo`），没有旧的 `project2.json`/`.epru`。用 `import --archive … --tree …` 走 `lrlib/flat.py` 解析；**图页文件按 `<页 id>.esch` 命名而不是 uuid**，所以多板工程的同名页会互相覆盖——脚本会给出警告，此时以 PCB 的 `PAD_NET` 补回缺失页的网络。
+12. **PCB 记录名**：`LINE` 才是走线（不是 `TRACK`），字段 4 是层 id（1=TOP、2=BOTTOM、15=Inner1、16=Inner2），字段 9 是线宽；`VIA` 的字段 5/6 是坐标、7 是孔径、8 是外径；`FILL`/`POUR` 是铺铜；坐标与尺寸单位是 **mil**。
+13. **`getNetlist` 已废弃**：页面未渲染完时返回空串甚至抛"网表为空"；`Cli.netlist` 已改为先 `getNetlistFile`、失败回退、各重试 3 次，并在 `error`/`ready` 里说明原因。
+14. **预览图只能取到已渲染的画布**：`getCurrentRenderedAreaImage` 对没打开/没渲染完的文档返回空；`Cli.screenshot` 已内置 `zoomToAllPrimitives` + 等待 + 3 次重试，仍失败时**不要中断审查**，按缺图继续并在报告里说明。
+15. **`import` 只回摘要**：扁平归档的 manifest 里带整板引脚/网络/器件，直接打印会刷屏；`_board_digest` 只回页名与 PCB uuid。
+16. **规则引擎输出只是提示，且已按板聚合**：同类 DRC 违规（同 errorType+errorObjType+rule）合成 1 条并带 `evidence.count`/`samples`；
+    单点网络、悬空电源/复位脚、散热焊盘未接地也各自聚合成 1 条（数量多时降级并标 `needs_review`，因为成片出现更可能是
+    原理图网络标签与 PCB 网表不一致）。**不要把引擎条目原样当结论**：要回网表/手册核实、合并同根因条目、补充数据手册依据。
+    参考：本仓库示例里引擎对同一份网表出 34 条提示（15/10/9），agent 复审后整理成 46 条分级结论。
 
 ## 产物结构
 

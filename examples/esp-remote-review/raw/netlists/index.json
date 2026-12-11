@@ -1,0 +1,16 @@
+{
+  "双H桥驱动一体接收器": {
+    "path": "raw/netlists/双h桥驱动一体接收器.json",
+    "page": "P3",
+    "page_uuid": "05291ce30c1489b5",
+    "count": 49,
+    "source": "archive"
+  },
+  "遥控器": {
+    "path": "raw/netlists/遥控器.json",
+    "page": "P1",
+    "page_uuid": "4e4bf26b484bf713",
+    "count": 71,
+    "source": "archive"
+  }
+}

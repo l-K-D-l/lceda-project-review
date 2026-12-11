@@ -39,6 +39,11 @@ def unpack_archive(archive_path: str | os.PathLike[str], out_dir: str | os.PathL
 
     epru = next(iter(dest.glob("*.epru")), None)
     project_json = dest / "project2.json"
+    flat = False
+    if not project_json.exists() and (dest / "project.json").exists():
+        # Newer clients write a flat archive: project.json + one stream per doc.
+        project_json = dest / "project.json"
+        flat = epru is None
     images_dir = dest / "IMAGE"
     if not images_dir.exists() or not any(images_dir.glob("*.webp")):
         images_dir = dest
@@ -47,6 +52,7 @@ def unpack_archive(archive_path: str | os.PathLike[str], out_dir: str | os.PathL
         "epru": str(epru) if epru else None,
         "project_json": str(project_json) if project_json.exists() else None,
         "images_dir": str(images_dir) if images_dir.exists() else None,
+        "flat": flat,
     }
 
 
@@ -232,9 +238,49 @@ def build_manifest(tree: dict, docs: list[dict], images_dir: Optional[str], out_
     return manifest
 
 
+def build_manifest_flat(flat: dict, images_dir: Optional[str], out_dir: str) -> dict:
+    """``build_manifest`` for flat archives (project.json instead of a tree)."""
+    out_images = ensure_dir(Path(out_dir) / "images")
+    manifest = {
+        "boards": [],
+        "images": [],
+        "documents": flat.get("documents") or [],
+        "warnings": flat.get("warnings") or [],
+    }
+    by_board: dict[str, dict] = {}
+    for sheet in flat.get("sheets") or []:
+        board = by_board.setdefault(sheet["board"], {"name": sheet["board"], "schematics": [], "pcb": None})
+        entry = {"name": sheet.get("name"), "uuid": sheet.get("uuid"), "image": None}
+        src = image_for(sheet.get("uuid") or "", images_dir)
+        if src:
+            suffix = f"sch-{slug(sheet['board'])}-{slug(sheet.get('name') or 'page')}.webp"
+            shutil.copyfile(src, out_images / suffix)
+            entry["image"] = "images/" + suffix
+            manifest["images"].append({"kind": "schematic", "board": sheet["board"], "name": sheet.get("name"),
+                                       "uuid": sheet.get("uuid"), "path": "images/" + suffix})
+        board["schematics"].append(entry)
+    for board_name, pcb in (flat.get("pcbs") or {}).items():
+        board = by_board.setdefault(board_name, {"name": board_name, "schematics": [], "pcb": None})
+        entry = {"name": board_name, "uuid": pcb.get("uuid"), "image": None}
+        src = image_for(pcb.get("uuid") or "", images_dir)
+        if src:
+            suffix = f"pcb-{slug(board_name)}.webp"
+            shutil.copyfile(src, out_images / suffix)
+            entry["image"] = "images/" + suffix
+            manifest["images"].append({"kind": "pcb", "board": board_name, "name": board_name,
+                                       "uuid": pcb.get("uuid"), "path": "images/" + suffix})
+        board["pcb"] = entry
+    manifest["boards"] = list(by_board.values())
+    write_json(Path(out_dir) / "manifest.json", manifest)
+    return manifest
+
+
 def summarize_archive(archive_path: str, out_dir: str) -> dict:
-    """One-call extraction used by `export` and by tests."""
+    """One-call extraction used by `export`, `import` and tests."""
     info = unpack_archive(archive_path, Path(out_dir) / "archive")
+    if info.get("flat"):
+        return _summarize_flat_archive(info, out_dir)
+
     meta = load_project_meta(info.get("project_json"))
     docs = group_documents(parse_records(info["epru"])) if info.get("epru") else []
     write_json(Path(out_dir) / "documents.json", [document_summary(d) for d in docs])
@@ -256,4 +302,50 @@ def summarize_archive(archive_path: str, out_dir: str) -> dict:
         "documents": [document_summary(d) for d in docs],
         "doc_objects": docs,
         "doc_types": {t: sum(1 for d in docs if d.get("docType") == t) for t in sorted({d.get("docType") for d in docs})},
+    }
+
+
+def _summarize_flat_archive(info: dict, out_dir: str) -> dict:
+    """Flat ``.epro3`` archives: no ``.epru``, documents are separate streams."""
+    from .flat import summarize_flat, to_netlist
+
+    flat = summarize_flat(info["dir"])
+    warnings = list(flat.get("warnings") or [])
+    write_json(Path(out_dir) / "documents.json", flat["documents"])
+    for uuid, page in (flat.get("pages") or {}).items():
+        write_json(Path(out_dir) / "schematic_pages" / f"{uuid}.json", page)
+    for board, data in (flat.get("boards") or {}).items():
+        netlist = to_netlist(data, flat.get("devices") or {})
+        path = f"raw/netlists/{slug(board)}.json"
+        write_json(Path(out_dir) / path, netlist)
+        sheets = [s for s in (flat.get("sheets") or []) if s["board"] == board and s.get("file")]
+        index_path = Path(out_dir) / "raw" / "netlists" / "index.json"
+        index = read_json(index_path, default={}) or {}
+        index.setdefault(board, {
+            "path": path,
+            "page": (sheets[0].get("name") if sheets else None),
+            "page_uuid": (sheets[0].get("uuid") if sheets else None),
+            "count": len(netlist.get("components") or {}),
+            "source": "archive",
+        })
+        write_json(index_path, index)
+    write_json(Path(out_dir) / "flat_summary.json", {
+        "sheets": flat.get("sheets"),
+        "warnings": warnings,
+        "boards": {b: {"pins": len(d.get("pins") or {}), "nets": len(d.get("nets") or {}),
+                       "unnamed_groups": len(d.get("unnamed_groups") or []),
+                       "components": len(d.get("components") or []),
+                       "pcb": d.get("pcb")} for b, d in (flat.get("boards") or {}).items()},
+    })
+    doc_types: dict[str, int] = {}
+    for doc in flat["documents"]:
+        doc_types[doc["type"]] = doc_types.get(doc["type"], 0) + 1
+    return {
+        "archive": info,
+        "project": flat.get("project") or {},
+        "documents": flat["documents"],
+        "doc_objects": [],
+        "doc_types": doc_types,
+        "flat": flat,
+        "warnings": warnings,
     }

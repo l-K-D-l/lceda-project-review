@@ -1,0 +1,154 @@
+{
+  "board": "双H桥驱动一体接收器",
+  "page": "P3",
+  "scope": "SCH",
+  "doc": "05291ce30c1489b5",
+  "value": {
+    "ready": true,
+    "result": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "1f7d134f917cb9db",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N61"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "49586f4f6464ea86",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N62"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "101a010eda63400c",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N20"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "50ad06ba1d7ac3ec",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N43"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "c2f4b1aaa8fdee74",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N10"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "659014392db26037",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N25"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "6b185b59a7ebd63b",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N8"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "89f7d7824ca56c1d",
+            "sheet": "9c1048e899acc6e5",
+            "name": "$2N7"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "GLOBALNETSHORTED",
+        "net": "+5V,VBUS",
+        "primitives": [
+          {
+            "primitiveId": "481580b4985e2ae5",
+            "sheet": "434228bb487474c8",
+            "name": "$1N12"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "5bd858b9e356516e",
+            "sheet": "9c1048e899acc6e5",
+            "name": "IO3"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "NETOBJECTONGRID",
+        "primitives": [
+          {
+            "primitiveId": "5fe8d8d8b010e2f6",
+            "sheet": "9c1048e899acc6e5",
+            "name": "CAN_TX"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "ab1db6f9bfdecb10",
+            "sheet": "434228bb487474c8",
+            "name": "L2($1I16)"
+          },
+          {
+            "primitiveId": "fbc7b8b9e069d3db",
+            "sheet": "434228bb487474c8",
+            "name": "U2($1I17)"
+          },
+          {
+            "primitiveId": "ccaaf5e721acfd35",
+            "sheet": "9c1048e899acc6e5",
+            "name": "U5($2I41)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -18,6 +18,8 @@ def _copy_fixture(tmp_path: Path, name: str) -> Path:
 
 
 def test_report_is_self_contained_and_checkable(tmp_path: Path) -> None:
+    # 注意：这里用的是 fixture 里**固化的** candidates.json（早期一轮 31 项的快照），
+    # 只验证报告渲染与勾选逻辑；规则引擎当前对同一份网表会输出 24 项（见 test_analyze）。
     wd = _copy_fixture(tmp_path, "before")
     result = build_report(str(wd), serve=False)
     html = Path(result["report"]).read_text(encoding="utf-8")

@@ -1,0 +1,1457 @@
+[
+  {
+    "id": "cand-001",
+    "severity_hint": "high",
+    "category": "充电保护",
+    "title": "AP5056 的 TEMP 已改接 NTC 分压，但 R19=0R 把 BNTC 短到 GND，温度保护仍被关闭",
+    "detail": "r4 已把 U8(AP5056) 1 脚 TEMP 从 GND 改接到 BNTC，并新增 CN1(SH1.25-3ALT, 1x3P: GND/BNTC/VBAT) 与 R3(10K, VBUS→BNTC) 构成 NTC 分压 —— 方向正确。但 R19=0R 把 BNTC 直接短到 GND，而 AP5056 手册明确「TEMP 直接接 GND 则温度检测取消」，所以保护实际仍处于关闭状态。另外即使 R19 不贴，R3=10K 配 10K NTC(B=3950) 的窗口只有约 -3.4°C~29.6°C（V_TEMP=5×R_NTC/(R3+R_NTC)，窗口 45%~80%Vcc=2.25~4.0V → R_NTC 8.2K~40K），30°C 以上就会停充，对夏季户外使用偏窄。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "U8 / R3 / R19 / CN1",
+      "pins": "U8.1(TEMP)=BNTC；R3: VBUS→BNTC；R19: BNTC→GND"
+    },
+    "refs": [
+      "https://www.umw-ic.com/static/pdf/46fe20e9968079895de4562188bca409.pdf",
+      "https://wiki.adom.inc/adom/ap5056"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册",
+    "suggested_fix": "① R19 改为 DNP（不贴），让 TEMP 真正接到 NTC；② R3 由 10K 改为约 6.2K（=0.6×R25，10K NTC），窗口变为约 6.6~42°C，更贴合锂电池 0~45°C 的充电窗口；③ 若电池包 NTC 不是 10K/B3950，按 V_TEMP=5×R_NTC/(R3+R_NTC) 重新核算 R3；④ 复核 CN1.2(BNTC) 是否确实连到电池包 NTC（部分电池包 NTC 一端接 GND，需与电池包定义一致）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-002",
+    "severity_hint": "low",
+    "category": "电源路径",
+    "title": "遥控器 Q3 理想二极管拓扑核实无误（更正 r2 误判）：R13 取值不影响功能",
+    "detail": "r4 逐脚核实：Q3(AO3401A) 1=G=$1N40、2=S=AUX_VCC、3=D=VBAT；R13 从 VBUS 拉到栅极，栅极无下拉（板上 R5/R6=5.1K 是 USB CC1/CC2 下拉，R14=100kΩ 是 VBUS→GND 泄放，都不是栅极下拉）。→ 仅电池供电时 Q3 导通（压降≈40mV）；USB 插入时 Vgs=VBUS−AUX_VCC>0，Q3 关断、靠体二极管供电（压降≈0.6V）。这是标准理想二极管接法，功能正确。R13 原理图 4.7K / PCB 10K / 料号 100kΩ 三者不一致，但栅极漏电只有 nA 级，**对功能没有任何影响**，不必为此改板。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "Q3 / R13",
+      "pins": "Q3.1=$1N40, Q3.2=AUX_VCC, Q3.3=VBAT；R13: VBUS→$1N40"
+    },
+    "refs": [
+      "Q3",
+      "R13",
+      "R14",
+      "R15",
+      "SW14",
+      "U47",
+      "D1"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 器件手册（本版更正）",
+    "suggested_fix": "无需修改。若要减小 USB 插入时的 0.6V 压降，可把 R13 改到 AUX_VCC 侧并加 NPN 反相（见 cand-040 的方案），但 1S 方案下不必要。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-003",
+    "severity_hint": "high",
+    "category": "采样/保护",
+    "title": "VIN 分压 R2=33kΩ/R3=10kΩ 按 12V 设计：4S 满电 16.8V 时分压点 3.91V，超过 ESP32-S3 的 3.6V 绝对最大值（3S 时 2.93V 正常）",
+    "detail": "r4 复核：R2=33K(VIN→IO8)、R3=10K(IO8→GND) 未改动。3S-4S 电池满电 16.8V 时分压点 = 16.8×10/(33+10) = 3.91V，超过 MCU 的 3.3V ADC/IO 上限（IO8 无 5V 容忍），长期过压会损伤模组引脚并使读数削顶。3S(12.6V) 时为 2.93V 尚可，但 4S 必须改。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "net": "IO8",
+      "parts": [
+        "R2",
+        "R3",
+        "C3",
+        "U5",
+        "D4"
+      ],
+      "divider": {
+        "r_top": "33kΩ",
+        "r_bottom": "10kΩ",
+        "ratio": 0.2326,
+        "out_at_11v1": 2.58,
+        "out_at_12v6": 2.93,
+        "out_at_14v8": 3.44,
+        "out_at_16v8": 3.91,
+        "esp32s3_io_abs_max": 3.6,
+        "adc_full_scale_vin": 14.2,
+        "out_at_9v0": 2.09
+      },
+      "fix_r_top": "47kΩ",
+      "fix_ratio": 0.1754,
+      "fix_out_at_16v8": 2.95,
+      "fix_out_at_11v1": 1.95,
+      "fix_full_scale_vin": 18.8,
+      "fix_adc_lsb_mv_at_vin": 4.6
+    },
+    "refs": [
+      "R2",
+      "R3",
+      "C3",
+      "U5",
+      "D4"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 芯片手册 + 工艺/器件规格",
+    "suggested_fix": "R2 由 33K 改为 68K（4S 16.8V → 2.15V；3S 12.6V → 1.62V），或改 56K（16.8V → 2.54V）。同时在分压点加 100nF 到 GND 做 ADC 滤波。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-004",
+    "severity_hint": "low",
+    "category": "电源路径",
+    "title": "接收器 Q1 已换成 D5(SS24F) 且极性正确，问题解决；残留：+5V≈4.49V 压到 TJA1051 下限",
+    "detail": "r4 核实：D5=SS24F(C18199202)，1(K)=+5V、2(A)=VIN+5V，极性正确（阳极接输入、阴极接输出），Q1/R5/R6 已从 PCB 删除。→ 原「P-MOS 恒关断、靠体二极管、压降大」的问题已解决。残留风险：肖特基压降≈0.55V，+5V ≈ 5.04−0.55 = 4.49V，而 U8(TJA1051) 供电下限是 4.5V，处于临界（CAN 收发器在 4.5V 附近可能工作不稳）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "PCB",
+      "part": "D5 / R13 / U8",
+      "pins": "D5.1(K)=+5V, D5.2(A)=VIN+5V；U8.3=+5V"
+    },
+    "refs": [
+      "Q1",
+      "R6",
+      "R13",
+      "R12",
+      "L1",
+      "U1",
+      "U8",
+      "D1",
+      "R7"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + MP9943 手册（Rev.1.1 p.3/p.11/p.14/p.15）",
+    "suggested_fix": "把 R13 由 41.2K 改为 43.2K（Vout≈5.25V），使 +5V≈4.80V，留出 0.3V 裕量；或把 D5 换成低压降肖特基（如 RB521S-30，压降≈0.3V）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-005",
+    "severity_hint": "medium",
+    "category": "驱动",
+    "title": "DRV8701 的 nFAULT (pin9) / SNSOUT (pin10) 只上拉到 AVDD、未接入 MCU，驱动故障对软件不可见",
+    "detail": "实测：U9.11 (SO，电流放大输出) → IO7、U10.11 → IO6，电流可读；但 U9.9 (nFAULT) 只接 R31 (10kΩ) 到 pin8 (AVDD 4.8V)，U9.10 (SNSOUT) 只接 R30 (10kΩ) 到 AVDD，U10 同样（R32/R34）—— 过流/过温/欠压/电荷泵欠压等故障没有任何 GPIO 能看到，软件无法停机或告警。斩波阈值按 VREF=2.060V（AVDD 4.8V 分压）、VOFFSET≈50mV、Av=20、R_SENSE=10mΩ 计算为 10.1A，与输入电压无关（24V 下不变）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "U9",
+        "U10",
+        "R30",
+        "R31",
+        "R32",
+        "R34"
+      ],
+      "nets": [
+        "$3N9",
+        "$3N108",
+        "$3N142",
+        "$3N127"
+      ],
+      "so_connected": "U9.11→U5.7(IO7)、U10.11→U5.6(IO6)",
+      "free_mcu_pins": [
+        "IO15",
+        "IO16",
+        "IO17",
+        "IO18",
+        "IO13",
+        "IO35",
+        "IO36",
+        "IO37",
+        "IO40"
+      ],
+      "chop_current": "≈10.1A（AVDD 4.8V、VREF 2.060V、Av 20、R_SENSE 10mΩ）"
+    },
+    "refs": [
+      "U9",
+      "U10",
+      "R30",
+      "R31",
+      "R32",
+      "R34"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册",
+    "suggested_fix": "把 nFAULT (U9.9/U10.9) 各接一个 GPIO；**同时把 R31/R34 的上拉从 AVDD(4.8V) 改到 3V3** —— 4.8V 直接进 ESP32-S3 会超过 3.6V 绝对最大值。SNSOUT 可接另一个 GPIO（用于电流环同步采样），上拉同样改到 3V3。",
+    "verification": "重新导出网表确认新网络；人为堵转电机制造过流，确认 MCU 能收到 nFAULT 中断并进入保护状态。"
+  },
+  {
+    "id": "cand-006",
+    "severity_hint": "low",
+    "category": "栅极驱动",
+    "title": "20kHz/3S~4S 下 IDRIVE=33kΩ（12.5/25mA）开关损耗：10A 时每管 0.88~1.35W、8 管合计 7~10.8W，Tj≈104~141°C（Ta=60°C）仍在 150°C 内（原 24V 评估为 1.8W/14.4W）",
+    "detail": "PWM 20kHz、输入改为 3S~4S（9.0~16.8V）。NCEP3040Q：Qg=15nC、Ciss=822pF、Crss=15.3pF、Rds(on)=6.8mΩ。R33/R35=33kΩ → IDRIVE 源 12.5mA / 灌 25mA；取 Qgd≈5nC → 开通 Miller ≈0.4µs、关断 ≈0.2µs。开关损耗 P_sw ≈ ½·V·I·(t_on+t_off)·f = ½×V×I×0.6µs×20kHz = 0.006·V·I (W)：4S 满电 16.8V、I=10.05A 时 1.01W/管；4S 标称 14.8V 时 0.89W/管；3S 标称 11.1V 时 0.67W/管；3S 放空 9.0V 时 0.54W/管。再加导通损耗 I²·Rds(on)·D（10A/50% 占空比 ≈0.34W）→ 每管 0.88~1.35W。DFN3.3×3.3 在 1oz 铜上 RθJA≈50~60°C/W：1.35W → 温升 68~81°C，Ta=25°C 时 Tj≈93~106°C、Ta=60°C 时 Tj≈128~141°C，**仍在 150°C 以内 ✓**（24V 时是 1.8W/温升 90~108°C/Ta=60°C 超 150°C，所以电压降低后这一项由 medium 降为 low）。8 管合计 7~10.8W，整板仍需注意散热。**注意：若按 cand-041 把斩波阈值提高到 14.8A，16.8V 下每管 2.23W → Tj>150°C，必须同时把 R33/R35 改 200kΩ。** 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "U9",
+        "U10",
+        "R33",
+        "R35",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "idrive_res": "33kΩ → 12.5mA 源 / 25mA 灌",
+      "fet": "NCEP3040Q (VDS 30V, Qg=15nC, Ciss=822pF, Crss=15.3pF, Rds(on)=6.8mΩ)",
+      "bus_v": "9.0~16.8V（3S~4S）",
+      "chop_current_a": 10.05,
+      "p_sw_per_fet_w": "0.54（9.0V）~0.67（11.1V）~0.89（14.8V）~1.01（16.8V）",
+      "p_cond_per_fet_w": 0.34,
+      "p_total_per_fet_w": "0.88~1.35",
+      "p_total_8fets_w": "7~10.8",
+      "tj_at_ta25_c": "69~106",
+      "tj_at_ta60_c": "104~141",
+      "ref_24v": "24V 时 1.8W/管、8 管 14.4W、Ta=60°C 下 Tj>150°C"
+    },
+    "refs": [
+      "U9",
+      "U10",
+      "R33",
+      "R35",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "网表核实 + 官方手册",
+    "suggested_fix": "3S~4S 下 33kΩ 已可接受（Tj<150°C）；若实测温升偏高，或按 cand-041 提高了斩波阈值，R33/R35 改 200kΩ（25/50mA），开通/关断时间减半、开关损耗减半。",
+    "verification": "满载连续跑 10 分钟，热像仪测 Q2~Q9 壳温（应 <100°C）；示波器看 SHx 上升/下降沿（应 <300ns）。"
+  },
+  {
+    "id": "cand-007",
+    "severity_hint": "medium",
+    "category": "strapping",
+    "title": "IO3 被 R12 (10kΩ) 上拉到 3V3 → 复位时选择外部 JTAG（IO39~IO42），与 SW12/SW13/SW15 和摇杆 SW36 冲突；IO45/IO46 无问题",
+    "detail": "ESP32-S3 的 strapping：IO0/IO45/IO46 在复位时接内部弱上拉/下拉（默认 IO0=1、IO45=0、IO46=0），**IO3 没有内部上下拉**，电平必须由外部决定。实测：IO45 (SW5)、IO46 (SW2) 无外部电阻 → 靠内部弱下拉默认 0（VDD_SPI=3.3V、ROM 日志开启），按键只能把它们拉低，与默认值一致，**无冲突**；IO0 有 R88 (10kΩ 上拉) + U2 (BOOT 键)，正确。问题在 IO3：R12 (10kΩ) 把 IO3 上拉到 3V3 → 复位时 IO3=1 → 选择外部 JTAG 引脚（IO39/IO40/IO41/IO42），而这四个脚被 SW12 (IO39)、SW36 摇杆方向 (IO40=MTDO，JTAG 输出会主动驱动该脚)、SW13 (IO41)、SW15 (IO42) 占用 → 复位后到固件关闭 JTAG 之前，IO40 被 JTAG 输出驱动，摇杆方向读数错误。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。 【复核补充】网表实测 IO3 = U38.15 + SW7.3/4 + R12.1，R12.2=3V3（R12 料号 0603WAF1002T5E，确为 10kΩ）——SW7 是低有效按键，R12 必须保持上拉，不能简单改成下拉（否则 IO3 恒为 0、SW7 永远读不到按下）。因此修复只能走 eFuse 或改板两条路。另：IO39=SW12、IO41=SW13、IO42=SW15、IO40=SW36.b/d+R16(10kΩ 下拉，高有效)。不接外部 JTAG 调试器时 TDO(IO40) 在 Test-Logic-Reset 下为高阻，不会与 SW36 送来的 3V3 顶牛；但接了调试器并正在移位时，TDO 推挽输出会与 3V3 顶牛。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "mcu": "U38",
+      "pins": [
+        "IO45",
+        "IO46",
+        "IO3"
+      ],
+      "buttons": [
+        "SW5",
+        "SW2",
+        "SW7"
+      ],
+      "module": "ESP32-S3-WROOM-1U-N8R8",
+      "receiver_ok": {
+        "U5": "IO0=BOOT 按键, IO3=10kΩ 上拉, IO45/IO46 悬空"
+      }
+    },
+    "refs": [
+      "R12",
+      "SW7",
+      "SW2",
+      "SW5",
+      "SW12",
+      "SW13",
+      "SW15",
+      "SW36",
+      "R88",
+      "U2",
+      "U38"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 芯片手册",
+    "suggested_fix": "① 首选（不改板）：烧写 eFuse EFUSE_STRAP_JTAG_SEL=1 → IO3 不再参与 JTAG 选择，R12 保持 10kΩ 上拉、SW7 正常工作；代价是不可逆，且不能再用外部 JTAG（内置 USB-Serial-JTAG 仍可用）。② 备选（要改板）：把 SW7 从 IO3 挪到空闲 GPIO（如 IO35/IO36/IO37，ESP32-S3 上为输入专用脚，做按键正合适），同时把 R12 从上拉改成 10kΩ 下拉到 GND → 复位时 IO3=0 → 选内置 USB-Serial-JTAG，IO39~IO42 完整留给按键/摇杆。③ 两种方案都要在固件启动早期调用 gpio_reset_pin(39/40/41/42) 并关闭 JTAG，避免启动窗口内读到错误电平。",
+    "verification": "重新导出网表确认 IO3 网络成员；烧 eFuse 后用 esptool 读回 EFUSE_STRAP_JTAG_SEL=1；复位后立刻读 IO39~IO42 与 IO18/IO40，确认按键与摇杆方向读数正确（不按为 0、按下为 1）。"
+  },
+  {
+    "id": "cand-008",
+    "severity_hint": "medium",
+    "category": "上电复位",
+    "title": "EN 的 RC 延时电容 C4 已在原理图补上，但 PCB 上还没有这颗器件",
+    "detail": "r4 原理图已新增 C4(100nF) 接 EN→GND，配合 R87=10kΩ 上拉构成 RC 延时，上电复位时序问题在原理图侧已解决。但 C4 在 PCB 上不存在（PCB 69 个器件 vs 原理图 72 个位号，缺 C4、D3），DRC 也报 Netlist Error，所以当前打出来的板子仍然没有 EN 延时。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1/PCB",
+      "part": "C4 / R87",
+      "pins": "C4: EN→GND（仅原理图）；R87: EN→3V3"
+    },
+    "refs": [
+      "R87",
+      "U1",
+      "U38",
+      "R19",
+      "U3",
+      "U5"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方设计指南",
+    "suggested_fix": "在 EDA 里执行「原理图→PCB 同步」把 C4 放进 PCB 并就近放在模组 EN 引脚旁，再重跑 DRC。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-009",
+    "severity_hint": "medium",
+    "category": "输入",
+    "title": "摇杆方向开关 SW35 (IO18) 无下拉电阻（SW36 有 R16）—— 两者都是高有效，不能用内部上拉",
+    "detail": "SW35/SW36 (RKJXV1224005) 的方向触点 a/c 接 3V3、b/d 接 IO18/IO40 → 按下时把 3V3 接到 GPIO，是**高有效**，需要下拉。IO40 有 R16 (10kΩ 到 GND) ✓；IO18 没有任何下拉 → 悬空，噪声会让固件误判方向。已确认“所有按键使用内部上拉”只适用于 14 个轻触按键（SW1~SW13、SW15，低有效：GPIO 接 GND）；对 SW35/SW36 必须用**内部下拉**（gpio_pulldown_en）或外部 10kΩ。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "net": "IO18",
+      "parts": [
+        "SW35",
+        "U38"
+      ],
+      "compare": {
+        "IO40": [
+          "SW36",
+          "R16 10kΩ 下拉"
+        ]
+      }
+    },
+    "refs": [
+      "SW35",
+      "SW36",
+      "R16",
+      "U38"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "固件里对 IO18 调用 gpio_set_pull_mode(18, GPIO_PULLDOWN_ONLY)（或补一颗 10kΩ 到 GND）；内部下拉约 45kΩ 偏弱，走线较长时建议外部 10kΩ。IO40 保持 R16。",
+    "verification": "重新导出网表确认 IO18 网络；未按下时用示波器确认 IO18 为稳定低电平，按下为稳定高电平。"
+  },
+  {
+    "id": "cand-010",
+    "severity_hint": "low",
+    "category": "电量计",
+    "title": "MAX17048 的 QSTRT 已按手册接 GND（问题解决）；ALRT# 仍悬空",
+    "detail": "r4 核实：U3(MAX17048) 6 脚 QSTRT=GND ✓（r2 时悬空会导致上电误触发快速启动），1 脚 CTG=GND、2/3 脚 CELL/VDD=VBAT、7/8 脚 SCL/SDA 接 I2C，9 脚 EP=GND。→ 原问题已解决。残留：5 脚 ALRT#（开漏输出）悬空，低电量告警无法送到 MCU；不影响充电与电量显示。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "U3",
+      "pins": "U3.6(QSTRT)=GND；U3.5(ALRT#)=悬空"
+    },
+    "refs": [
+      "U3"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册",
+    "suggested_fix": "可选：ALRT# 接到 MCU 一个 GPIO（内部上拉），用于低电量告警；不接也不影响基本功能。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-011",
+    "severity_hint": "medium",
+    "category": "电源/充电",
+    "title": "AP5056 以 1A（R8=1kΩ）线性充电：1S 起始阶段芯片功耗约 2.0W，会触发 125°C 热调节",
+    "detail": "r4 新增信息：R8（AP5056 的 PROG 脚电阻）原理图已改为 2K，但器件料号仍是 1kΩ（FRC0603J104 之外的 C1kΩ 料）。按手册 I_CHG≈1200V/R_PROG：2K → 约 0.6A；1kΩ → 约 1.2A。1S 电池起始压差 5−3.0=2.0V，1.2A 时起始功耗 2.4W、0.6A 时 1.2W，AP5056 必然进入 125°C 热调节；若按 1kΩ 贴装，热调节会持续更久且充电电流被温度限制，实际充电时间反而更长。CN1/CN2 均为 1A 额定连接器，1.2A 已超过连接器额定。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "parts": [
+        "U8",
+        "R8"
+      ],
+      "charge_current": "≈1A",
+      "vbat_range": "3.0~4.2V（1S 已确认）",
+      "power_start_w": 2.0,
+      "power_end_w": 0.8,
+      "thermal_regulation": "125°C"
+    },
+    "refs": [
+      "U8",
+      "R8"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册 + 热阻估算（1S 已确认）",
+    "suggested_fix": "确认 R8 实贴 2K（0.6A）；若要 1A 以上充电电流，需同时更换 CN1/CN2 为 2A 额定连接器并改善 AP5056 散热（铺铜≥200mm²）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-012",
+    "severity_hint": "high",
+    "category": "保护",
+    "title": "接收器 VIN 无保险丝与反接保护：3S~4S 电池反接时 D4 (SMAJ24A) 直接短路电池",
+    "detail": "CN1 是 XT30（30A 级）直连 VIN，VIN 上只有 D4 (SMAJ24A，单向 TVS，K=VIN、A=GND) 和 C1/C2/C4/C5。电池反接时 D4 正向导通 → 电池被直接短路，无任何限流 → XT30 与走线承受电池短路电流（3S~4S 电池可达数十~上百安），有起火风险。Q2/Q4/Q6/Q8 的体二极管方向相反（不导通），D2/D3 (1N5819HW，A=VIN、K=VM) 反偏也不导通，所以反接电流只走 D4。电池已确认为 3S~4S（9.0~16.8V），本条由 medium 升为 high；低电压下同样功率的输入电流约为 24V 的 1.6 倍，电池短路电流同样可达数十~上百安。注意 3S~4S 下 SMAJ24A 的 VRWM 24V 已高于满电 16.8V（见 cand-035），反接时它仍会正向导通短路。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "CN1",
+        "D2",
+        "D3",
+        "D4",
+        "U1",
+        "U9",
+        "U10"
+      ],
+      "tvs": "SMAJ24A（单向）"
+    },
+    "refs": [
+      "CN1",
+      "D4",
+      "D2",
+      "D3"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 器件手册",
+    "suggested_fix": "① 在 CN1 与 VIN 之间串保险丝：按 3S~4S 选 20A/32V 贴片或插片保险丝（低电压下同功率电流约为 24V 的 1.6 倍，原按 24V 估的 15A 偏小）；② 加反接保护：P-FET（≥30V、Rds(on)≤10mΩ，如 AO4407A）源极接电池、漏极接 VIN、栅极经 10kΩ 下拉到 GND 并加 12V 稳压管保护栅极；或 N-FET + 充电泵；③ D4 换 SMAJ18A（见 cand-035）。",
+    "verification": "重新导出网表确认新增器件；用限流电源（限流 1A）做一次反接测试，确认无大电流、无器件损坏。"
+  },
+  {
+    "id": "cand-013",
+    "severity_hint": "medium",
+    "category": "保护/BOM",
+    "title": "遥控器 VBAT 无保险丝与反接保护（H1 电池座 C49661 有立创编号，编号问题已核实）",
+    "detail": "r4 新增信息：电池接口已由 H1(2.54mm 排针) 改为 CN1(SH1.25-3ALT, 1x3P: GND/BNTC/VBAT) + CN2(SH-MX1.25-2PLT, 1x2P: GND/VBAT) 两个 1.25mm 卧贴连接器。① 两个连接器在 VBAT 上并联、无隔离：两个电池包同时插上会直接并联（不同电压的电池互充，无限流）；② SH1.25/SH-MX1.25 系列额定电流约 1A，而充电电流 0.6~1.2A 已到/超连接器额定；③ VBAT 仍无保险丝与防反接（Q3 只防 USB 倒灌，不防电池反接）。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "parts": [
+        "H1",
+        "U8",
+        "Q3"
+      ],
+      "lsc_missing": true
+    },
+    "refs": [
+      "H1",
+      "U8",
+      "Q3"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实 + BOM 核对（本版更正）",
+    "suggested_fix": "① 两个电池口建议只保留一个，或各串一个 P-MOS/肖特基做隔离；② 若充电电流 >1A，CN1/CN2 换 2A 额定型号（如 XT30/PH2.0-2P 大电流型）；③ VBAT 入口串 2A 保险丝（PPTC 或一次性熔断器）并加防反接 P-MOS。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-014",
+    "severity_hint": "medium",
+    "category": "EMC",
+    "title": "USB D+/D− 与 VBUS 缺 ESD 保护",
+    "detail": "r4 复核：遥控器 USB 口 VBUS 侧新增 D3(SMAJ5.0A)，但**极性接反且阴极悬空**（符号 1=K、2=A；实测 1(K)=悬空、2(A)=VIN），TVS 实际不起作用，且 D3 在 PCB 上还没有（Netlist Error）。接收器 D4=SMAJ24A 极性正确（1(K)=VIN、2(A)=GND）✓。USB D+/D- 两侧仍无 ESD 保护阵列（R115/R23 只是 20Ω 串联电阻）。",
+    "evidence": {
+      "board": "两板",
+      "page": "P1",
+      "parts": [
+        "USB1",
+        "R115",
+        "R23",
+        "R17",
+        "R18",
+        "D1"
+      ],
+      "remote_series": "R115 (D+↔IO20)、R23 (D−↔IO19)，均 20Ω",
+      "receiver_series": "R18 (D+↔IO20)、R17 (D−↔IO19)，均 20Ω",
+      "interface": "USB Type-C",
+      "series_res": "20Ω"
+    },
+    "refs": [
+      "USB1",
+      "R115",
+      "R23",
+      "R17",
+      "R18",
+      "D1"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "① D3 改为 1(K)=VBUS、2(A)=GND（并同步到 PCB）；SMAJ5.0A 的 5V 击穿对 VBUS=5V 偏紧，建议换 SMAJ6.5A 或 SMAJ7.5A；② D+/D- 加 USBLC6-2SC6 或 SRV05-4（靠近 USB 口）；③ VBUS 上 TVS 与 D1(SS24S) 的配合需复核，避免 TVS 钳位电流走 D1。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-015",
+    "severity_hint": "medium",
+    "category": "PCB 工艺",
+    "title": "过孔环宽不足：两块板共 239 个过孔（接收器 109 + 遥控器 130）孔 0.305mm / 焊盘 0.508mm，环宽仅 0.102mm",
+    "detail": "r4 复核（PCB 源文件 VIA 记录，r2 时漏查了遥控器）：接收器 109 个过孔、遥控器 130 个过孔，全部是孔径 0.305mm(12mil) / 焊盘 0.508mm(20mil)，环宽 (0.508−0.305)/2 = 0.102mm(4mil)。嘉立创 4 层板 1oz 工艺的最小环宽要求是 0.125mm(5mil)，0.102mm 低于下限，量产时会出现孔环断裂、孔位偏移后露铜、虚接等可靠性问题（尤其是板上 3W 采样电阻的大电流换层孔）。r2 报告曾写「遥控器过孔无此问题」，经 r4 复核为误判，两块板都有。",
+    "evidence": {
+      "board": "两块板",
+      "page": "PCB",
+      "part": "VIA（接收器 109 / 遥控器 130）",
+      "pins": "孔 0.305mm / 焊盘 0.508mm → 环宽 0.102mm"
+    },
+    "refs": [
+      "https://jlcsmt.com/lcsc/detail?componentCode=C49661"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "PCB 源文件统计 + 嘉立创工艺能力",
+    "suggested_fix": "① 批量替换规则：孔径改 0.2mm / 焊盘 0.46mm（环宽 0.13mm）或 0.15mm / 0.45mm；② 若要保留 0.3mm 孔，焊盘至少改到 0.56mm（环宽 0.125mm）；③ 大电流路径（VIN→H桥→采样电阻）的换层孔建议每处用 2~3 个并联；④ 下单前用嘉立创 DFM/ Gerber 复查确认环宽。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-016",
+    "severity_hint": "medium",
+    "category": "DRC",
+    "title": "DRC 间距违规 15 处（接收器 12 + 遥控器 3），比 r2 新增 13 处",
+    "detail": "r4 DRC：接收器 12 处 Clearance Error（r2 为 2 处）、遥控器 3 处（r2 为 0 处）。典型为「铺铜(Filled)到 SMD 焊盘」间距 < 0.254mm（规则 copperThickness1oz）。接收器新增违规集中在 x≈67.7mm 一列（y=-8.0/-6.1/-2.5）与 x≈48.5、91.4、75.9、72.6、92.2、43.5、52.2、52.9 附近，应是 r4 改动（D5 替换 Q1/R5/R6、重新铺铜）后引入；遥控器 3 处在 x≈40.8 / 36.9 / 46.0 附近。",
+    "evidence": {
+      "board": "两块板",
+      "page": "PCB",
+      "part": "Clearance Error",
+      "pins": "接收器 12 处、遥控器 3 处，规则 ≥0.254mm"
+    },
+    "refs": [
+      "R13"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "PCB DRC",
+    "suggested_fix": "重新铺铜并把间距规则设为 ≥0.254mm；对新增器件（D5、CN1、CN2、R3、R19）周围手动让铜。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-017",
+    "severity_hint": "medium",
+    "category": "BOM",
+    "title": "69 个元件缺立创编号（接收器 55 + 遥控器 14），BOM 无法直接下单",
+    "detail": "r4 复核：新增器件中 CN1(C53260995)、CN2(C53477385)、D5(C18199202) 已有立创编号；但 R3、R19（10K/0R，用的是无编号通用器件 bde98a29e18640b2）与 C4（CapAcitance.1 通用电容）**没有立创编号**，无法自动下单，需在 BOM 里补料号。",
+    "evidence": {
+      "board": "两板",
+      "receiver_missing": 55,
+      "remote_missing": 14
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "BOM 核对",
+    "suggested_fix": "给 R3、R19、C4 补立创编号（R3=10K/0603 1%：C25804；R19=0R/0603：C21189；C4=100nF/0603 50V X7R：C14663），并核对阻值/容值与原理图一致。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-018",
+    "severity_hint": "medium",
+    "category": "BOM 一致性",
+    "title": "值与料号不一致 5 处：R8 是真风险（充电电流翻倍），R13/R2/R115/R23 无功能影响",
+    "detail": "r4 逐个复核（原理图 Value / PCB Value / 器件库料号）：① R8：原理图 2K，料号 1kΩ → 充电电流 0.6A vs 1.2A，**这是唯一有实际影响的**（见 cand-011）；② R13：原理图 4.7K / PCB 10K / 料号 100kΩ → Q3 栅极上拉，栅极漏电 nA 级，**无功能影响**；③ R2：原理图 1K / 料号 100kΩ → 背光 P-MOS 栅极串联电阻，100kΩ 只会让开关变慢（µs 级），**无影响**；④ R115/R23：原理图 0R / 料号 20Ω → USB D+/D- 串联 20Ω 是常规做法，**可接受**；⑤ R17：原理图 10K / 料号 FRC0603J104(100kΩ) → 背光栅极上拉，**无影响**。→ 结论：只有 R8 需要改料号，其余把原理图值改成与料号一致即可（避免后续维护误解）。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "R8 / R13 / R2 / R115 / R23 / R17"
+    },
+    "refs": [
+      "R6",
+      "R2",
+      "R13",
+      "R17"
+    ],
+    "confidence": "high",
+    "needs_review": true,
+    "source": "BOM 核对（需以实物为准）",
+    "suggested_fix": "R8 换成 2K 的 0603 料号（C22962）；其余把原理图 Value 改成与实贴料号一致（100kΩ / 20Ω）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-019",
+    "severity_hint": "medium",
+    "category": "模拟",
+    "title": "摇杆 ADC（CH0/CH1/CH3/CH4）无滤波电容",
+    "detail": "SW35/SW36 两个摇杆的 4 路模拟输出分别接 U38 的 IO1(CH0)/IO2(CH1)/IO4(CH3)/IO5(CH4)，这 4 个网络没有任何对地电容。摇杆电位器输出阻抗约 5~10kΩ，ESP32-S3 的 ADC 采样电容在高速采样时需要电荷补充，且电机/无线噪声会耦合到走线，导致读数抖动（典型 ±20~50 LSB），影响油门/转向精度。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "nets": [
+        "CH0",
+        "CH1",
+        "CH3",
+        "CH4"
+      ],
+      "parts": [
+        "SW35",
+        "SW36",
+        "U38"
+      ],
+      "adc_pins": [
+        "IO1",
+        "IO2",
+        "IO4",
+        "IO5"
+      ]
+    },
+    "refs": [
+      "SW35",
+      "SW36",
+      "U38"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "在每个 ADC 输入与 GND 之间各加一颗 100nF（0603，X7R）电容，靠近 MCU 引脚放置；固件里再做 8~16 次平均。",
+    "verification": "重新导出网表确认电容网络；静置摇杆读取 1000 次，确认读数波动<±5 LSB。"
+  },
+  {
+    "id": "cand-020",
+    "severity_hint": "low",
+    "category": "电源",
+    "title": "L1 (PCR0420-100-M, 10µH, Isat≈1.6A) 在 3S~4S 下峰值电流约 0.54~0.56A，余量 2.9 倍（比 24V 时更低）",
+    "detail": "MP9943 的开关频率固定 410kHz（无 RT 引脚）。ΔI = Vout×(1−D)/(L×f)，L·f = 10µH×410kHz = 4.1：4S 满电 16.8V（D=0.30）→ ΔI=0.86A；4S 标称 14.8V（D=0.34）→ 0.81A；3S 标称 11.1V（D=0.454）→ 0.67A。5V 轨负载约 2W（3V3 降压 + CAN/LED）→ I_avg = 2/(0.9×V_in) = 0.13~0.20A，峰值 I_pk = I_avg+ΔI/2 ≈ **0.54~0.56A**，相对 Isat 1.6A 有 2.9 倍余量（24V 时 0.82A/1.95 倍）。**无需改板**；只有当 5V 负载超过 1A（例如外接大功率模块）才需要换更大的电感。顺带：3S 最低 9.0V 时 D=0.56，仍远低于 MP9943 的最大占空比，3S~4S 全范围可正常稳压。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "L1",
+        "U1",
+        "Q1"
+      ],
+      "inductor": "PCR0420-100-M 10µH",
+      "isat": "≈1.6A",
+      "estimated_ipk": "≈0.54~0.56A（3S~4S，Pout≈2W）",
+      "margin": "2.9×",
+      "duty": {
+        "16.8V": 0.3,
+        "14.8V": 0.34,
+        "11.1V": 0.454,
+        "9.0V": 0.56
+      }
+    },
+    "refs": [
+      "L1",
+      "U1"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实 + 器件规格 + 估算",
+    "suggested_fix": "无需修改。若后续 5V 负载 >1A，换 Isat≥2.5A 的 10µH（如 PCR0620-100 或屏蔽电感）并重算环路。",
+    "verification": "用电流探头测电感峰值电流（满载、最高输入电压 16.8V），确认<0.8×Isat；测输出纹波<50mV。"
+  },
+  {
+    "id": "cand-021",
+    "severity_hint": "medium",
+    "category": "热/载流",
+    "title": "采样电阻节点铜皮等效宽度 2.6~4.3mm：3S~4S 下同样功率的电流比 24V 高 1.6~2.2 倍，10.05A 斩波阈值在正常满载就会出现",
+    "detail": "采样电阻节点铜皮等效宽度 2.6~4.3mm（1oz 外层），按 IPC-2221 估算载流：10°C 温升≈5.1A、20°C≈6.9A、30°C≈8.7A；反过来算，10.05A 斩波阈值需要 20°C 温升 ≥4.8mm、30°C 温升 ≥3.7mm —— 4.3mm 那一段勉强够，2.6mm 那一段不够。**3S~4S 下同样机械功率的电机电流是 24V 的 1.6~2.2 倍**（150W 电机：24V 时 6.3A → 14.8V 时 10.1A），所以 10.05A 不再只是堵转/瞬态峰值，正常满载就会长期达到，窄铜皮会持续超温。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "scope": "PCB",
+      "nets": [
+        "$3N153",
+        "$3N155"
+      ],
+      "parts": [
+        "R36",
+        "R37"
+      ],
+      "width_mm": "2.6~4.3",
+      "chop_current_a": 10.05,
+      "copper_oz": 1,
+      "required_width_mm": {
+        "20C_rise": 4.8,
+        "30C_rise": 3.7
+      },
+      "current_for_150w": {
+        "24V": 6.3,
+        "16.8V": 8.9,
+        "14.8V": 10.1,
+        "11.1V": 13.5,
+        "9.0V": 16.7,
+        "note": "3S~4S 下 150W 需要的电流已超过 10.05A 斩波阈值"
+      }
+    },
+    "refs": [
+      "R36",
+      "R37"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "PCB 铺铜统计 + IPC-2221 估算",
+    "suggested_fix": "把 R36/R37 到 GND 的铜皮加宽到等效 ≥5mm（或改 2oz 铜），并在电阻两端各加 4~6 个散热过孔；若电机额定电流 ≤5A 才考虑 R36/R37 改 20mΩ（阈值 5.05A）——但 3S~4S 下这会把最大电机功率压到 75W，需先按 cand-041 确认电机规格。",
+    "verification": "满载堵转 2 分钟，用热像仪测 R36/R37 表面温度（应<100°C）；读取 SO 电压确认电流读数稳定。"
+  },
+  {
+    "id": "cand-022",
+    "severity_hint": "medium",
+    "category": "电源",
+    "title": "接收器无电源开关（R43+R10 把 EN/SYNC 拉到 VIN，符合手册 150µA 限制）；PG 未接入 MCU",
+    "detail": "r4 复核：PG 的上拉已从 VIN 改到 VIN+5V（cand-040 已解决），但 $1N42（PG）仍只接 R7 与 U1.8，没有连到 MCU 任何 GPIO → 无法判断「5V 是否建立完成」，也无法在 buck 异常时告警。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "R43",
+        "R10",
+        "U1",
+        "R7"
+      ],
+      "nets": [
+        "$1N65",
+        "$1N44",
+        "$1N42"
+      ],
+      "en_pullup_current": "(VIN−6.5V)/200kΩ = 12.5~94µA < 150µA ✓"
+    },
+    "refs": [
+      "R43",
+      "R10",
+      "U1",
+      "R7"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "把 $1N42 接到 MCU 一个空闲 GPIO（加 1kΩ 串联电阻），上电后轮询该脚判断 5V 就绪。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-023",
+    "severity_hint": "low",
+    "category": "CAN",
+    "title": "CAN 终端电阻固定在板内，CANH/CANL 无 ESD 与共模滤波",
+    "detail": "CN2 (WAFER-GH1.25-2PLB) 的 CANH/CANL 直接接 U8 (TJA1051T/3)，板上 120Ω 终端电阻固定焊接（无跳线），且总线无 TVS/共模电感。若同一条总线上还有其它带终端的节点，会造成终端电阻并联（约 60Ω）导致通信不稳；CAN 是长线接口，缺 ESD 容易损坏收发器。需确认总线拓扑。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "CN2",
+        "U8"
+      ],
+      "termination": "固定 120Ω",
+      "esd": "无"
+    },
+    "refs": [
+      "CN2",
+      "U8"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "网表核实",
+    "suggested_fix": "把 120Ω 终端电阻改为跳线或 0Ω 可选焊盘；CANH/CANL 各加一颗双向 TVS（如 SMBJ24CA 或专用 CAN TVS）+ 共模电感（如 ACT45B-510-2P）。",
+    "verification": "确认总线两端各只有一个终端；用示波器看 CANH/CANL 差分波形与共模噪声。"
+  },
+  {
+    "id": "cand-024",
+    "severity_hint": "low",
+    "category": "传感器",
+    "title": "LSM6DS3 的 INT1/INT2 未接，无法使用运动中断",
+    "detail": "U7 (LSM6DS3TR-C) 的 4 脚 INT1 与 9 脚 INT2 均悬空，其余引脚接法正确（CS=3V3 走 I2C、SA0 经 R22=0Ω 到 GND ⇒ 地址 0x6A、SPI 脚接 GND）。只能轮询读取姿态，无法用运动/敲击中断唤醒 MCU，姿态更新延迟与功耗都会变差。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "U7",
+        "R22"
+      ],
+      "int1": "悬空",
+      "int2": "悬空",
+      "i2c_addr": "0x6A"
+    },
+    "refs": [
+      "U7",
+      "R22"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册",
+    "suggested_fix": "把 U7.4 (INT1) 接到空闲 GPIO（如 IO18）并配置为上升沿中断；INT2 可留空。",
+    "verification": "重新导出网表确认 INT1 网络；晃动板子确认 MCU 能收到中断。"
+  },
+  {
+    "id": "cand-025",
+    "severity_hint": "low",
+    "category": "显示",
+    "title": "显示屏 FPC 信号无串联电阻与 ESD 保护",
+    "detail": "FPC1（显示屏排线）的信号线直接接 MCU 的 GPIO（IO14 等），没有串联匹配电阻，也没有 ESD 保护。FPC 排线较长且靠近外壳，静电容易耦合到 MCU 引脚；高速 SPI/8080 信号无匹配电阻会产生过冲与振铃。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "parts": [
+        "FPC1",
+        "U38"
+      ],
+      "series_res": "无",
+      "esd": "无"
+    },
+    "refs": [
+      "FPC1",
+      "U38"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "网表核实",
+    "suggested_fix": "在 FPC 的时钟/数据线上各串 22~33Ω 电阻（靠近 MCU）；FPC 排线根部加 TVS 阵列（如 4 通道 ESD 二极管）。",
+    "verification": "用示波器看时钟/数据波形过冲<0.3V；ESD 测试后显示正常。"
+  },
+  {
+    "id": "cand-026",
+    "severity_hint": "low",
+    "category": "输入",
+    "title": "14 个轻触按键依赖 MCU 内部上拉（已确认按此设计）——抗扰度偏弱，建议加 100nF 去抖电容",
+    "detail": "遥控器 SW1~SW13 与 SW15 共 14 个按键直接接 GPIO 与 GND，没有外部上拉电阻，完全依赖 ESP32-S3 的内部上拉（典型 45kΩ）：SW1=IO15、SW2=IO46、SW3=IO16、SW4=IO48、SW5=IO45、SW6=IO17、SW7=IO3（另有 R12 10kΩ 上拉到 3V3）、SW8=IO9、SW9=IO8、SW10=IO38、SW11=IO47、SW12=IO39、SW13=IO41、SW15=IO42；SW13/SW15 的 1/2 脚在 GPIO、3/4 脚在 GND（SW1~SW12 相反）。摇杆键 SW35=IO18（无电阻）、SW36=IO40+R16 (10kΩ 下拉)。45kΩ 弱上拉在长走线、潮湿或电机噪声环境下抗扰度差（误触发或漏电导致读到低电平）。 【已确认】用户确认遥控器所有按键使用内部上拉，因此本条不再要求加外部上拉电阻。残留风险：内部上拉约 45kΩ，走线较长或靠近电机/天线时易受干扰；建议每键并 100nF 到 GND 做硬件去抖，固件再加 10~20ms 消抖。注意摇杆方向键 SW35/SW36 是高有效，必须用内部下拉或外部下拉（见 cand-009），不能套用内部上拉。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "buttons": 14,
+      "pullup": "内部 ≈45kΩ",
+      "buttons_list": [
+        "SW1=IO15",
+        "SW2=IO46",
+        "SW3=IO16",
+        "SW4=IO48",
+        "SW5=IO45",
+        "SW6=IO17",
+        "SW7=IO3(+R12 10kΩ)",
+        "SW8=IO9",
+        "SW9=IO8",
+        "SW10=IO38",
+        "SW11=IO47",
+        "SW12=IO39",
+        "SW13=IO41",
+        "SW15=IO42"
+      ],
+      "joystick": "SW35=IO18、SW36=IO40+R16 10kΩ 下拉"
+    },
+    "refs": [
+      "SW1",
+      "SW2",
+      "SW3",
+      "SW4",
+      "SW5",
+      "SW6",
+      "SW7",
+      "SW8",
+      "SW9",
+      "SW10",
+      "SW11",
+      "SW12",
+      "SW13",
+      "SW15"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "保持内部上拉不变；建议在每个按键的 GPIO 与 GND 之间各加 100nF（0603 X7R）做硬件去抖，固件加 10~20ms 消抖；SW35/SW36 方向键改用内部下拉（gpio_pulldown_en）或补 10kΩ 下拉。",
+    "verification": "重新导出网表确认去抖电容网络；示波器看按键按下/释放边沿无振铃；固件读数无误触发。"
+  },
+  {
+    "id": "cand-027",
+    "severity_hint": "low",
+    "category": "电源",
+    "title": "USB 插入但 SW14 关闭时整板不供电；+5V 轨实际不是 5V",
+    "detail": "+5V 轨只有 SW14.1 一个来源（U47.4、C42/C43、R122），而 SW14 的另一端是 AUX_VCC（电池经 Q3，或 USB 经 D1+R15）。因此：①USB 插入但电源开关关闭时，电池在充电但整机不供电（无法边充边用）；②+5V 的实际电压是电池电压（3.0~4.2V 减去 Q3 压降）或 USB 的 4.6V，并非 5V，命名容易误导后续维护。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "nets": [
+        "+5V",
+        "AUX_VCC",
+        "VBUS"
+      ],
+      "parts": [
+        "SW14",
+        "R15",
+        "D1",
+        "U47",
+        "Q3"
+      ]
+    },
+    "refs": [
+      "SW14",
+      "R15",
+      "D1",
+      "U47"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "若需要边充边用，把 SW14 改为只切 3V3 的使能（例如在 U47 的 EN 串开关）而不是切输入；若不需要，建议把网络名从 +5V 改为 VBAT_SYS 或 VIN_3V3IN 并在原理图标注实际电压范围。",
+    "verification": "重新导出网表；实测 USB 插入、开关关闭时 3V3 是否为 0（现状）与期望值。"
+  },
+  {
+    "id": "cand-028",
+    "severity_hint": "low",
+    "category": "电源",
+    "title": "输入电解电容 C1/C2 为 470µF/35V：3S~4S 满电 16.8V 下余量 52% ✓，无需更换（换 SMAJ18A 后钳位 29.2V 也低于 35V）",
+    "detail": "C1/C2 为 470µF/35V 电解。3S~4S 满电 16.8V 下电压余量 = (35−16.8)/35 = **52% ✓**（原 6S 25.2V 时只有 28%）。瞬态方面：现用 D4=SMAJ24A 的最大钳位 VC=38.9V 仍高于 35V；但按 cand-035 换 SMAJ18A（VC=29.2V@20.5A）后，钳位电压也低于 35V ✓。**结论：3S~4S 下 C1/C2 无需更换。** 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "C1",
+        "C2",
+        "D4"
+      ],
+      "cap_voltage": 35,
+      "vin_max": 16.8,
+      "margin_pct": 52,
+      "tvs_clamp_now": 38.9,
+      "tvs_clamp_after_fix": 29.2
+    },
+    "refs": [
+      "C1",
+      "C2",
+      "D4"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实 + 器件手册",
+    "suggested_fix": "无需修改（3S~4S 下余量 52%，且换 SMAJ18A 后钳位 29.2V < 35V）。",
+    "verification": "用示波器在电机急停/反接时测 VIN 尖峰，确认 <35V。"
+  },
+  {
+    "id": "cand-029",
+    "severity_hint": "low",
+    "category": "通信",
+    "title": "UART 调试排针无 ESD 与限流保护",
+    "detail": "接收器 U6 (WAFER-GH1.25-4PWB：1=3V3、2=GND、3=TX、4=RX)、遥控器 U4（1=3V3、2=GND、3=RX、4=TX）都是 4 脚 UART 排针，直接接 MCU 的 RXD0/TXD0，没有串联电阻也没有 TVS。调试排针外接杜邦线/USB-TTL 时，静电或误接 5V 会直接损坏 MCU 引脚。",
+    "evidence": {
+      "board": "两板",
+      "page": "P1",
+      "parts": [
+        "U6",
+        "U4",
+        "U5",
+        "U38"
+      ],
+      "receiver_header": "U6 = 1:3V3 2:GND 3:TX 4:RX",
+      "remote_header": "U4 = 1:3V3 2:GND 3:RX 4:TX",
+      "protection": "无"
+    },
+    "refs": [
+      "U6",
+      "U4"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实",
+    "suggested_fix": "RX/TX 各串 100Ω~1kΩ 电阻，并在排针处加双向 TVS（如 SRV05-4 或分立 3.3V TVS）；排针旁标注 3V3 电平。",
+    "verification": "重新导出网表；误接 5V 测试确认 MCU 不损坏。"
+  },
+  {
+    "id": "cand-030",
+    "severity_hint": "low",
+    "category": "电源",
+    "title": "R11 (51kΩ) 是 MP9943 手册推荐的 T 型网络（Rt+R7 决定环路带宽），无需修改",
+    "detail": "MP9943 的 FB 分压由 R13 (41.2kΩ, 到 VIN+5V) 与 R12 (7.68kΩ, 到 GND) 组成，分压中点 $1N47 经 R11 (51kΩ) 到 U1.1 (FB)。手册（Rev.1.1）p.15：\"choose r7 around 41.2kΩ. r8 is then given by: R8 = 0.792V×R7/(VOUT−0.792V)\" → Vout=0.792×(1+41.2/7.68)=5.04V ✓（R13=41.2k 正是手册推荐值，R12=7.68k 是 7.755k 的最近 E96 值）；同页：\"the t-type network—as shown in figure 5—is highly recommended when vout is low. rt+r7 is used to set the loop bandwidth. basically, higher rt+r7, lower bandwidth.\" → 板上的 R11=51kΩ 就是手册推荐的 Rt（Rt+R13=92.2kΩ），**属于正确设计，不需要改 0Ω**。上一版把它当成\"可能引起振荡的串联电阻\"是误判。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "R11",
+        "R12",
+        "R13",
+        "U1"
+      ],
+      "vout": "5.04V（VFB=0.792V）",
+      "datasheet": "MP9943 Rev.1.1 p.15 推荐 T 型网络，Rt+R7 决定带宽"
+    },
+    "refs": [
+      "R11",
+      "R12",
+      "R13",
+      "U1"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + MP9943 手册（Rev.1.1 p.15，本版更正）",
+    "suggested_fix": "无需修改，保持 R11=51kΩ；仅在实测纹波/环路不稳时按手册把 Rt 调小（Rt+R7 越小带宽越高）。",
+    "verification": "用示波器测 VIN+5V 的纹波与 0→1A 阶跃响应，确认无振荡（过冲<10%，稳定时间<1ms）。"
+  },
+  {
+    "id": "cand-031",
+    "severity_hint": "medium",
+    "category": "电源/固件",
+    "title": "1S 电池下 +5V 轨=VBAT（3.0~4.2V），SY8088 在 VBAT<3.5~3.6V 时失去 3.3V 稳压，约 25~30% 电量不可用；低电告警阈值应设为 3.6V",
+    "detail": "r4 复核：电池接口改为 CN1(SH1.25-3ALT) + CN2(SH-MX1.25-2PLT) 后，1S 电池经 Q3 → AUX_VCC → R15(0R) → +5V → SY8088(U47) 降 3V3。SY8088 的最小输入约 3.5~3.6V，1S 电池放到 3.5V 时已用掉约 25~30% 容量（按 3.7V 标称、放电曲线估算），这段容量不可用；且电池供电时 Q3 导通压降≈40mV，影响很小。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "parts": [
+        "U3",
+        "U47",
+        "Q3",
+        "L3"
+      ],
+      "vout_3v3": "0.6×(1+680/150)=3.32V",
+      "brownout_vbat": "≈3.5~3.6V",
+      "usable_capacity": "约 70~75%",
+      "suggested_threshold": "3.60V"
+    },
+    "refs": [
+      "U3",
+      "U47"
+    ],
+    "confidence": "medium",
+    "needs_review": false,
+    "source": "网表核实 + 估算（1S 已确认，本版更正）",
+    "suggested_fix": "低电告警设在 3.60V、关机 3.50V；若要榨出剩余容量，把 SY8088 换成升降压（TPS63031/TPS63051，输入 1.8~5.5V）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-032",
+    "severity_hint": "low",
+    "category": "记录（无需修改）",
+    "title": "接收器 IO3 只接 10kΩ 上拉（strapping 默认值，属正确用法）",
+    "detail": "U5.15 (IO3) 只接 R21 (10kΩ) 到 3V3，IO45/IO46 悬空，IO0 接 BOOT 按键（U4 + R20 10kΩ）。这是 ESP32-S3 推荐的默认配置（IO3 上拉=默认 JTAG 源，IO45/IO46 悬空=默认），无需修改；原自动候选把它判为「strapping 冲突」是误报，此处仅作记录。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "U5",
+        "R20",
+        "R21",
+        "U4"
+      ],
+      "status": "无需修改"
+    },
+    "refs": [
+      "U5",
+      "R20",
+      "R21",
+      "U4"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 芯片手册",
+    "suggested_fix": "无需修改；若后续要使用 JTAG 调试，确认 IO3 的上拉不影响。",
+    "verification": "无（记录项）。"
+  },
+  {
+    "id": "cand-033",
+    "severity_hint": "low",
+    "category": "记录（无需修改）",
+    "title": "USB D+/D− 长度失配 0.118mm（USB 2.0 全速可接受）",
+    "detail": "原 DRC 报的 3 处「差分对长度失配」经核实是单位换算问题：DRC 把 mil 数值按 mm 报出，按 mil 换算后遥控器 D+/D− 实际失配仅 0.118mm（MCU 侧 IO19/IO20 段 0.437mm），接收器同量级。USB 2.0 全速（12Mbps）的时序余量远大于该失配，无需改板；此条为误报澄清。",
+    "evidence": {
+      "board": "两板",
+      "scope": "PCB",
+      "mismatch_mm": 0.118,
+      "standard": "USB 2.0 Full-Speed",
+      "status": "无需修改",
+      "note": "DRC 报出的长度值为 mil 单位，脚本按 mm 解读导致 3.937× 放大"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "PCB DRC 复核（单位修正）",
+    "suggested_fix": "无需修改；若后续改用高速（480Mbps）或加长走线，再按 90Ω 差分阻抗与等长规则重新布线。",
+    "verification": "无（记录项）。"
+  },
+  {
+    "id": "cand-034",
+    "severity_hint": "medium",
+    "category": "电源/耐压",
+    "title": "C4 (22µF/16V) 直接跨接在 VIN 上：4S 满电 16.8V 为 16V 额定的 105%（3S 时 79% ✓）→ 仍超额定，需换 25V/35V 型号",
+    "detail": "C4 = 22µF/16V (FCC1206X226K160HT, 1206 X5R) 直接跨接在 VIN 与 GND 之间。输入改为 3S~4S（9.0~16.8V）：3S 标称 11.1V → 69% ✓、3S 满电 12.6V → 79% ✓、4S 标称 14.8V → 93%（临界）、**4S 满电 16.8V → 105% ✗ 超额定**。105% 不像原来 6S 的 157% 那样必然击穿，但 MLCC 长期超额定会加速老化、漏电流增大，且 16V X5R 在 16V 直流偏置下容量已衰减到标称的 40~50%，Buck 输入滤波效果打折。C1/C2 (470µF/35V) 在 16.8V 下余量 52%，无需改动（见 cand-028）。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "net": "VIN",
+      "parts": [
+        "C4",
+        "C1",
+        "C2",
+        "D4"
+      ],
+      "cap": "C4 = 22µF/16V (FCC1206X226K160HT, 1206 X5R)",
+      "vin_range": "9.0~16.8V",
+      "overvoltage_pct_at_16v8": 105,
+      "tvs_clamp_v": 38.9
+    },
+    "refs": [
+      "C4",
+      "C1",
+      "C2",
+      "D4"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 料号解析",
+    "suggested_fix": "C4 换 25V 或 35V 的 1206 22µF（如 1206 22µF/35V X7R）；同时确认 C5/C21/C22/C23/C24 的料号耐压 ≥25V（cand-037）。",
+    "verification": "重新导出 BOM 核对 C4 料号耐压；满载时用示波器测 VIN 纹波与 MP9943 的 SW 节点尖峰。"
+  },
+  {
+    "id": "cand-035",
+    "severity_hint": "medium",
+    "category": "保护",
+    "title": "3S~4S 下 SMAJ24A 的 VRWM 24V 已合格（余量 7.2V）、30V MOSFET 余量 44% 也够；但钳位 38.9V 仍超 30V MOSFET 与 36V Buck → 换 SMAJ18A 一次解决",
+    "detail": "① SMAJ24A 的 VRWM=24V > 4S 满电 16.8V，余量 **7.2V ✓**（原 6S 25.2V 时是 −1.2V ✗）→ 满电不再有 TVS 持续漏电；② 钳位电压 VC=38.9V 仍高于 Q2~Q9 (NCEP3040Q) 的 30V VDS → 大浪涌时 TVS 保护不到功率管；③ 38.9V 也超过 MP9943 的 36V 输入上限；④ 30V 功率管在 16.8V 下余量 **44%**（原 25.2V 时 19%），常规开关尖峰（+20~30% → 20~22V）不会触发雪崩 ✓，电机减速回馈电压（母线的 1.2~1.5 倍 = 20~25V）也在 30V 以内 ✓ → **无需换 60V 功率管**。**结论：只需把 D4 换成 SMAJ18A（VRWM 18V > 16.8V ✓，VBR 20.0~22.1V，VC 29.2V@20.5A < 30V MOSFET ✓ < 36V Buck ✓），②③ 两项同时解决。** DRV8701 的 VM 上限 45V，29.2V 钳位更安全。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "D4",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "U9",
+        "U10"
+      ],
+      "tvs_now": "SMAJ24A：VRWM 24V、VBR 26.7~29.5V、VC 38.9V@5.8A",
+      "vin_max": 16.8,
+      "vrwm_margin_v": 7.2,
+      "fet_vds_max_v": 30,
+      "fet_margin_pct": 44,
+      "clamp_vs_fet": "38.9V > 30V ✗",
+      "clamp_vs_buck": "38.9V > 36V ✗",
+      "tvs_recommended": "SMAJ18A：VRWM 18V、VBR 20.0~22.1V、VC 29.2V@20.5A（<30V ✓ <36V ✓）",
+      "drv8701_vm_max": 45
+    },
+    "refs": [
+      "D4",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9",
+      "U1",
+      "U9",
+      "U10"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 器件手册",
+    "suggested_fix": "D4 换 SMAJ18A（VRWM 18V > 16.8V ✓，VBR 20.0~22.1V，VC 29.2V@20.5A → 低于 30V MOSFET 与 36V Buck ✓）。功率管 Q2~Q9 保持 NCEP3040Q (30V) 即可（16.8V 下余量 44%，回馈 20~25V 也在规格内），无需换 60V，省掉 8 颗功率管的 BOM 变更。",
+    "verification": "示波器测 VM 与 SHx 在堵转/急停时的尖峰，确认尖峰 < 30V×0.8 = 24V。"
+  },
+  {
+    "id": "cand-036",
+    "severity_hint": "low",
+    "category": "热/功率",
+    "title": "采样电阻 R36/R37 已确认改用 3W 规格（10mΩ/2512）：10.1A 斩波阈值下功耗 1.01W，占 3W 额定的 34%，裕量充足；仍需核对 TCR/公差与铜皮散热",
+    "detail": "R36/R37 = 10mΩ/2512，原 BOM 料号 RE2512F3R010（1W/2W 级）。斩波阈值 10.1A 时 P=10.1²×0.01=1.02W；用户已确认改用 **3W** 规格 → 功耗占额定的 34%，温升与热裕量不再是问题。**3S~4S 下同功率电机的电流是 24V 的 1.6~2.2 倍**（典型工作点 6~8A → 0.36~0.64W，斩波阈值 10.05A 时 1.01W），3W 选型比 24V 时更有必要。剩余需确认：① 新料号的 TCR（建议 ≤100ppm/°C，否则 SO 的电流读数随温升漂移）；② 阻值公差 ≤1%；③ 两只电阻的焊盘铜皮 ≥150mm² 并远离其他发热器件；④ 采样走线保持 Kelvin 连接（从焊盘内侧单独引出到 R26/R28 → U9/U10 的 SN/SNSOUT），不要与功率走线共用铜皮。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "R36",
+        "R37",
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ],
+      "vref_v": 2.06,
+      "avdd_v": 4.8,
+      "voffset_mv": 50,
+      "chop_current_a": 10.05,
+      "power_w": 1.01,
+      "rated_w": 3
+    },
+    "refs": [
+      "R36",
+      "R37",
+      "R26",
+      "R27",
+      "R28",
+      "R29"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 官方手册公式（3W 已确认）",
+    "suggested_fix": "保持 10mΩ/3W（2512）规格；下单前核对新料号的 TCR ≤100ppm/°C、公差 ≤1%、额定功率 3W（注意 RE2512F3R010 的 1W/2W 档与 3W 档是不同型号，别直接沿用旧料号）；铜皮 ≥150mm²/只，采样保持 Kelvin 连接。",
+    "verification": "堵转 2 分钟用热像仪测 R36/R37 表面温度（应 <100°C）；读 SO 电压核对电流读数与斩波阈值（10.05A@VREF 2.06V）。"
+  },
+  {
+    "id": "cand-037",
+    "severity_hint": "medium",
+    "category": "BOM/耐压",
+    "title": "高压侧电容 C5/C21/C22/C23/C24 无料号，3S~4S（16.8V）下耐压无法核实（要求 ≥25V，建议 35V；C27/C36 为电荷泵电容，耐压要求低）",
+    "detail": "需要高压耐压的是接 VIN/VM 的 5 颗：C5 (1µF, VIN)、C21/C22 (10µF, $3N1/$3N150 = U9/U10 的 VM)、C23/C24 (1µF, 同上) —— 3S~4S 满电 16.8V 下必须 **≥25V**（建议 35V；原 6S 25.2V 时要求 ≥35V/建议 50V）。C27/C36 是 VCP 电荷泵电容（承受约 5V），16V 即可，但同样缺料号。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "C5",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C27",
+        "C36"
+      ],
+      "nets": [
+        "VIN",
+        "$3N1",
+        "$3N150",
+        "$3N146",
+        "$3N5"
+      ],
+      "vin_range": "9.0~16.8V",
+      "note": "10µF/0603 MLCC 常见耐压 6.3~16V；本板该位置电压 9.0~16.8V"
+    },
+    "refs": [
+      "C5",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C27",
+      "C36"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + 料号缺失",
+    "suggested_fix": "给这 7 颗补料号：C21/C22 用 1206 10µF/35V X7R（或 25V X5R），C5/C23/C24 用 0603 1µF/35V，C27/C36 用 0603 100nF/25V。",
+    "verification": "重新导出 BOM，确认每个高压侧电容都有料号且耐压 ≥ 实际工作电压的 1.5 倍（16.8V → ≥25V）。"
+  },
+  {
+    "id": "cand-038",
+    "severity_hint": "medium",
+    "category": "输入/显示",
+    "title": "遥控器背光：Q1(高边 P-MOS，S=3V3) → R4=2.2Ω → FPC1.1(LEDA)，目标 60mA 时 R4 需按 Vf 重算；3.3V 供电只有约 0.3V 余量，电流随 Vf/温度波动 ±35%",
+    "detail": "r4 复核：背光路径 3V3 → Q1(高边 P-MOS, 1=G=$2N188 2=S=3V3 3=D=$2N214) → R4=2.2Ω → FPC1.1(LEDA) → 屏内 LED → GND。栅极由 R17=10K 上拉到 3V3 ✓（r2 说「无上拉」是误判），R2(1K) 从 IO21 串到栅极。按 60mA 目标：Vf≈2.9V 时 R4=2.2Ω → 约 180mA（3 倍）；要 60mA 需 R4≈6.8Ω（Vf=3.0V 则 5.1Ω）。但 3.3V 供电只有 0.3V 余量，电流随 Vf/温度波动约 ±35%；若屏内部自带恒流驱动（LEDA 只是逻辑输入），R4 不用改。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P2",
+      "part": "Q1 / R4 / R2 / R17",
+      "pins": "Q1.1=$2N188, Q1.2=3V3, Q1.3=$2N214；R4: $2N214→LEDA"
+    },
+    "refs": [
+      "Q1",
+      "R2",
+      "R17",
+      "R4",
+      "FPC1"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "网表核实 + 用户确认 60mA",
+    "suggested_fix": "先确认屏的 LEDA 是逻辑输入还是电流输入：若是电流输入，R4 由 2.2Ω 改 6.8Ω（1/8W 以上）；若要稳 60mA，改用恒流源（如 AP5726 或三极管+采样电阻）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-039",
+    "severity_hint": "low",
+    "category": "保护",
+    "title": "D2/D3 (1N5819HW) 把 DRV8701 的 VM 与 VIN 隔开（VM≈VIN−0.3V），抬高高侧 VDS 过流保护阈值；C36/C27 用 100nF 而手册建议 1µF",
+    "detail": "实测：U9.1 (VM) = $3N1 = D2.1(C) + C21/C23/C36，D2.2(A) = VIN → VM 经 1N5819HW (1A 肖特基) 供电。后果：① 高侧 VDS OCP 比较的是 VM 与 SHx，VM 比实际漏极电位低约 0.3V，过流阈值被抬高约 0.3V（若阈值 0.5V 则实际要 0.8V 才触发），保护变迟钝；② 1A 二极管对平均电流（VM 静态 5.5~12mA + 栅极电荷 4×15nC×20kHz≈1.2mA）够用，但把 IDRIVE 提到 200mA 档时瞬态仍由 C21/C23 承担。另 C36/C27 = 100nF 接在 VCP 与 VM 之间，手册建议 1µF/16V：20kHz + 33kΩ 档下纹波约 0.15V 可接受，提高 IDRIVE 后建议按手册换 1µF。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "nets": [
+        "$3N1",
+        "$3N150",
+        "VIN"
+      ],
+      "parts": [
+        "D2",
+        "D3",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C27",
+        "C36",
+        "U9",
+        "U10"
+      ]
+    },
+    "refs": [
+      "D2",
+      "D3",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C27",
+      "C36",
+      "U9",
+      "U10"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "netlist+datasheet",
+    "suggested_fix": "若无隔离需求，把 D2/D3 换成 0Ω 电阻让 VM 直接接 VIN（同时恢复 VDS OCP 精度）；若保留二极管，换 3A 肖特基（如 SS34）并在手册里核对 VDS OCP 阈值。若按 cand-006 把 IDRIVE 提到 200kΩ 档，C36/C27 换 1µF/16V。",
+    "verification": "示波器测 U9.1 (VM) 与 VIN 的压差（修复后应 <50mV）；满载时看 VCP 纹波（应 <0.5V）。"
+  },
+  {
+    "id": "cand-040",
+    "severity_hint": "low",
+    "category": "电源路径",
+    "title": "MP9943 的 PG 已改上拉到 VIN+5V（5.04V），超绝对最大值的问题解决",
+    "detail": "r4 核实：R7=100K 从 VIN+5V 接到 $1N42（U1 MP9943 的 8 脚 PG），PG 脚电压被限制在 ≈5.04V，低于手册「all other pins −0.3V~6V」的上限 → 原「R7 上拉到 VIN、4S 时 PG 脚 16.8V 超规格」的问题已解决。残留：PG 仍未接到 MCU（见 cand-022），无法做「5V 建立完成」判断；且 R7=100K 上拉较弱，若后续接 MCU 需注意上升沿时间（约 100K×C parasitic，µs 级，可接受）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "PCB",
+      "part": "R7 / U1",
+      "pins": "R7: VIN+5V→$1N42；U1.8(PG)=$1N42"
+    },
+    "refs": [
+      "U1",
+      "R7",
+      "Q1",
+      "R6"
+    ],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "网表核实 + MP9943 手册（Rev.1.1 p.3/p.14）",
+    "suggested_fix": "无需再改。若要用 PG 做上电就绪判断，把 $1N42 接到 MCU 一个 GPIO（建议加 1kΩ 串联）。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-041",
+    "severity_hint": "medium",
+    "category": "功率/驱动",
+    "title": "3S~4S 下 10.05A 斩波阈值对应的最大电机功率降到 90~169W（24V 时 241W），电机端最高电压也只有 14.8V（原来 24V）",
+    "detail": "斩波阈值由 VREF 与采样电阻决定：VREF = AVDD×R26/(R26+R27) = 4.8×10/(10+13.3) = 2.060V；DRV8701 手册（SLVSCX5B）式 9：I_CHOP = (VREF − VOFF)/(AV×R_SENSE) = (2.060−0.05)/(20×0.010) = **10.05A**（AVDD 4.5~5.1V 容差下 9.4~10.7A；手册允许 VREF 0.3V~AVDD）。最大电机功率 ≈ V_bus×I_CHOP：3S 放空 9.0V → 90W、3S 标称 11.1V → 112W、3S 满电 12.6V → 127W、4S 标称 14.8V → 149W、4S 满电 16.8V → 169W；24V 时是 241W。**同样机械功率下，3S~4S 的电机电流是 24V 的 1.6~2.2 倍** → 如果电机是按 24V/10A（240W）选型的，改成 3S~4S 后会长期顶在 10.05A 斩波阈值上、达不到额定功率/转速（最高占空比 100% 时电机端电压只有 14.8V−2×I×Rds(on)≈14.6V）。另：DRV8701 采样放大器在 VSP<50mV（10mΩ 时 I<5A）时增益精度下降到 AV=16~24，SO 的小电流读数误差变大（斩波阈值本身不受影响）。 【已确认工作条件】接收器 VIN = 3S~4S 电池（9.0~16.8V，标称 14.8V）；遥控器电池 = 1S 锂电（AP5056 单节充电，VBAT 3.0~4.2V，H1 电池座）；电机 PWM = 20kHz；遥控器 14 个轻触按键用内部上拉（低有效）；电机采样电阻 R36/R37 改用 3W 规格；遥控器背光 LED 电流 60mA；MP9943 的 PG 经 R7(100kΩ) 上拉到 VIN（用户确认按此设计）。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1",
+      "parts": [
+        "U9",
+        "U10",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R36",
+        "R37"
+      ],
+      "vref_v": 2.06,
+      "avdd_v": 4.8,
+      "voffset_mv": 50,
+      "av": 20,
+      "rsense_mohm": 10,
+      "chop_current_a": 10.05,
+      "chop_current_range_a": "9.4~10.7",
+      "pmax_w": {
+        "3S_empty_9.0V": 90,
+        "3S_11.1V": 112,
+        "3S_12.6V": 127,
+        "4S_14.8V": 149,
+        "4S_16.8V": 169,
+        "24V_ref": 241
+      },
+      "datasheet": "https://www.ti.com/lit/ds/symlink/drv8701.pdf"
+    },
+    "refs": [
+      "U9",
+      "U10",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R36",
+      "R37"
+    ],
+    "confidence": "medium",
+    "needs_review": true,
+    "source": "网表核实 + TI DRV8701 手册（SLVSCX5B 式 9）+ 用户确认的 3S~4S 条件",
+    "suggested_fix": "① 先确认电机在 14.8V 下的额定电流 ≤10.05A、额定功率 ≤149W（4S 标称）；② 若需要更大功率：R36/R37 改 6.8mΩ/3W → I_CHOP=(2.06−0.05)/(20×0.0068)=14.8A、P=1.49W（3W 的 50% ✓），4S 标称下最大功率 219W；**但必须同时**把 R33/R35 改 200kΩ（否则 16.8V/14.8A 每管 2.23W → Tj>150°C，见 cand-006）、把采样电阻铜皮加宽到等效 ≥5mm（cand-021）；或 R27 13.3K→10K 把 VREF 提到 2.40V（手册允许 VREF 0.3V~AVDD ✓）→ I_CHOP=11.75A、P=1.38W，4S 标称 174W；③ 若电机本来就是 24V 规格，优先考虑改回 4S~6S 或换低电压大电流电机。",
+    "verification": "在 4S 标称 14.8V 下做额定负载测试，读 SO 电压确认电流 ≤10.05A、电机达到额定转速；堵转 2 分钟测 R36/R37 与 Q2~Q9 温升（应 <100°C / <125°C）。"
+  },
+  {
+    "id": "cand-042",
+    "severity_hint": "high",
+    "category": "PCB 连接",
+    "title": "r4 PCB 出现 34 处「未连接」错误（接收器 8 + 遥控器 26），r2 时为 0 —— 打板前必须先解决",
+    "detail": "r4 DRC 报 Connection Error 共 34 处，而 r2 的 DRC 里**一条都没有**，说明是 r4 改动引入的。遥控器 26 处：VBUS 7 处、VBAT 4 处（另有 1 处过孔未连）、$1N36(AP5056 PROG) 2 处、BNTC 1 处、I2C_SDA/I2C_SCL 各 1 处（走线未连到焊盘）、另有 9 处匿名网络。接收器 8 处：VIN+5V 2 处、+5V 1 处、$1N14 1 处、3 处匿名网络、1 处铺铜区域未连到网络。这些网络里 VBUS/VBAT/+5V 是主电源轨 —— 若确实断开，板子无法正常工作。最可能的原因是：原理图改动后做了部分同步（新增 CN1/CN2/R3/R19/D5、删除 Q1/R5/R6），但相关网络的走线/铺铜没有重新连接，或网络被重新命名后旧走线失去了网络归属。",
+    "evidence": {
+      "board": "两块板",
+      "page": "PCB",
+      "part": "Connection Error",
+      "pins": "遥控器 26 处（VBUS 7/VBAT 4/$1N36 2/BNTC 1/I2C 2/匿名 9）；接收器 8 处（VIN+5V 2/+5V 1/$1N14 1/匿名 3/铺铜 1）"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "r4-review",
+    "suggested_fix": "① 在 EDA 里先执行一次完整的「原理图→PCB 同步」，再重铺铜；② 重点检查 VBUS/VBAT/+5V 三条电源轨是否连通（可用网络高亮逐条确认）；③ 确认 I2C_SDA/I2C_SCL 走线两端是否都接到焊盘；④ 重新跑 DRC，直到 Connection Error 归零再下单。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-043",
+    "severity_hint": "high",
+    "category": "原理图/PCB 同步",
+    "title": "原理图与 PCB 不同步：C4、D3 只在原理图上，PCB 缺件；R13 两边取值也不同",
+    "detail": "r4 核对：遥控器原理图有 72 个位号，PCB 只有 69 个器件 —— **C4(EN 延时电容) 与 D3(SMAJ5.0A TVS) 在 PCB 上不存在**；同时 R13 在原理图是 4.7K、在 PCB 仍是 10K。DRC 也对两块板各报 1 条 Netlist Error。→ 当前 PCB 状态与原理图不一致，即使其它问题都改好，打出来的板子也缺少 C4（EN 无延时）和 D3（无 TVS）。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1/PCB",
+      "part": "C4 / D3 / R13",
+      "pins": "原理图 72 位号 vs PCB 69 器件；Netlist Error ×2"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "r4-review",
+    "suggested_fix": "在 EDA 里执行「原理图→PCB 同步」（更新 PCB），把 C4、D3 放进 PCB 并就近布局（C4 靠近模组 EN，D3 靠近 USB 口），R13 值同步为 4.7K，然后重跑 DRC。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-044",
+    "severity_hint": "medium",
+    "category": "保护电路",
+    "title": "遥控器新增的 D3(SMAJ5.0A) 极性接反且阴极悬空，TVS 完全无效",
+    "detail": "r4 逐脚核实：D3 符号 1 脚=K（阴极）、2 脚=A（阳极），实际连接是 1(K)=悬空、2(A)=VIN。TVS 应当是阴极接被保护网络（VBUS）、阳极接 GND；现在阴极悬空、阳极接 VIN，正反向都构不成钳位通路，浪涌/静电会直接打到后级（AP5056、D1、Q3）。另外 SMAJ5.0A 的击穿电压约 6.4~7V，对 VBUS=5V 偏紧（易误动作），建议用 SMAJ6.5A/7.5A。该器件目前也还没同步到 PCB（见 cand-043）。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "D3",
+      "pins": "D3.1(K)=悬空；D3.2(A)=VIN（应为 K=VBUS、A=GND）"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "r4-review",
+    "suggested_fix": "D3 改为 1(K)=VBUS、2(A)=GND，型号换 SMAJ6.5A 或 SMAJ7.5A（C86720/C86721），并同步到 PCB、靠近 USB 口放置。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-045",
+    "severity_hint": "medium",
+    "category": "电源接口",
+    "title": "两个电池连接器 CN1/CN2 在 VBAT 上直接并联，无隔离；且 1A 额定低于 1.2A 充电电流",
+    "detail": "r4 新增：CN1(SH1.25-3ALT, 1x3P: GND/BNTC/VBAT, 额定约 1A) 与 CN2(SH-MX1.25-2PLT, 1x2P: GND/VBAT, 额定约 1A) 两个电池口直接并联在 VBAT 上。① 两个电池包同时插入时会直接并联，不同电压/剩余电量的电池之间会无限制互充（无任何限流），有起火风险；② 两个连接器都没有防反接与保险丝（Q3 只防 USB 倒灌）；③ 1.25mm 连接器额定 1A，若 R8 按 1kΩ 贴装（1.2A 充电）则已超过连接器额定。",
+    "evidence": {
+      "board": "遥控器",
+      "page": "P1",
+      "part": "CN1 / CN2 / R8",
+      "pins": "CN1.3=VBAT；CN2.2=VBAT；两路并联"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "r4-review",
+    "suggested_fix": "① 只保留一个电池口，或给每个口串一个肖特基/P-MOS 做隔离（推荐后者，压降小）；② 充电电流控制在 ≤1A（确认 R8=2K），或把连接器换成 2A 额定型号；③ VBAT 入口加 2A 保险丝 + 防反接 P-MOS。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  },
+  {
+    "id": "cand-048",
+    "severity_hint": "low",
+    "category": "复核局限",
+    "title": "本次导出缺少接收器的 P1/P2 原理图页，接收器原理图侧改动无法逐脚核实",
+    "detail": "r4 导出包里接收器的 P1、P2 两页原理图文件为 0 字节（project.json 里 bb22033b0ef89dad / b2d8c0c11c249d52），只有 P3（电机驱动页）可用；同时网表导出工具在两块板上都返回 ready=false（原理图页未就绪），所以接收器的电源/接口改动只能靠 PCB 网表与 r2 的网表交叉核对，无法确认原理图上是否还有其它改动。遥控器的两页（1.esch=P1 电源、2.esch=P2 MCU/按键/LCD）是完整的，已逐脚核实。",
+    "evidence": {
+      "board": "双H桥驱动一体接收器",
+      "page": "P1/P2 缺失",
+      "part": "归档导出",
+      "pins": "bb22033b0ef89dad / b2d8c0c11c249d52 为 0 字节"
+    },
+    "refs": [],
+    "confidence": "high",
+    "needs_review": false,
+    "source": "r4-review",
+    "suggested_fix": "在 EDA 里确认接收器 P1/P2 页已保存并重新导出（或直接用客户端导出网表），我再补一轮接收器原理图复核。",
+    "verification": "r4 复审（原理图 .esch 逐脚提取 + PCB 网表 + DRC）"
+  }
+]

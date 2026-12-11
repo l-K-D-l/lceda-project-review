@@ -111,6 +111,16 @@ cd ~/.dsh/skills/lceda-project-review
 > 上图为修改效果的实拍验证。正式使用时，修改经用户确认后直接写入在线工程；`SKILL.md` 第 8 步与
 > `projects`/`prepare` 的在线检查会阻止任何离线副本流程。
 
+### 最新一轮示例（3S~4S + 1S 条件下的复审）
+
+[`examples/esp-remote-review/`](examples/esp-remote-review/) 是 2026-12-11 那一轮的全部产物：
+**46 项候选（5 高 / 22 中 / 19 低）**，用户勾选 16 项后生成的修改计划、可勾选 `report.html`、
+网表/DRC/图元原始数据都在里面，可直接双击 `report.html` 查看。该轮同时暴露并修复了一批新客户端问题
+（扁平 `.epro3` 归档解析、废弃的网表接口、预览图取不到已渲染画布），对应实现见 `scripts/lrlib/flat.py`
+与 `cli.py` 的 `netlist`/`screenshot`，坑位记在 `SKILL.md` 的「常见坑」11~15 条。
+
+> 示例**不含**原始工程归档 `raw/project.epro3`（设计源文件），复现步骤见该目录的 README。
+
 ## 目录结构
 
 ```
@@ -120,13 +130,15 @@ cd ~/.dsh/skills/lceda-project-review
 ├── scripts/
 │   ├── lceda_review.py         # 单一入口 CLI
 │   └── lrlib/
-│       ├── cli.py              # 客户端检测、会话、invoke、导出/DRC/网表
+│       ├── cli.py              # 客户端检测、会话、invoke、导出/DRC/网表/预览图
 │       ├── epro.py             # .epro2 解包、.epru 解析、manifest
+│       ├── flat.py             # 新客户端"扁平归档"(.epro3)解析：project.json + *.esch/*.epcb
 │       ├── analyze.py          # 网表模型 + 规则引擎 + 分级
 │       ├── dashboard.py        # 自包含可勾选 report.html + 本地服务
 │       ├── compare.py          # BEFORE/AFTER 拼图 + diff
 │       └── util.py
 ├── fixtures/review-esp/        # 真实工程的派生数据（不含登录态）
+├── examples/esp-remote-review/ # 完整一轮审查的全部产物（46 项候选 + 16 项修改计划）
 ├── docs/
 │   ├── demo.md                 # 演示发现与证据
 │   ├── architecture.md         # 流水线与数据模型

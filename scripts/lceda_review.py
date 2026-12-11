@@ -25,7 +25,7 @@ if str(HERE) not in sys.path:
 
 from lrlib.analyze import analyze  # noqa: E402
 from lrlib.cli import Cli, find_cli  # noqa: E402
-from lrlib.epro import build_manifest, summarize_archive  # noqa: E402
+from lrlib.epro import build_manifest, build_manifest_flat, summarize_archive  # noqa: E402
 from lrlib.util import ReviewError, ensure_dir, human_size, read_json, slug, write_json  # noqa: E402
 
 
@@ -86,6 +86,38 @@ def cmd_projects(args: argparse.Namespace) -> None:
     print()
 
 
+def _capture_images(cli: Cli, project: str, wd: Path, boards: list[dict], force: bool = False) -> list[str]:
+    """Screenshot every schematic page and PCB into ``raw/images/<uuid>.webp``.
+
+    The editor only answers ``getCurrentDocumentImage`` for a document that is
+    open and zoomed to fit, so this is best effort: a failure is reported and
+    never aborts the review.
+    """
+    out_dir = ensure_dir(wd / "raw" / "images")
+    captured: list[str] = []
+    targets: list[tuple[str, str]] = []
+    for board in boards:
+        for page in board.get("pages") or []:
+            if page.get("uuid"):
+                targets.append((page["uuid"], f"{board.get('name')}/{page.get('name')}"))
+        pcb = board.get("pcb") or {}
+        if pcb.get("uuid"):
+            targets.append((pcb["uuid"], f"{board.get('name')}/PCB"))
+    for doc_uuid, label in targets:
+        dest = out_dir / f"{doc_uuid}.webp"
+        if dest.exists() and dest.stat().st_size > 0 and not force:
+            continue
+        try:
+            cli.screenshot(project, doc_uuid, str(dest))
+            if dest.exists() and dest.stat().st_size > 0:
+                captured.append(label)
+            else:
+                info(f"  ! 截图为空：{label}")
+        except Exception as exc:  # noqa: BLE001 - screenshots must never break a review
+            info(f"  ! 截图失败 {label}：{exc}")
+    return captured
+
+
 def cmd_export(args: argparse.Namespace) -> None:
     wd = ensure_dir(args.workdir)
     cli = Cli(args.cli, workdir=str(wd / "cli-tmp"))
@@ -107,9 +139,22 @@ def cmd_export(args: argparse.Namespace) -> None:
     if not tree:
         raise ReviewError("导出成功但工程树为空。")
     write_json(raw / "tree.json", tree)
+    if not getattr(args, "skip_images", False):
+        info("截取文档预览图 …")
+        shot = _capture_images(cli, uuid, wd, _collect_boards(tree), force=True)
+        info(f"  已截图 {len(shot)} 个文档")
     summary = summarize_archive(str(target), str(wd))
     write_json(raw / "project.json", summary.get("project") or {})
-    manifest = build_manifest(tree, summary.get("doc_objects") or [], summary["archive"].get("images_dir"), str(wd))
+    images_dir = summary["archive"].get("images_dir")
+    shots = wd / "raw" / "images"
+    if shots.exists() and any(shots.glob("*.webp")):
+        images_dir = str(shots)
+    if summary.get("flat"):
+        manifest = build_manifest_flat(summary["flat"], images_dir, str(wd))
+    else:
+        manifest = build_manifest(tree, summary.get("doc_objects") or [], images_dir, str(wd))
+    for warning in summary.get("warnings") or []:
+        info(f"  ! {warning}")
     summary.pop("doc_objects", None)
     out({
         "workdir": str(wd),
@@ -119,6 +164,7 @@ def cmd_export(args: argparse.Namespace) -> None:
         "doc_types": summary.get("doc_types"),
         "boards": manifest.get("boards"),
         "images": manifest.get("images"),
+        "warnings": summary.get("warnings") or [],
     })
 
 
@@ -142,16 +188,50 @@ def cmd_import(args: argparse.Namespace) -> None:
     info(f"解包 {target.name} …")
     summary = summarize_archive(str(target), str(wd))
     write_json(raw / "project.json", summary.get("project") or {})
-    manifest = build_manifest(tree, summary.get("doc_objects") or [], summary["archive"].get("images_dir"), str(wd))
+    if summary.get("flat"):
+        manifest = build_manifest_flat(summary["flat"], summary["archive"].get("images_dir"), str(wd))
+    else:
+        manifest = build_manifest(tree, summary.get("doc_objects") or [], summary["archive"].get("images_dir"), str(wd))
+    for warning in summary.get("warnings") or []:
+        info(f"  ! {warning}")
     out({
         "workdir": str(wd),
         "archive": str(target),
         "archive_size": human_size(target.stat().st_size),
         "project": {"uuid": tree.get("uuid"), "title": tree.get("friendlyName") or tree.get("name")},
-        "boards": manifest.get("boards"),
+        "boards": [_board_digest(board) for board in manifest.get("boards") or []],
         "images": manifest.get("images"),
         "doc_types": summary.get("doc_types"),
+        "warnings": summary.get("warnings") or [],
     })
+
+
+def _board_digest(board: dict) -> dict:
+    """Small, printable view of a manifest board entry.
+
+    The flat-archive manifest carries every pin, net and component of a board;
+    printing that as the command result is unusable, so only the headline
+    numbers are returned.
+    """
+    pcb = board.get("pcb") or {}
+    pages = (
+        board.get("pages")
+        or (board.get("schematic") or {}).get("page")
+        or board.get("schematics")
+        or []
+    )
+    digest = {
+        "name": board.get("name"),
+        "pages": [p.get("name") if isinstance(p, dict) else p for p in pages],
+        "pcb": pcb.get("uuid") if isinstance(pcb, dict) else pcb,
+    }
+    if isinstance(pcb, dict) and pcb.get("name"):
+        digest["pcb_name"] = pcb["name"]
+    if isinstance(pcb, dict):
+        for key in ("vias", "tracks", "fills", "recovered_pins"):
+            if key in pcb:
+                digest[key] = pcb[key]
+    return digest
 
 
 def _collect_boards(tree: dict) -> list[dict]:
@@ -170,7 +250,8 @@ def cmd_prepare(args: argparse.Namespace) -> None:
     uuid = project_uuid(cli, args.project)
     tree_path = wd / "raw" / "tree.json"
     if not tree_path.exists() or args.force:
-        cmd_export(argparse.Namespace(workdir=str(wd), cli=args.cli, project=uuid, name=args.name))
+        cmd_export(argparse.Namespace(workdir=str(wd), cli=args.cli, project=uuid, name=args.name,
+                                      skip_images=getattr(args, "skip_images", False)))
     tree = read_json(tree_path)
     if isinstance(tree, dict) and tree.get("value") is not None:
         tree = tree["value"]
@@ -196,10 +277,16 @@ def cmd_prepare(args: argparse.Namespace) -> None:
                 netlist = result.get("netlist")
                 if isinstance(netlist, str):
                     netlist = json.loads(netlist)
-                path = f"raw/netlists/{slug(name)}.json"
-                write_json(wd / path, netlist)
-                index[name] = {"path": path, "page": page.get("name"), "page_uuid": page["uuid"], "count": len(netlist.get("components") or {})}
-                write_json(index_path, index)
+                if not isinstance(netlist, dict) or not netlist.get("components"):
+                    info(f"  ! 网表不可用：{result.get('error') or '返回为空'}（ready={result.get('ready')}）")
+                    if result.get("rawText"):
+                        write_json(wd / "raw" / "netlists" / f"{slug(name)}-raw.txt", {"text": result["rawText"]})
+                else:
+                    path = f"raw/netlists/{slug(name)}.json"
+                    write_json(wd / path, netlist)
+                    index[name] = {"path": path, "page": page.get("name"), "page_uuid": page["uuid"],
+                                   "count": len(netlist.get("components") or {}), "source": "editor"}
+                    write_json(index_path, index)
             except Exception as exc:
                 info(f"  ! 网表失败：{exc}")
 
@@ -360,15 +447,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", required=True, help="工程 uuid 或名称")
     p.add_argument("--workdir", default="review-work")
     p.add_argument("--name", default="review_export")
+    p.add_argument("--skip-images", action="store_true", help="不截取文档预览图")
     p.set_defaults(func=cmd_export)
 
-    p = sub.add_parser("prepare", help="一键导出 + 网表 + DRC + 静态分析")
+    p = sub.add_parser("prepare", help="一键导出 + 截图 + 网表 + DRC + 静态分析")
     p.add_argument("--project", required=True)
     p.add_argument("--workdir", default="review-work")
     p.add_argument("--name", default="review_export")
     p.add_argument("--force", action="store_true", help="重新导出")
     p.add_argument("--skip-drc", action="store_true")
     p.add_argument("--skip-netlist", action="store_true")
+    p.add_argument("--skip-images", action="store_true", help="不截取文档预览图")
     p.set_defaults(func=cmd_prepare)
 
     p = sub.add_parser("import", help="离线导入已有归档 + 工程树 JSON")
